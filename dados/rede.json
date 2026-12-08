@@ -1,0 +1,842 @@
+{
+ "seed": 2026,
+ "nodes": [
+  {
+   "id": "INT01",
+   "nome": "Aliança Mundial · Meio ambiente",
+   "tipo": "International",
+   "setor": "Meio ambiente",
+   "regiao": "—"
+  },
+  {
+   "id": "INT02",
+   "nome": "Iniciativa Global · Economia",
+   "tipo": "International",
+   "setor": "Economia",
+   "regiao": "—"
+  },
+  {
+   "id": "INT03",
+   "nome": "Aliança Mundial · Saúde",
+   "tipo": "International",
+   "setor": "Saúde",
+   "regiao": "—"
+  },
+  {
+   "id": "INT04",
+   "nome": "Rede Internacional · Economia",
+   "tipo": "International",
+   "setor": "Economia",
+   "regiao": "—"
+  },
+  {
+   "id": "INT05",
+   "nome": "Fundo Global · Educação",
+   "tipo": "International",
+   "setor": "Educação",
+   "regiao": "—"
+  },
+  {
+   "id": "INT06",
+   "nome": "Iniciativa Global · Saúde",
+   "tipo": "International",
+   "setor": "Saúde",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC01",
+   "nome": "Secretaria Nacional · Educação",
+   "tipo": "National",
+   "setor": "Educação",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC02",
+   "nome": "Conselho Nacional · Saúde",
+   "tipo": "National",
+   "setor": "Saúde",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC03",
+   "nome": "Fundação Nacional · Meio ambiente",
+   "tipo": "National",
+   "setor": "Meio ambiente",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC04",
+   "nome": "Secretaria Nacional · Meio ambiente",
+   "tipo": "National",
+   "setor": "Meio ambiente",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC05",
+   "nome": "Conselho Nacional · Educação",
+   "tipo": "National",
+   "setor": "Educação",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC06",
+   "nome": "Fundação Nacional · Economia",
+   "tipo": "National",
+   "setor": "Economia",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC07",
+   "nome": "Confederação Nacional · Governança",
+   "tipo": "National",
+   "setor": "Governança",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC08",
+   "nome": "Conselho Nacional · Educação",
+   "tipo": "National",
+   "setor": "Educação",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC09",
+   "nome": "Conselho Nacional · Meio ambiente",
+   "tipo": "National",
+   "setor": "Meio ambiente",
+   "regiao": "—"
+  },
+  {
+   "id": "NAC10",
+   "nome": "Fundação Nacional · Economia",
+   "tipo": "National",
+   "setor": "Economia",
+   "regiao": "—"
+  },
+  {
+   "id": "REG01",
+   "nome": "Federação Norte · Educação",
+   "tipo": "Regional",
+   "setor": "Educação",
+   "regiao": "Norte"
+  },
+  {
+   "id": "REG02",
+   "nome": "Consórcio Nordeste · Saúde",
+   "tipo": "Regional",
+   "setor": "Saúde",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "REG03",
+   "nome": "Rede Regional Centro-Oeste · Educação",
+   "tipo": "Regional",
+   "setor": "Educação",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "REG04",
+   "nome": "Fórum Regional Sudeste · Economia",
+   "tipo": "Regional",
+   "setor": "Economia",
+   "regiao": "Sudeste"
+  },
+  {
+   "id": "REG05",
+   "nome": "Rede Regional Sul · Governança",
+   "tipo": "Regional",
+   "setor": "Governança",
+   "regiao": "Sul"
+  },
+  {
+   "id": "REG06",
+   "nome": "Fórum Regional Norte · Economia",
+   "tipo": "Regional",
+   "setor": "Economia",
+   "regiao": "Norte"
+  },
+  {
+   "id": "REG07",
+   "nome": "Federação Nordeste · Saúde",
+   "tipo": "Regional",
+   "setor": "Saúde",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "REG08",
+   "nome": "Federação Centro-Oeste · Saúde",
+   "tipo": "Regional",
+   "setor": "Saúde",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "REG09",
+   "nome": "Fórum Regional Sudeste · Governança",
+   "tipo": "Regional",
+   "setor": "Governança",
+   "regiao": "Sudeste"
+  },
+  {
+   "id": "REG10",
+   "nome": "Consórcio Sul · Meio ambiente",
+   "tipo": "Regional",
+   "setor": "Meio ambiente",
+   "regiao": "Sul"
+  },
+  {
+   "id": "REG11",
+   "nome": "Rede Regional Norte · Governança",
+   "tipo": "Regional",
+   "setor": "Governança",
+   "regiao": "Norte"
+  },
+  {
+   "id": "REG12",
+   "nome": "Rede Regional Nordeste · Governança",
+   "tipo": "Regional",
+   "setor": "Governança",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "REG13",
+   "nome": "Agência Regional Centro-Oeste · Meio ambiente",
+   "tipo": "Regional",
+   "setor": "Meio ambiente",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "REG14",
+   "nome": "Rede Regional Sudeste · Meio ambiente",
+   "tipo": "Regional",
+   "setor": "Meio ambiente",
+   "regiao": "Sudeste"
+  },
+  {
+   "id": "LOC01",
+   "nome": "Conselho Municipal Sudeste · Economia",
+   "tipo": "Local",
+   "setor": "Economia",
+   "regiao": "Sudeste"
+  },
+  {
+   "id": "LOC02",
+   "nome": "Coletivo Norte · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Norte"
+  },
+  {
+   "id": "LOC03",
+   "nome": "Associação Sul · Saúde",
+   "tipo": "Local",
+   "setor": "Saúde",
+   "regiao": "Sul"
+  },
+  {
+   "id": "LOC04",
+   "nome": "Cooperativa Norte · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Norte"
+  },
+  {
+   "id": "LOC05",
+   "nome": "Conselho Municipal Nordeste · Meio ambiente",
+   "tipo": "Local",
+   "setor": "Meio ambiente",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "LOC06",
+   "nome": "Núcleo Norte · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Norte"
+  },
+  {
+   "id": "LOC07",
+   "nome": "Conselho Municipal Sul · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Sul"
+  },
+  {
+   "id": "LOC08",
+   "nome": "Conselho Municipal Centro-Oeste · Educação",
+   "tipo": "Local",
+   "setor": "Educação",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "LOC09",
+   "nome": "Núcleo Sul · Saúde",
+   "tipo": "Local",
+   "setor": "Saúde",
+   "regiao": "Sul"
+  },
+  {
+   "id": "LOC10",
+   "nome": "ONG Comunitária Norte · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Norte"
+  },
+  {
+   "id": "LOC11",
+   "nome": "Núcleo Centro-Oeste · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "LOC12",
+   "nome": "Associação Nordeste · Meio ambiente",
+   "tipo": "Local",
+   "setor": "Meio ambiente",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "LOC13",
+   "nome": "Núcleo Centro-Oeste · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "LOC14",
+   "nome": "Associação Centro-Oeste · Saúde",
+   "tipo": "Local",
+   "setor": "Saúde",
+   "regiao": "Centro-Oeste"
+  },
+  {
+   "id": "LOC15",
+   "nome": "Núcleo Nordeste · Governança",
+   "tipo": "Local",
+   "setor": "Governança",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "LOC16",
+   "nome": "ONG Comunitária Sul · Educação",
+   "tipo": "Local",
+   "setor": "Educação",
+   "regiao": "Sul"
+  },
+  {
+   "id": "LOC17",
+   "nome": "Conselho Municipal Sul · Saúde",
+   "tipo": "Local",
+   "setor": "Saúde",
+   "regiao": "Sul"
+  },
+  {
+   "id": "LOC18",
+   "nome": "Conselho Municipal Norte · Saúde",
+   "tipo": "Local",
+   "setor": "Saúde",
+   "regiao": "Norte"
+  },
+  {
+   "id": "LOC19",
+   "nome": "Conselho Municipal Nordeste · Economia",
+   "tipo": "Local",
+   "setor": "Economia",
+   "regiao": "Nordeste"
+  },
+  {
+   "id": "LOC20",
+   "nome": "Cooperativa Norte · Educação",
+   "tipo": "Local",
+   "setor": "Educação",
+   "regiao": "Norte"
+  }
+ ],
+ "edges": [
+  {
+   "source": "INT01",
+   "target": "INT04",
+   "weight": 2
+  },
+  {
+   "source": "INT01",
+   "target": "NAC08",
+   "weight": 1
+  },
+  {
+   "source": "INT01",
+   "target": "NAC10",
+   "weight": 3
+  },
+  {
+   "source": "INT01",
+   "target": "REG09",
+   "weight": 2
+  },
+  {
+   "source": "INT02",
+   "target": "INT04",
+   "weight": 2
+  },
+  {
+   "source": "INT02",
+   "target": "INT05",
+   "weight": 3
+  },
+  {
+   "source": "INT02",
+   "target": "REG12",
+   "weight": 1
+  },
+  {
+   "source": "INT02",
+   "target": "REG13",
+   "weight": 3
+  },
+  {
+   "source": "INT03",
+   "target": "INT05",
+   "weight": 3
+  },
+  {
+   "source": "INT03",
+   "target": "NAC02",
+   "weight": 4
+  },
+  {
+   "source": "INT03",
+   "target": "REG03",
+   "weight": 3
+  },
+  {
+   "source": "INT04",
+   "target": "NAC09",
+   "weight": 1
+  },
+  {
+   "source": "INT05",
+   "target": "NAC01",
+   "weight": 3
+  },
+  {
+   "source": "INT05",
+   "target": "NAC04",
+   "weight": 2
+  },
+  {
+   "source": "INT05",
+   "target": "NAC08",
+   "weight": 4
+  },
+  {
+   "source": "INT06",
+   "target": "NAC01",
+   "weight": 2
+  },
+  {
+   "source": "INT06",
+   "target": "NAC10",
+   "weight": 2
+  },
+  {
+   "source": "NAC01",
+   "target": "NAC04",
+   "weight": 2
+  },
+  {
+   "source": "NAC01",
+   "target": "REG06",
+   "weight": 2
+  },
+  {
+   "source": "NAC01",
+   "target": "REG12",
+   "weight": 3
+  },
+  {
+   "source": "NAC01",
+   "target": "LOC01",
+   "weight": 2
+  },
+  {
+   "source": "NAC01",
+   "target": "LOC02",
+   "weight": 3
+  },
+  {
+   "source": "NAC02",
+   "target": "NAC05",
+   "weight": 3
+  },
+  {
+   "source": "NAC02",
+   "target": "NAC09",
+   "weight": 2
+  },
+  {
+   "source": "NAC03",
+   "target": "REG09",
+   "weight": 2
+  },
+  {
+   "source": "NAC04",
+   "target": "NAC10",
+   "weight": 3
+  },
+  {
+   "source": "NAC04",
+   "target": "REG12",
+   "weight": 2
+  },
+  {
+   "source": "NAC05",
+   "target": "REG14",
+   "weight": 3
+  },
+  {
+   "source": "NAC06",
+   "target": "NAC10",
+   "weight": 2
+  },
+  {
+   "source": "NAC06",
+   "target": "LOC03",
+   "weight": 1
+  },
+  {
+   "source": "NAC07",
+   "target": "NAC08",
+   "weight": 2
+  },
+  {
+   "source": "NAC07",
+   "target": "REG02",
+   "weight": 2
+  },
+  {
+   "source": "NAC07",
+   "target": "REG07",
+   "weight": 1
+  },
+  {
+   "source": "NAC07",
+   "target": "REG11",
+   "weight": 3
+  },
+  {
+   "source": "NAC07",
+   "target": "LOC08",
+   "weight": 1
+  },
+  {
+   "source": "NAC08",
+   "target": "REG04",
+   "weight": 3
+  },
+  {
+   "source": "NAC08",
+   "target": "REG12",
+   "weight": 1
+  },
+  {
+   "source": "NAC08",
+   "target": "LOC03",
+   "weight": 2
+  },
+  {
+   "source": "NAC09",
+   "target": "REG06",
+   "weight": 3
+  },
+  {
+   "source": "NAC10",
+   "target": "REG09",
+   "weight": 2
+  },
+  {
+   "source": "NAC10",
+   "target": "REG10",
+   "weight": 3
+  },
+  {
+   "source": "NAC10",
+   "target": "REG11",
+   "weight": 1
+  },
+  {
+   "source": "NAC10",
+   "target": "LOC06",
+   "weight": 1
+  },
+  {
+   "source": "NAC10",
+   "target": "LOC09",
+   "weight": 2
+  },
+  {
+   "source": "NAC10",
+   "target": "LOC12",
+   "weight": 2
+  },
+  {
+   "source": "NAC10",
+   "target": "LOC15",
+   "weight": 2
+  },
+  {
+   "source": "REG01",
+   "target": "REG09",
+   "weight": 3
+  },
+  {
+   "source": "REG01",
+   "target": "LOC17",
+   "weight": 2
+  },
+  {
+   "source": "REG02",
+   "target": "REG07",
+   "weight": 2
+  },
+  {
+   "source": "REG02",
+   "target": "LOC01",
+   "weight": 3
+  },
+  {
+   "source": "REG02",
+   "target": "LOC19",
+   "weight": 1
+  },
+  {
+   "source": "REG03",
+   "target": "REG13",
+   "weight": 2
+  },
+  {
+   "source": "REG03",
+   "target": "LOC08",
+   "weight": 3
+  },
+  {
+   "source": "REG03",
+   "target": "LOC09",
+   "weight": 2
+  },
+  {
+   "source": "REG03",
+   "target": "LOC13",
+   "weight": 2
+  },
+  {
+   "source": "REG04",
+   "target": "REG05",
+   "weight": 2
+  },
+  {
+   "source": "REG04",
+   "target": "REG11",
+   "weight": 1
+  },
+  {
+   "source": "REG04",
+   "target": "REG14",
+   "weight": 1
+  },
+  {
+   "source": "REG04",
+   "target": "LOC01",
+   "weight": 4
+  },
+  {
+   "source": "REG05",
+   "target": "LOC04",
+   "weight": 2
+  },
+  {
+   "source": "REG06",
+   "target": "REG07",
+   "weight": 2
+  },
+  {
+   "source": "REG06",
+   "target": "LOC04",
+   "weight": 3
+  },
+  {
+   "source": "REG07",
+   "target": "REG10",
+   "weight": 1
+  },
+  {
+   "source": "REG07",
+   "target": "REG11",
+   "weight": 1
+  },
+  {
+   "source": "REG07",
+   "target": "LOC11",
+   "weight": 1
+  },
+  {
+   "source": "REG07",
+   "target": "LOC18",
+   "weight": 2
+  },
+  {
+   "source": "REG08",
+   "target": "LOC08",
+   "weight": 2
+  },
+  {
+   "source": "REG08",
+   "target": "LOC13",
+   "weight": 3
+  },
+  {
+   "source": "REG09",
+   "target": "REG11",
+   "weight": 4
+  },
+  {
+   "source": "REG09",
+   "target": "LOC01",
+   "weight": 2
+  },
+  {
+   "source": "REG09",
+   "target": "LOC06",
+   "weight": 3
+  },
+  {
+   "source": "REG09",
+   "target": "LOC10",
+   "weight": 4
+  },
+  {
+   "source": "REG10",
+   "target": "LOC16",
+   "weight": 1
+  },
+  {
+   "source": "REG10",
+   "target": "LOC20",
+   "weight": 3
+  },
+  {
+   "source": "REG11",
+   "target": "LOC02",
+   "weight": 4
+  },
+  {
+   "source": "REG11",
+   "target": "LOC05",
+   "weight": 1
+  },
+  {
+   "source": "REG12",
+   "target": "LOC04",
+   "weight": 4
+  },
+  {
+   "source": "REG13",
+   "target": "REG14",
+   "weight": 2
+  },
+  {
+   "source": "REG13",
+   "target": "LOC14",
+   "weight": 1
+  },
+  {
+   "source": "LOC02",
+   "target": "LOC11",
+   "weight": 3
+  },
+  {
+   "source": "LOC02",
+   "target": "LOC14",
+   "weight": 1
+  },
+  {
+   "source": "LOC02",
+   "target": "LOC20",
+   "weight": 1
+  },
+  {
+   "source": "LOC03",
+   "target": "LOC17",
+   "weight": 3
+  },
+  {
+   "source": "LOC04",
+   "target": "LOC10",
+   "weight": 2
+  },
+  {
+   "source": "LOC04",
+   "target": "LOC18",
+   "weight": 3
+  },
+  {
+   "source": "LOC04",
+   "target": "LOC20",
+   "weight": 1
+  },
+  {
+   "source": "LOC06",
+   "target": "LOC17",
+   "weight": 1
+  },
+  {
+   "source": "LOC07",
+   "target": "LOC10",
+   "weight": 4
+  },
+  {
+   "source": "LOC07",
+   "target": "LOC15",
+   "weight": 3
+  },
+  {
+   "source": "LOC08",
+   "target": "LOC14",
+   "weight": 3
+  },
+  {
+   "source": "LOC09",
+   "target": "LOC10",
+   "weight": 3
+  },
+  {
+   "source": "LOC09",
+   "target": "LOC17",
+   "weight": 3
+  },
+  {
+   "source": "LOC10",
+   "target": "LOC15",
+   "weight": 3
+  },
+  {
+   "source": "LOC12",
+   "target": "LOC15",
+   "weight": 1
+  },
+  {
+   "source": "LOC13",
+   "target": "LOC14",
+   "weight": 2
+  },
+  {
+   "source": "LOC14",
+   "target": "LOC18",
+   "weight": 3
+  },
+  {
+   "source": "LOC16",
+   "target": "LOC17",
+   "weight": 2
+  }
+ ]
+}

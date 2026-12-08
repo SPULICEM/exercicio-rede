@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório de SNA</title>
+<meta name="claude:search" content="Plataforma de análise de redes sociais (SNA) com uma rede de exemplo de 50 atores em quatro escalas: International, National, Regional e Local. Filtre por tipologia, setor e região, explore métricas globais da rede, métricas de centralidade dos atores e detecção de comunidades pelo método de Louvain e buracos estruturais de Burt (constraint, tamanho efetivo, brokers). Grafo de força em estilo de prancha científica, com tabelas ordenáveis e exportação em CSV e JSON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: um caderno de laboratório para testar métricas de SNA
+   IDEA prancha científica: uma grande figura da rede com medições ao lado
+   PICTURE grafo de força dos 50 atores, colorido por tipo ou comunidade, tamanho pela métrica escolhida
+   COLOUR branco, tinta #10131a; carmim, prússia, ocre e verde para as quatro escalas
+   TYPE Literata (títulos e texto)
+   LAYOUT título e filtros numa faixa; grafo à esquerda (fixo), abas de medição à direita; no celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mut:light-dark(#596070,#9ba2af);--line:light-dark(#e2e4e9,#272c35);--panel:light-dark(#f5f6f8,#161a21);--int:light-dark(#c1121f,#ff6b70);--nat:light-dark(#0b4f8a,#6eaaf0);--reg:light-dark(#b87700,#f2b53d);--loc:light-dark(#2a8152,#5fcf8f);--ghost:light-dark(#d5d8de,#2c313b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.top{border-bottom:1px solid var(--line);padding-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-top:14px}
+.fgroup{display:flex;flex-direction:column;gap:4px}
+.fgroup>span{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=false]{opacity:.45}
+.chip[aria-pressed=false] .sw{background:var(--ghost)!important}
+.chip:hover{border-color:var(--mut)}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.c-International{background:var(--int)}.c-National{background:var(--nat)}.c-Regional{background:var(--reg)}.c-Local{background:var(--loc)}
+select,input[type=number],input[type=search],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+input[type=range]{accent-color:var(--ink);width:150px;height:40px}
+label.chk{display:inline-flex;gap:8px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
+button.btn{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nat);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.figbox{position:sticky;top:12px}
+.fig{position:relative;height:min(64vh,620px);min-height:360px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.fig svg text{font:13px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.e{stroke:var(--mut);stroke-opacity:.38}
+.e.dim{stroke-opacity:.06}.e.hi{stroke:var(--ink);stroke-opacity:.85}
+.n{stroke:var(--bg);stroke-width:1.5;cursor:pointer}
+.n.dim{opacity:.18}.n.sel{stroke:var(--ink);stroke-width:3}
+.n-International{fill:var(--int)}.n-National{fill:var(--nat)}.n-Regional{fill:var(--reg)}.n-Local{fill:var(--loc)}
+.gh{fill:var(--ghost)}
+.figbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s;z-index:9}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs a{flex:none;padding:10px 11px;min-height:44px;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;font-weight:600;font-size:15px}
+.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.finding{font-size:19px;line-height:1.35;margin-bottom:16px;text-wrap:pretty}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--bg);padding:10px 12px}
+.kpi b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:3px}
+.kpi i{display:block;font-style:normal;font-size:13px;line-height:1.35;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,.tl{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px;vertical-align:bottom}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--ink)}
+td{font-variant-numeric:tabular-nums}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover{background:var(--panel)}
+tr.on{background:color-mix(in srgb,var(--nat) 14%,transparent)}
+.nm{white-space:normal;min-width:11em}
+.bars .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer}
+.bars .r>div:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:14px;border-radius:3px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.hist{display:flex;align-items:end;gap:3px;height:130px;border-bottom:1px solid var(--ink);padding-top:16px}
+.hist div{flex:1;background:var(--nat);position:relative;border-radius:2px 2px 0 0;min-height:1px}
+.hist div span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut)}
+.hx{display:flex;gap:3px;font-size:12px;color:var(--mut)}
+.hx span{flex:1;text-align:center}
+.mix td{text-align:center}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel);margin-bottom:16px}
+.stackbar{display:flex;height:14px;border-radius:3px;overflow:hidden;min-width:80px}
+.com{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.com .sw{width:16px;height:16px;margin-top:3px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-bottom:16px}
+textarea{width:100%;min-height:180px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.bfig{position:relative;height:340px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.bfig>svg{position:absolute;inset:0;width:100%;height:100%}.bfig text{font:13px Literata,Georgia,serif;fill:var(--mut)}.bfig .lb{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.bfig .ax{stroke:var(--line)}.bfig circle{stroke:var(--bg);stroke-width:1;cursor:pointer}.bfig circle.sel{stroke:var(--ink);stroke-width:2.5}
+.qrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.figbox{position:static}.fig{height:58vh;min-height:320px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}.bars .r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em}input[type=range]{width:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band top"><div class="wrap">
+  <h1>Laboratório de análise de redes</h1>
+  <p class="mut" id="sub">Rede de exemplo com 50 atores em quatro escalas. Os filtros valem para o grafo e para todas as abas.</p>
+  <div class="filters">
+    <div class="fgroup"><span>Tipologia</span><div class="chips" id="fTipos"></div></div>
+    <div class="fgroup"><span>Setor</span><select id="fSetor"></select></div>
+    <div class="fgroup"><span>Região</span><select id="fRegiao"></select></div>
+    <div class="fgroup"><span>Intensidade mínima do laço: <b id="wv">1</b></span><input type="range" id="fPeso" min="1" max="4" step="1" value="1"></div>
+    <label class="chk"><input type="checkbox" id="fIso"> Ocultar isolados</label>
+    <button class="btn ghost" id="fReset">Limpar filtros</button>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap main">
+  <div class="figbox">
+    <div class="fig" id="figwrap"><svg id="g" role="img" aria-label="Grafo da rede de atores"></svg></div>
+    <div class="figbar">
+      <label class="fgroup"><span>Colorir por</span><select id="colorBy"><option value="tipo">Tipologia</option><option value="com">Comunidade (Louvain)</option></select></label>
+      <label class="fgroup"><span>Tamanho por</span><select id="sizeBy"><option value="deg">Grau</option><option value="bet">Intermediação</option><option value="clo">Proximidade</option><option value="eig">Eigenvector</option><option value="str">Força (grau ponderado)</option><option value="esz">Tamanho efetivo (Burt)</option><option value="none">Uniforme</option></select></label>
+      <div class="legend" id="legend"></div>
+    </div>
+    <p class="note">Clique num ator para destacar seus vizinhos; clique no fundo para limpar. Pontos cinza são atores fora do filtro.</p>
+  </div>
+  <div>
+    <nav class="tabs" role="tablist">
+      <a href="#rede" role="tab" data-t="rede">Análise de rede</a>
+      <a href="#atores" role="tab" data-t="atores">Métricas de atores</a>
+      <a href="#comunidades" role="tab" data-t="comunidades">Comunidades</a>
+      <a href="#buracos" role="tab" data-t="buracos">Buracos estruturais</a>
+      <a href="#dados" role="tab" data-t="dados">Dados</a>
+    </nav>
+    <section id="pane"></section>
+  </div>
+</div></div>
+<div id="tip"></div>
+
+<script>
+{
+// CORE-START
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const TIPOS=['International','National','Regional','Local'];
+const SETORES=['Saúde','Educação','Meio ambiente','Economia','Governança'];
+const REGIOES=['Norte','Nordeste','Centro-Oeste','Sudeste','Sul'];
+function gerar(seed){
+  const r=rng(seed),pick=a=>a[Math.floor(r()*a.length)],pad=i=>String(i).padStart(2,'0');
+  const plano={
+    International:{n:6,cod:'INT',org:['Fundo Global','Aliança Mundial','Programa Internacional','Iniciativa Global','Rede Internacional','Fórum Mundial']},
+    National:{n:10,cod:'NAC',org:['Secretaria Nacional','Conselho Nacional','Instituto Nacional','Agência Nacional','Confederação Nacional','Fundação Nacional']},
+    Regional:{n:14,cod:'REG',org:['Consórcio','Fórum Regional','Agência Regional','Rede Regional','Federação']},
+    Local:{n:20,cod:'LOC',org:['Associação','Cooperativa','Coletivo','Conselho Municipal','ONG Comunitária','Núcleo']}};
+  const nodes=[];
+  for(const t of TIPOS){const p=plano[t];for(let i=1;i<=p.n;i++){
+    const setor=pick(SETORES),org=pick(p.org);
+    const regiao=t==='Regional'?REGIOES[(i-1)%5]:t==='Local'?pick(REGIOES):'—';
+    const nome=regiao==='—'?`${org} · ${setor}`:`${org} ${regiao} · ${setor}`;
+    nodes.push({id:p.cod+pad(i),nome,tipo:t,setor,regiao});}}
+  const P={'International|International':.30,'International|National':.15,'International|Regional':.04,'International|Local':.015,'National|National':.22,'National|Regional':.10,'National|Local':.03,'Regional|Regional':.10,'Regional|Local':.05,'Local|Local':.05};
+  const edges=[];
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const a=nodes[i],b=nodes[j],key=a.tipo+'|'+b.tipo;let p=P[key];
+    if(a.regiao!=='—'&&a.regiao===b.regiao)p*=key==='Regional|Regional'?1.5:3.5;
+    if(a.setor===b.setor)p*=1.8;
+    if(r()<Math.min(p,.9))edges.push({source:a.id,target:b.id,weight:1+Math.floor(r()*3)+(a.setor===b.setor?1:0)});}
+  return{seed,nodes,edges};
+}
+function layout(nodes,edges,seed){
+  const r=rng(seed+7),n=nodes.length,ix=new Map(nodes.map((d,i)=>[d.id,i]));
+  const x=nodes.map(()=>r()-.5),y=nodes.map(()=>r()-.5),k=Math.sqrt(1/Math.max(n,1))*.9;let T=.1;
+  for(let it=0;it<500;it++){
+    const dx=new Float64Array(n),dy=new Float64Array(n);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let ex=x[i]-x[j],ey=y[i]-y[j];const d=Math.hypot(ex,ey)||1e-3,f=k*k/d;ex/=d;ey/=d;dx[i]+=ex*f;dy[i]+=ey*f;dx[j]-=ex*f;dy[j]-=ey*f}
+    for(const e of edges){const i=ix.get(e.source),j=ix.get(e.target);let ex=x[i]-x[j],ey=y[i]-y[j];const d=Math.hypot(ex,ey)||1e-3,f=d*d/k;ex/=d;ey/=d;dx[i]-=ex*f;dy[i]-=ey*f;dx[j]+=ex*f;dy[j]+=ey*f}
+    for(let i=0;i<n;i++){dx[i]-=x[i]*2;dy[i]-=y[i]*2;const d=Math.hypot(dx[i],dy[i])||1e-9,s=Math.min(d,T)/d;x[i]+=dx[i]*s;y[i]+=dy[i]*s}
+    T=Math.max(T*.99,.002);}
+  const mnx=Math.min(...x),mxx=Math.max(...x),mny=Math.min(...y),mxy=Math.max(...y);
+  nodes.forEach((d,i)=>{d.x=(x[i]-mnx)/((mxx-mnx)||1);d.y=(y[i]-mny)/((mxy-mny)||1)});
+}
+function metricas(ns,es){
+  const n=ns.length,ix=new Map(ns.map((d,i)=>[d.id,i])),adj=ns.map(()=>[]),str=ns.map(()=>0);
+  for(const e of es){const i=ix.get(e.source),j=ix.get(e.target);adj[i].push(j);adj[j].push(i);str[i]+=e.weight;str[j]+=e.weight}
+  const deg=adj.map(a=>a.length),M=es.length;
+  const bet=new Float64Array(n),clo=new Float64Array(n);let diam=0,sumD=0,pairs=0;
+  for(let s=0;s<n;s++){
+    const S=[],P=ns.map(()=>[]),sig=new Float64Array(n),d=new Int32Array(n).fill(-1);sig[s]=1;d[s]=0;const Q=[s];let h=0;
+    while(h<Q.length){const v=Q[h++];S.push(v);for(const w of adj[v]){if(d[w]<0){d[w]=d[v]+1;Q.push(w)}if(d[w]===d[v]+1){sig[w]+=sig[v];P[w].push(v)}}}
+    const del=new Float64Array(n);
+    while(S.length){const w=S.pop();for(const v of P[w])del[v]+=sig[v]/sig[w]*(1+del[w]);if(w!==s)bet[w]+=del[w]}
+    let rc=0,sd=0;for(let t=0;t<n;t++)if(d[t]>0){rc++;sd+=d[t];if(d[t]>diam)diam=d[t]}
+    clo[s]=rc>0?(rc/(n-1))*(rc/sd):0;sumD+=sd;pairs+=rc;}
+  const bn=n>2?(n-1)*(n-2):1;for(let i=0;i<n;i++)bet[i]/=bn;
+  let ev=new Float64Array(n).fill(1);
+  for(let it=0;it<300;it++){const nx=new Float64Array(n);for(let i=0;i<n;i++){nx[i]=ev[i];for(const j of adj[i])nx[i]+=ev[j]}const mx=Math.max(...nx)||1;for(let i=0;i<n;i++)nx[i]/=mx;ev=nx}
+  if(M===0)ev.fill(0);
+  const sets=adj.map(a=>new Set(a)),cl=new Float64Array(n);let links=0,triples=0;
+  for(let i=0;i<n;i++){const a=adj[i];let l=0;for(let p=0;p<a.length;p++)for(let q=p+1;q<a.length;q++)if(sets[a[p]].has(a[q]))l++;const tr=a.length*(a.length-1)/2;cl[i]=tr?l/tr:0;links+=l;triples+=tr}
+  const comp=new Int32Array(n).fill(-1),sizes=[];
+  for(let i=0;i<n;i++)if(comp[i]<0){const c=sizes.length;let sz=0;const st=[i];comp[i]=c;while(st.length){const v=st.pop();sz++;for(const w of adj[v])if(comp[w]<0){comp[w]=c;st.push(w)}}sizes.push(sz)}
+  let sxy=0,sx=0,sx2=0;for(const e of es){const a=deg[ix.get(e.source)],b=deg[ix.get(e.target)];sxy+=a*b;sx+=(a+b)/2;sx2+=(a*a+b*b)/2}
+  const den=M?sx2/M-(sx/M)**2:0,assDeg=den>1e-12?(sxy/M-(sx/M)**2)/den:NaN;
+  const ti=Object.fromEntries(TIPOS.map((t,i)=>[t,i])),E=TIPOS.map(()=>TIPOS.map(()=>0));
+  for(const e of es){const a=ti[ns[ix.get(e.source)].tipo],b=ti[ns[ix.get(e.target)].tipo];E[a][b]++;if(a!==b)E[b][a]++}
+  let tr=0,sa=0,intra=0;
+  for(let a=0;a<4;a++){let ai=0;for(let b=0;b<4;b++){const v=a===b?E[a][a]:E[a][b]/2;ai+=v}tr+=E[a][a];intra+=E[a][a];sa+=(ai/(M||1))**2}
+  const assTipo=M&&1-sa>1e-12?(tr/M-sa)/(1-sa):NaN;
+  return{n,M,adj,deg,str,bet:[...bet],clo:[...clo],eig:[...ev],cl:[...cl],comp:[...comp],sizes:sizes.sort((a,b)=>b-a),
+    dens:n>1?2*M/(n*(n-1)):0,avgDeg:n?2*M/n:0,diam,avgPath:pairs?sumD/pairs:NaN,avgCl:n?cl.reduce((a,b)=>a+b,0)/n:0,
+    trans:triples?links/triples:0,assDeg,assTipo,mix:E};
+}
+function modularidade(adjW,comm,res){
+  const n=adjW.length;let m2=0;const k=adjW.map(r=>{let s=0;for(const v of r.values())s+=v;m2+=s;return s});if(!m2)return 0;
+  const inn=new Map(),tot=new Map();
+  for(let i=0;i<n;i++){tot.set(comm[i],(tot.get(comm[i])||0)+k[i]);for(const[j,w]of adjW[i])if(comm[j]===comm[i])inn.set(comm[i],(inn.get(comm[i])||0)+w)}
+  let q=0;for(const[c,t]of tot)q+=(inn.get(c)||0)/m2-res*(t/m2)**2;return q;
+}
+function grafoW(ns,es,pond){const ix=new Map(ns.map((d,i)=>[d.id,i])),A=ns.map(()=>new Map());for(const e of es){const i=ix.get(e.source),j=ix.get(e.target),w=pond?e.weight:1;A[i].set(j,(A[i].get(j)||0)+w);A[j].set(i,(A[j].get(i)||0)+w)}return A}
+function louvain(A0,res,seed){
+  const r=rng(seed);let A=A0,memb=A0.map((_,i)=>i);
+  for(let lvl=0;lvl<20;lvl++){
+    const n=A.length,k=A.map(m=>{let s=0;for(const v of m.values())s+=v;return s}),m2=k.reduce((a,b)=>a+b,0);if(!m2)break;
+    const c=A.map((_,i)=>i),tot=k.slice();let moved=true,any=false,pass=0;
+    const ord=A.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
+    while(moved&&pass++<100){moved=false;
+      for(const i of ord){if(!k[i])continue;const ci=c[i],lk=new Map();
+        for(const[j,w]of A[i])if(j!==i)lk.set(c[j],(lk.get(c[j])||0)+w);
+        tot[ci]-=k[i];let best=ci,bg=(lk.get(ci)||0)-res*tot[ci]*k[i]/m2;
+        for(const[cc,w]of lk){const g=w-res*tot[cc]*k[i]/m2;if(g>bg+1e-12){bg=g;best=cc}}
+        tot[best]+=k[i];if(best!==ci){c[i]=best;moved=true;any=true}}}
+    if(!any)break;
+    const lab=new Map();c.forEach(v=>{if(!lab.has(v))lab.set(v,lab.size)});
+    const B=[...lab.keys()].map(()=>new Map());
+    for(let i=0;i<n;i++)for(const[j,w]of A[i]){const a=lab.get(c[i]),b=lab.get(c[j]);B[a].set(b,(B[a].get(b)||0)+w)}
+    memb=memb.map(v=>lab.get(c[v]));A=B;}
+  const cnt=new Map();memb.forEach(v=>cnt.set(v,(cnt.get(v)||0)+1));
+  const rank=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(e=>e[0]),rel=new Map(rank.map((v,i)=>[v,i]));
+  const comm=memb.map(v=>rel.get(v));return{comm,q:modularidade(A0,comm,res)};
+}
+function burt(ns,es,pond){
+  const n=ns.length,ix=new Map(ns.map((d,i)=>[d.id,i])),W=ns.map(()=>new Map());
+  for(const e of es){const i=ix.get(e.source),j=ix.get(e.target),w=pond?e.weight:1;W[i].set(j,w);W[j].set(i,w)}
+  const s=W.map(m=>{let t=0;for(const v of m.values())t+=v;return t}),mx=W.map(m=>Math.max(0,...m.values()));
+  const p=(i,j)=>s[i]?(W[i].get(j)||0)/s[i]:0;
+  const con=[],esz=[],eff=[],hie=[],ti=TIPOS,role=ns.map(()=>({coord:0,itin:0,gate:0,liai:0,tot:0}));
+  for(let i=0;i<n;i++){const N=[...W[i].keys()],k=N.length;
+    if(!k){con.push(NaN);esz.push(NaN);eff.push(NaN);hie.push(NaN);continue}
+    const cij=N.map(j=>{let ind=0;for(const q of N)if(q!==j)ind+=p(i,q)*p(q,j);return(p(i,j)+ind)**2});
+    const C=cij.reduce((a,b)=>a+b,0);con.push(C);
+    let es_=0;for(const j of N){let red=0;for(const q of N)if(q!==j)red+=p(i,q)*((W[j].get(q)||0)/(mx[j]||1));es_+=1-red}
+    esz.push(es_);eff.push(es_/k);
+    if(k<2)hie.push(NaN);else{const m=C/k;hie.push(cij.reduce((a,c)=>a+(c>0?(c/m)*Math.log(c/m):0),0)/(k*Math.log(k)))}
+    for(let a=0;a<k;a++)for(let b=a+1;b<k;b++){const j=N[a],q=N[b];if(W[j].has(q))continue;
+      const ri=ns[i].tipo,rj=ns[j].tipo,rq=ns[q].tipo,r=role[i];r.tot++;
+      if(rj===ri&&rq===ri)r.coord++;else if(rj===rq)r.itin++;else if(rj===ri||rq===ri)r.gate++;else r.liai++}}
+  return{con,esz,eff,hie,role};
+}
+// CORE-END
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=3)=>Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const COMC=['#7b3fa0','#e0457b','#1b9e77','#d95f02','#4e79a7','#8c6d31','#17becf','#9c9ede','#6b8e23','#bc80bd','#b15928','#636363'];
+const TCSS={International:'var(--int)',National:'var(--nat)',Regional:'var(--reg)',Local:'var(--loc)'};
+const MLAB={deg:'Grau',str:'Força',bet:'Intermediação',clo:'Proximidade',eig:'Eigenvector',cl:'Clustering local'};
+let DATA,SEED=2026,G,MT,LV,BT,burtPond=false,bSort="con",bDir=1,sel=null,tab='rede',sortK='deg',sortD=-1,busca='',rankBy='bet',comPond=true,comRes=1,comSeed=1,escopo='filtro';
+const F={tipos:new Set(TIPOS),setor:'todos',regiao:'todos',peso:1,iso:false};
+
+function carregar(d){DATA=d;layout(DATA.nodes,DATA.edges,DATA.seed||1);sel=null;montarFiltros();atualizar()}
+function montarFiltros(){
+  const cnt=t=>DATA.nodes.filter(d=>d.tipo===t).length;
+  $('#fTipos').innerHTML=TIPOS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${F.tipos.has(t)}"><span class="sw c-${t}"></span>${t} <span class="mut">${cnt(t)}</span></button>`).join('');
+  $('#fSetor').innerHTML='<option value="todos">Todos</option>'+[...new Set(DATA.nodes.map(d=>d.setor))].sort().map(s=>`<option>${esc(s)}</option>`).join('');
+  $('#fRegiao').innerHTML='<option value="todos">Todas</option>'+[...new Set(DATA.nodes.map(d=>d.regiao))].filter(r=>r!=='—').sort().map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="—">Sem região (Int./Nac.)</option>';
+  $('#fSetor').value=F.setor;$('#fRegiao').value=F.regiao;
+  $('#sub').textContent=`Rede de exemplo com ${DATA.nodes.length} atores e ${DATA.edges.length} laços em quatro escalas (semente ${DATA.seed??'importada'}). Os filtros valem para o grafo e para todas as abas.`;
+}
+function filtrar(){
+  let ns=DATA.nodes.filter(d=>F.tipos.has(d.tipo)&&(F.setor==='todos'||d.setor===F.setor)&&(F.regiao==='todos'||d.regiao===F.regiao));
+  const ok=new Set(ns.map(d=>d.id));let es=DATA.edges.filter(e=>ok.has(e.source)&&ok.has(e.target)&&e.weight>=F.peso);
+  if(F.iso){const lig=new Set();es.forEach(e=>{lig.add(e.source);lig.add(e.target)});ns=ns.filter(d=>lig.has(d.id))}
+  return{ns,es};
+}
+function atualizar(){
+  G=filtrar();MT=metricas(G.ns,G.es);BT=burt(G.ns,G.es,burtPond);MT.esz=BT.esz.map(v=>Number.isFinite(v)?v:0);
+  const A=grafoW(G.ns,G.es,comPond);LV=louvain(A,comRes,comSeed);
+  LV.qTipo=modularidade(A,G.ns.map(d=>d.tipo),comRes);LV.qSetor=modularidade(A,G.ns.map(d=>d.setor),comRes);LV.qReg=modularidade(A,G.ns.map(d=>d.regiao),comRes);
+  LV.k=new Set(LV.comm).size;
+  if(sel&&!G.ns.some(d=>d.id===sel))sel=null;
+  desenhar();legenda();painel();
+}
+function val(key,i){return key==='none'?1:key==='com'?LV.comm[i]:MT[key][i]}
+
+const svg=$('#g');
+function desenhar(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pd=26,X=d=>pd+d.x*(W-2*pd),Y=d=>pd+d.y*(H-2*pd);
+  const ix=new Map(G.ns.map((d,i)=>[d.id,i])),by=new Map(DATA.nodes.map(d=>[d.id,d]));
+  const sk=$('#sizeBy').value,vals=G.ns.map((_,i)=>val(sk,i)),mx=Math.max(...vals,1e-9);
+  const rad=i=>sk==='none'?7:4.5+13*Math.sqrt(vals[i]/mx);
+  const nb=sel?new Set([sel,...MT.adj[ix.get(sel)].map(j=>G.ns[j].id)]):null;
+  const cb=$('#colorBy').value;
+  let h=DATA.nodes.filter(d=>!ix.has(d.id)).map(d=>`<circle class="gh" cx="${X(d).toFixed(1)}" cy="${Y(d).toFixed(1)}" r="3"/>`).join('');
+  h+=G.es.map(e=>{const a=by.get(e.source),b=by.get(e.target),hi=sel&&(e.source===sel||e.target===sel);
+    return`<line class="e${sel?(hi?' hi':' dim'):''}" x1="${X(a).toFixed(1)}" y1="${Y(a).toFixed(1)}" x2="${X(b).toFixed(1)}" y2="${Y(b).toFixed(1)}" stroke-width="${(.5+e.weight*.45).toFixed(2)}"/>`}).join('');
+  const ord=G.ns.map((_,i)=>i).sort((a,b)=>vals[a]-vals[b]);
+  h+=ord.map(i=>{const d=G.ns[i],cls=cb==='tipo'?` n-${d.tipo}`:'',st=cb==='com'?` style="fill:${COMC[LV.comm[i]%COMC.length]}"`:'';
+    return`<circle class="n${cls}${nb&&!nb.has(d.id)?' dim':''}${d.id===sel?' sel':''}"${st} data-i="${i}" cx="${X(d).toFixed(1)}" cy="${Y(d).toFixed(1)}" r="${rad(i).toFixed(1)}"/>`}).join('');
+  const lab=sel?[...nb].map(id=>ix.get(id)):ord.slice(-6);
+  h+=lab.map(i=>{const d=G.ns[i],x=X(d),left=x>W-70;return`<text x="${(left?x-rad(i)-4:x+rad(i)+4).toFixed(1)}" y="${(Y(d)+4).toFixed(1)}" text-anchor="${left?'end':'start'}">${esc(d.id)}</text>`}).join('');
+  svg.innerHTML=h;
+}
+const roG=new ResizeObserver(()=>desenhar());roG.observe(svg);
+function legenda(){
+  const cb=$('#colorBy').value;
+  if(cb==='tipo'){$('#legend').innerHTML=TIPOS.map(t=>`<span><i class="sw c-${t}"></i>${t} ${G.ns.filter(d=>d.tipo===t).length}</span>`).join('');return}
+  $('#legend').innerHTML=[...Array(LV.k).keys()].map(c=>`<span><i class="sw" style="background:${COMC[c%COMC.length]}"></i>C${c+1} (${LV.comm.filter(v=>v===c).length})</span>`).join('');
+}
+const tip=$('#tip');
+svg.addEventListener('pointermove',ev=>{const c=ev.target.closest('circle.n');if(!c){tip.style.opacity=0;return}const i=+c.dataset.i,d=G.ns[i];
+  tip.innerHTML=`<b>${esc(d.nome)}</b><br>${esc(d.id)} · ${esc(d.tipo)} · ${esc(d.setor)}${d.regiao!=='—'?' · '+esc(d.regiao):''}<br>Grau ${MT.deg[i]} · Intermediação ${fmt(MT.bet[i])}<br>Comunidade C${LV.comm[i]+1}`;
+  tip.style.opacity=1;const x=Math.min(ev.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(ev.clientY+14)+'px'});
+svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+svg.addEventListener('click',ev=>{const c=ev.target.closest('circle.n');selecionar(c?G.ns[+c.dataset.i].id:null)});
+function selecionar(id){sel=sel===id?null:id;desenhar();if(tab==='atores'||tab==='buracos')painel()}
+
+function kpi(v,l,x){return`<div class="kpi"><b>${v}</b><span>${l}</span>${x?`<i>${x}</i>`:''}</div>`}
+function painel(){
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-selected',a.dataset.t===tab));
+  const p=$('#pane');
+  if(!G.ns.length){p.innerHTML='<p class="finding">Nenhum ator passa pelos filtros atuais.</p><button class="btn" id="clr">Limpar filtros</button>';$('#clr').onclick=limpar;return}
+  ({rede:abaRede,atores:abaAtores,comunidades:abaCom,buracos:abaBuracos,dados:abaDados})[tab](p);
+}
+function abaRede(p){
+  const m=MT,big=m.sizes[0]||0,ns=G.ns;
+  const dl=m.dens<.1?'esparsa':m.dens<.3?'de densidade moderada':'densa';
+  const at=m.assTipo>.1?`laços concentrados dentro da mesma escala (assortatividade por tipo ${fmt(m.assTipo,2)})`:m.assTipo<-.1?`laços preferindo atores de outras escalas (assortatividade por tipo ${fmt(m.assTipo,2)})`:`mistura entre escalas próxima do acaso (assortatividade por tipo ${fmt(m.assTipo,2)})`;
+  const intra=TIPOS.reduce((s,_,a)=>s+m.mix[a][a],0);
+  let h=`<p class="finding">Rede ${dl} (densidade ${fmt(m.dens)}), com ${at}. A maior componente reúne ${big} de ${m.n} atores.</p>`;
+  h+='<div class="kpis">'+[
+    kpi(m.n,'Atores (nós)'),kpi(m.M,'Laços (arestas)'),
+    kpi(fmt(m.dens),'Densidade','Laços existentes ÷ possíveis'),kpi(fmt(m.avgDeg,2),'Grau médio','2 × laços ÷ atores'),
+    kpi(m.diam||'—','Diâmetro','Maior distância geodésica'),kpi(fmt(m.avgPath,2),'Caminho médio','Média entre pares conectados'),
+    kpi(fmt(m.avgCl),'Clustering médio','Média do coeficiente local'),kpi(fmt(m.trans),'Transitividade','3 × triângulos ÷ tríades'),
+    kpi(m.sizes.length,'Componentes',`Maior: ${big} (${fmt(100*big/m.n,0)}%)`),kpi(m.sizes.filter(s=>s===1).length,'Isolados','Atores sem laços'),
+    kpi(fmt(m.assDeg,2),'Assortatividade por grau','> 0: hubs ligam-se a hubs'),kpi(fmt(m.assTipo,2),'Assortatividade por tipo','> 0: homofilia de escala'),
+    kpi(fmt(m.M?(m.M-2*intra)/m.M:NaN,2),'Índice E-I (tipo)','−1 só intra, +1 só entre tipos'),kpi((m.M?fmt(100*intra/m.M,0)+'%':'—'),'Laços intra-tipo','Mesma escala nas duas pontas')
+  ].join('')+'</div>';
+  const nt=TIPOS.map(t=>ns.filter(d=>d.tipo===t).length);
+  h+=`<h3>Mistura entre tipologias</h3><p class="small mut">Cada célula: número de laços e, entre parênteses, a densidade do bloco. A cor acompanha a densidade.</p><div class="scroll"><table class="mix"><thead><tr><th></th>${TIPOS.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>`+
+    TIPOS.map((a,i)=>`<tr><th class="tl"><span class="sw c-${a}"></span> ${a}</th>`+TIPOS.map((b,j)=>{const c=m.mix[i][j],pos=i===j?nt[i]*(nt[i]-1)/2:nt[i]*nt[j],dd=pos?c/pos:0;
+      return`<td style="background:color-mix(in srgb,var(--nat) ${Math.round(Math.min(dd*2.2,1)*70)}%,transparent)">${c} <span class="small">(${fmt(dd,2)})</span></td>`}).join('')+'</tr>').join('')+'</tbody></table></div>';
+  h+='<h3>Resumo por tipologia</h3><div class="scroll"><table><thead><tr><th>Tipo</th><th>Atores</th><th>Grau médio</th><th>Intermed. média</th><th>Eigenvector médio</th><th>% laços no próprio tipo</th></tr></thead><tbody>'+
+    TIPOS.map((t,a)=>{const ii=ns.map((d,i)=>d.tipo===t?i:-1).filter(i=>i>=0),av=k=>ii.length?ii.reduce((s,i)=>s+m[k][i],0)/ii.length:NaN,tot=ii.reduce((s,i)=>s+m.deg[i],0);
+      return`<tr><td><span class="sw c-${t}"></span> ${t}</td><td>${ii.length}</td><td>${fmt(av('deg'),2)}</td><td>${fmt(av('bet'))}</td><td>${fmt(av('eig'))}</td><td>${tot?fmt(100*2*m.mix[a][a]/tot,0)+'%':'—'}</td></tr>`}).join('')+'</tbody></table></div>';
+  const md=Math.max(...m.deg,0),hist=Array(md+1).fill(0);m.deg.forEach(d=>hist[d]++);const hm=Math.max(...hist);
+  h+=`<h3>Distribuição de grau</h3><div class="hist">${hist.map(c=>`<div style="height:${100*c/hm}%" title="${c} atores">${c?`<span>${c}</span>`:''}</div>`).join('')}</div><div class="hx">${hist.map((_,i)=>`<span>${hist.length>24&&i%2?'':i}</span>`).join('')}</div><p class="note">Eixo horizontal: grau (número de laços). Valores sobre as barras: número de atores.</p>`;
+  h+='<p class="note">Caminhos, diâmetro, intermediação e proximidade usam distâncias sem peso. Com a rede desconectada, diâmetro e caminho médio consideram só pares que se alcançam.</p>';
+  p.innerHTML=h;
+}
+function abaAtores(p){
+  const m=MT,ns=G.ns,keys=['deg','str','bet','clo','eig','cl'];
+  const ord=ns.map((_,i)=>i).sort((a,b)=>m[rankBy][b]-m[rankBy][a]).slice(0,10),mx=m[rankBy][ord[0]]||1;
+  let h='';
+  if(sel){const i=ns.findIndex(d=>d.id===sel),d=ns[i],rk=k=>1+ns.filter((_,j)=>m[k][j]>m[k][i]).length;
+    const viz=m.adj[i].map(j=>ns[j]);
+    h+=`<div class="card"><h2>${esc(d.nome)}</h2><p class="small mut">${esc(d.id)} · ${esc(d.tipo)} · ${esc(d.setor)}${d.regiao!=='—'?' · '+esc(d.regiao):''} · comunidade C${LV.comm[i]+1}</p><div class="kpis">`+
+      keys.map(k=>kpi(k==='deg'||k==='str'?m[k][i]:fmt(m[k][i]),MLAB[k],`${rk(k)}º de ${ns.length}`)).join('')+'</div>'+
+      `<h3>Vizinhos (${viz.length})</h3>`+(viz.length?TIPOS.map(t=>{const v=viz.filter(x=>x.tipo===t);return v.length?`<p class="small"><span class="sw c-${t}"></span> <b>${t}</b>: ${v.map(x=>esc(x.id)).join(', ')}</p>`:''}).join(''):'<p class="small mut">Sem laços no filtro atual.</p>')+'</div>';}
+  h+=`<div class="ctrls"><label class="fgroup"><span>Ranking por</span><select id="rankBy">${keys.map(k=>`<option value="${k}"${k===rankBy?' selected':''}>${MLAB[k]}</option>`).join('')}</select></label></div>`;
+  h+=`<h2>Os 10 atores mais centrais por ${MLAB[rankBy].toLowerCase()}</h2><div class="bars">`+ord.map(i=>`<div class="r" data-id="${esc(ns[i].id)}"><div title="${esc(ns[i].nome)}">${esc(ns[i].id)} <span class="mut small">${esc(ns[i].nome.split(' · ')[0])}</span></div><div><div class="bar" style="width:${(100*m[rankBy][i]/mx).toFixed(1)}%;background:${TCSS[ns[i].tipo]}"></div></div><div class="v">${rankBy==='deg'||rankBy==='str'?m[rankBy][i]:fmt(m[rankBy][i])}</div></div>`).join('')+'</div>';
+  const cols=[['id','ID'],['nome','Nome'],['tipo','Tipo'],['deg','Grau'],['str','Força'],['bet','Intermed.'],['clo','Proxim.'],['eig','Eigenv.'],['cl','Clust.'],['com','Com.']];
+  const get=(i,k)=>k==='com'?LV.comm[i]:keys.includes(k)?m[k][i]:ns[i][k];
+  const q=busca.toLowerCase(),rows=ns.map((_,i)=>i).filter(i=>!q||(ns[i].nome+' '+ns[i].id+' '+ns[i].setor).toLowerCase().includes(q))
+    .sort((a,b)=>{const x=get(a,sortK),y=get(b,sortK);return(typeof x==='string'?x.localeCompare(y):x-y)*sortD});
+  h+=`<h3>Tabela de métricas</h3><div class="ctrls"><input type="search" id="busca" placeholder="Buscar ator, ID ou setor" value="${esc(busca)}" aria-label="Buscar ator"><span class="small mut">${rows.length} atores · clique no cabeçalho para ordenar</span></div>`;
+  h+='<div class="scroll"><table><thead><tr>'+cols.map(([k,l])=>`<th class="sort${k==='nome'||k==='id'||k==='tipo'?' tl':''}" data-k="${k}">${l}${sortK===k?(sortD<0?' ↓':' ↑'):''}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(i=>{const d=ns[i];return`<tr class="row${d.id===sel?' on':''}" data-id="${esc(d.id)}"><td>${esc(d.id)}</td><td class="nm tl">${esc(d.nome)}</td><td class="tl"><span class="sw c-${d.tipo}"></span> ${d.tipo.slice(0,3)}.</td><td>${m.deg[i]}</td><td>${m.str[i]}</td><td>${fmt(m.bet[i])}</td><td>${fmt(m.clo[i])}</td><td>${fmt(m.eig[i])}</td><td>${fmt(m.cl[i])}</td><td>C${LV.comm[i]+1}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+='<p class="note">Intermediação normalizada por (n−1)(n−2)/2; proximidade com correção de Wasserman-Faust para redes desconectadas; eigenvector escalado para máximo 1; força soma a intensidade (1 a 4) dos laços.</p>';
+  p.innerHTML=h;
+  $('#rankBy').onchange=e=>{rankBy=e.target.value;painel()};
+  const b=$('#busca');b.oninput=e=>{busca=e.target.value;const pos=e.target.selectionStart;painel();const nb=$('#busca');nb.focus();nb.setSelectionRange(pos,pos)};
+  p.querySelectorAll('th.sort').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=['id','nome','tipo','com'].includes(k)?1:-1}painel()});
+  p.querySelectorAll('[data-id]').forEach(r=>r.onclick=()=>selecionar(r.dataset.id));
+}
+function abaCom(p){
+  const ns=G.ns,K=LV.k,q=[['Louvain',LV.q],['Tipologia',LV.qTipo],['Setor',LV.qSetor],['Região',LV.qReg]],qm=Math.max(...q.map(x=>x[1]),1e-9);
+  const best=q.slice(1).sort((a,b)=>b[1]-a[1])[0];
+  let h=`<p class="finding">Louvain encontrou ${K} comunidades com modularidade Q = ${fmt(LV.q)}. Entre os atributos, ${best[0].toLowerCase()} é o que melhor explica os grupos (Q = ${fmt(best[1])}).</p>`;
+  h+=`<div class="ctrls"><label class="chk"><input type="checkbox" id="cPond"${comPond?' checked':''}> Usar intensidade dos laços como peso</label>
+    <label class="fgroup"><span>Resolução γ: <b>${fmt(comRes,1)}</b></span><input type="range" id="cRes" min="0.3" max="2.5" step="0.1" value="${comRes}"></label>
+    <button class="btn ghost" id="cRun">Rodar de novo (nova ordem)</button></div>`;
+  h+='<h3>Modularidade da partição: Louvain contra os atributos</h3>'+q.map(([l,v])=>`<div class="qrow"><div>${l}</div><div><div class="bar" style="width:${Math.max(0,100*v/qm).toFixed(1)}%;background:${l==='Louvain'?'var(--ink)':'var(--mut)'}"></div></div><div style="text-align:right">${fmt(v)}</div></div>`).join('');
+  h+='<p class="note">Q acima de 0,3 costuma indicar estrutura de comunidades clara. γ maior gera mais grupos e menores; γ menor, menos grupos e maiores. Louvain depende da ordem de visita, por isso “rodar de novo” pode mudar o resultado.</p>';
+  h+=`<h3>Comunidades e composição por tipologia</h3>`;
+  for(let c=0;c<K;c++){const ii=ns.map((_,i)=>i).filter(i=>LV.comm[i]===c),cnt=TIPOS.map(t=>ii.filter(i=>ns[i].tipo===t).length);
+    let ein=0,eout=0;G.es.forEach(e=>{const a=ns.findIndex(d=>d.id===e.source),b=ns.findIndex(d=>d.id===e.target),ca=LV.comm[a]===c,cb=LV.comm[b]===c;if(ca&&cb)ein++;else if(ca||cb)eout++});
+    const top=ii.sort((a,b)=>MT.deg[b]-MT.deg[a]);
+    h+=`<div class="com"><span class="sw" style="background:${COMC[c%COMC.length]}"></span><div><b>C${c+1}</b> · ${ii.length} ator${ii.length>1?'es':''} · ${ein} laços internos, ${eout} externos
+      <div class="stackbar" style="margin:6px 0">${cnt.map((v,t)=>v?`<div style="width:${100*v/ii.length}%;background:${TCSS[TIPOS[t]]}" title="${TIPOS[t]}: ${v}"></div>`:'').join('')}</div>
+      <span class="small mut">${cnt.map((v,t)=>v?`${TIPOS[t]} ${v}`:'').filter(Boolean).join(' · ')}</span><br><span class="small">${top.map(i=>esc(ns[i].id)).join(', ')}</span></div></div>`;}
+  p.innerHTML=h;
+  $('#cPond').onchange=e=>{comPond=e.target.checked;atualizar()};
+  $('#cRes').oninput=e=>{comRes=+e.target.value;atualizar()};
+  $('#cRun').onclick=()=>{comSeed++;atualizar()};
+}
+function abaBuracos(p){
+  const ns=G.ns,B=BT,m=MT,ok=ns.map((_,i)=>i).filter(i=>Number.isFinite(B.con[i]));
+  if(!ok.length){p.innerHTML='<p class="finding">Nenhum ator com laços no filtro atual.</p>';return}
+  const cs=ok.filter(i=>m.deg[i]>=2).map(i=>B.con[i]).sort((a,b)=>a-b),thr=cs.length?cs[Math.floor((cs.length-1)*.25)]:0;
+  const brk=ok.filter(i=>m.deg[i]>=3&&B.con[i]<=thr).sort((a,b)=>B.con[a]-B.con[b]);
+  const isB=new Set(brk),avgC=ok.reduce((s,i)=>s+B.con[i],0)/ok.length;
+  const bt=brk.length?TIPOS.map(t=>[t,brk.filter(i=>ns[i].tipo===t).length]).sort((a,b)=>b[1]-a[1])[0]:null;
+  const cross=ns.map((_,i)=>B.role[i].gate+B.role[i].liai+B.role[i].itin),ci=ns.map((_,i)=>i).sort((a,b)=>cross[b]-cross[a])[0];
+  let h=`<p class="finding">${brk.length} atores ocupam buracos estruturais (constraint até ${fmt(thr)} e grau 3 ou mais)${bt?`, a maioria ${bt[0]} (${bt[1]})`:''}. ${cross[ci]?`${esc(ns[ci].id)} é quem mais liga pares de escalas diferentes que não se conhecem (${cross[ci]} pares).`:''}</p>`;
+  h+=`<div class="ctrls"><label class="chk"><input type="checkbox" id="bPond"${burtPond?' checked':''}> Usar intensidade dos laços como peso</label></div>`;
+  h+='<div class="kpis">'+[kpi(brk.length,'Brokers','Constraint no quartil inferior, grau ≥ 3'),kpi(fmt(avgC),'Constraint médio','0 = só buracos; 1 = rede fechada'),
+    kpi(fmt(ok.reduce((s,i)=>s+B.eff[i],0)/ok.length,2),'Eficiência média','Tamanho efetivo ÷ grau'),kpi(ns.reduce((s,_,i)=>s+B.role[i].tot,0),'Pares intermediados','Vizinhos que não se ligam entre si')].join('')+'</div>';
+  h+=`<h3>Tamanho efetivo contra constraint</h3><p class="small mut">Brokers ficam embaixo à direita: muitos contatos não redundantes e pouca restrição. A linha tracejada marca o limiar de broker.</p><div class="bfig"><svg id="bsc" role="img" aria-label="Dispersão de tamanho efetivo e constraint"></svg></div>`;
+  h+=`<h3>Papéis de intermediação por tipologia</h3><p class="small mut">Para cada par de vizinhos desconectados, o papel depende das tipologias dos três atores (Gould e Fernandez, versão não direcionada).</p><div class="scroll"><table><thead><tr><th>Tipo do broker</th><th>Coordenador</th><th>Itinerante</th><th>Gatekeeper / repres.</th><th>Liaison</th><th>Constraint médio</th></tr></thead><tbody>`+
+    TIPOS.map(t=>{const ii=ns.map((_,i)=>i).filter(i=>ns[i].tipo===t),sm=k=>ii.reduce((s,i)=>s+B.role[i][k],0),cc=ii.filter(i=>Number.isFinite(B.con[i]));
+      return`<tr><td><span class="sw c-${t}"></span> ${t}</td><td>${sm('coord')}</td><td>${sm('itin')}</td><td>${sm('gate')}</td><td>${sm('liai')}</td><td>${cc.length?fmt(cc.reduce((s,i)=>s+B.con[i],0)/cc.length):'—'}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+='<p class="note">Coordenador: os três do mesmo tipo. Itinerante: os dois vizinhos do mesmo tipo, o broker de outro. Gatekeeper/representante: o broker tem o mesmo tipo de um dos vizinhos. Liaison: três tipos diferentes.</p>';
+  const cols=[['id','ID'],['tipo','Tipo'],['deg','Grau'],['esz','Tam. efetivo'],['eff','Eficiência'],['con','Constraint'],['hie','Hierarquia'],['tot','Pares'],['coord','Coord.'],['itin','Itin.'],['gate','Gatek.'],['liai','Liaison']];
+  const get=(i,k)=>k==='id'||k==='tipo'?ns[i][k]:k==='deg'?m.deg[i]:['esz','eff','con','hie'].includes(k)?B[k][i]:B.role[i][k];
+  const rows=ns.map((_,i)=>i).sort((a,b)=>{let x=get(a,bSort),y=get(b,bSort);if(typeof x==='string')return x.localeCompare(y)*bDir;x=Number.isFinite(x)?x:bDir*1e9;y=Number.isFinite(y)?y:bDir*1e9;return(x-y)*bDir});
+  h+='<h3>Tabela de buracos estruturais</h3><div class="scroll"><table><thead><tr>'+cols.map(([k,l])=>`<th class="sort${k==='id'||k==='tipo'?' tl':''}" data-k="${k}">${l}${bSort===k?(bDir<0?' ↓':' ↑'):''}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(i=>{const d=ns[i],r=B.role[i];return`<tr class="row${d.id===sel?' on':''}" data-id="${esc(d.id)}"><td>${esc(d.id)}${isB.has(i)?' <b title="Broker">●</b>':''}</td><td class="tl"><span class="sw c-${d.tipo}"></span> ${d.tipo.slice(0,3)}.</td><td>${m.deg[i]}</td><td>${fmt(B.esz[i],2)}</td><td>${fmt(B.eff[i],2)}</td><td>${fmt(B.con[i])}</td><td>${fmt(B.hie[i])}</td><td>${r.tot}</td><td>${r.coord}</td><td>${r.itin}</td><td>${r.gate}</td><td>${r.liai}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+='<p class="note">Constraint de Burt: Σ (p<sub>ij</sub> + Σ p<sub>iq</sub>p<sub>qj</sub>)², onde p é a fração do investimento do ator em cada laço. Tamanho efetivo: contatos menos a redundância entre eles. Hierarquia: quanto a restrição se concentra num único contato (0 = espalhada). Sem peso, todos os laços valem 1. Atores isolados ficam sem valor.</p>';
+  p.innerHTML=h;
+  $('#bPond').onchange=e=>{burtPond=e.target.checked;atualizar()};
+  p.querySelectorAll('th.sort').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(bSort===k)bDir=-bDir;else{bSort=k;bDir=k==='con'||k==='hie'||k==='id'||k==='tipo'?1:-1}painel()});
+  p.querySelectorAll('tr[data-id]').forEach(r=>r.onclick=()=>selecionar(r.dataset.id));
+  const s=$('#bsc'),lbl=new Set(brk.slice(0,6));
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=48,R=16,T=14,Bm=40;
+    const xm=Math.max(...ok.map(i=>B.esz[i]))*1.05||1,ym=Math.min(1.05,Math.max(...ok.map(i=>B.con[i]))*1.05)||1;
+    const X=v=>L+v/xm*(W-L-R),Y=v=>T+v/ym*(H-T-Bm);
+    const xt=[0,.25,.5,.75,1].map(f=>f*xm),yt=[0,.25,.5,.75,1].map(f=>f*ym);
+    let g=xt.map(v=>`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-Bm}"/><text x="${X(v)}" y="${H-Bm+18}" text-anchor="middle">${fmt(v,1)}</text>`).join('')+
+      yt.map(v=>`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v,2)}</text>`).join('');
+    g+=`<line x1="${L}" x2="${W-R}" y1="${Y(thr)}" y2="${Y(thr)}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${W-R}" y="${H-6}" text-anchor="end">tamanho efetivo →</text><text x="${L}" y="${H-6}">constraint ↓ (menor = mais broker)</text>`;
+    g+=ok.map(i=>`<circle class="n-${ns[i].tipo}${ns[i].id===sel?' sel':''}" data-id="${esc(ns[i].id)}" cx="${X(B.esz[i]).toFixed(1)}" cy="${Y(B.con[i]).toFixed(1)}" r="${isB.has(i)?7:5}"><title>${esc(ns[i].id)}: tam. efetivo ${fmt(B.esz[i],2)}, constraint ${fmt(B.con[i])}</title></circle>`).join('');
+    g+=[...lbl].map(i=>{const x=X(B.esz[i]),left=x>W-80;return`<text class="lb" x="${left?x-9:x+9}" y="${Y(B.con[i])+4}" text-anchor="${left?'end':'start'}">${esc(ns[i].id)}</text>`}).join('');
+    s.innerHTML=g};
+  if(window.roB)roB.disconnect();window.roB=new ResizeObserver(draw);roB.observe(s);
+  s.onclick=e=>{const c=e.target.closest('circle[data-id]');if(c)selecionar(c.dataset.id)};
+}
+function csvN(ns){const idx=new Map(G.ns.map((d,i)=>[d.id,i]));return'id,nome,tipo,setor,regiao,grau,forca,intermediacao,proximidade,eigenvector,clustering,comunidade\n'+ns.map(d=>{const i=idx.get(d.id),c=v=>`"${String(v).replace(/"/g,'""')}"`;
+  return[d.id,c(d.nome),d.tipo,c(d.setor),c(d.regiao),...(i===undefined?['','','','','','','']:[MT.deg[i],MT.str[i],MT.bet[i].toFixed(4),MT.clo[i].toFixed(4),MT.eig[i].toFixed(4),MT.cl[i].toFixed(4),'C'+(LV.comm[i]+1)])].join(',')}).join('\n')}
+function csvE(es){return'source,target,weight\n'+es.map(e=>`${e.source},${e.target},${e.weight}`).join('\n')}
+function abaDados(p){
+  const ns=escopo==='filtro'?G.ns:DATA.nodes,es=escopo==='filtro'?G.es:DATA.edges;
+  const json=JSON.stringify({seed:DATA.seed,nodes:ns.map(({x,y,...d})=>d),edges:es},null,1);
+  let h=`<h2>Exportar a amostra</h2><p>As métricas na tabela de nós refletem o filtro atual. Para atores fora do filtro, as colunas de métricas ficam vazias.</p>
+  <div class="ctrls"><label class="chk"><input type="radio" name="esc" value="filtro"${escopo==='filtro'?' checked':''}> Filtro atual (${G.ns.length} atores, ${G.es.length} laços)</label>
+  <label class="chk"><input type="radio" name="esc" value="tudo"${escopo==='tudo'?' checked':''}> Amostra completa (${DATA.nodes.length} atores, ${DATA.edges.length} laços)</label></div>
+  <div class="btns"><button class="btn" data-c="n">Copiar nós (CSV)</button><button class="btn" data-c="e">Copiar laços (CSV)</button><button class="btn" data-c="j">Copiar JSON</button><button class="btn ghost" data-b="n">Baixar atores.csv</button><button class="btn ghost" data-b="e">Baixar lacos.csv</button><button class="btn ghost" data-b="j">Baixar rede.json</button><span class="small mut" id="cpok" role="status"></span></div>
+  <textarea id="prev" readonly aria-label="Prévia dos dados">${esc(csvN(ns))}</textarea>
+  <p class="note">Os botões de baixar funcionam quando a página roda num navegador comum (por exemplo, no GitHub Pages). Dentro do Claude o download é bloqueado: nesse caso, use os botões de copiar.</p>
+  <h3>Gerar outra amostra</h3><div class="ctrls"><label class="fgroup"><span>Semente</span><input type="number" id="seed" value="${DATA.seed??SEED}" style="width:8em"></label><button class="btn ghost" id="gen">Gerar nova rede</button><button class="btn ghost" id="rnd">Semente aleatória</button></div>
+  <details><summary>Usar seus próprios dados (JSON)</summary><p class="small">Cole um JSON no mesmo formato do exportado: <code>{"nodes":[{"id","nome","tipo","setor","regiao"}],"edges":[{"source","target","weight"}]}</code>. O campo tipo deve ser International, National, Regional ou Local.</p>
+  <textarea id="imp" placeholder='{"nodes":[...],"edges":[...]}'></textarea><div class="btns"><button class="btn" id="impb">Carregar dados</button><span class="small" id="imperr" role="status"></span></div></details>`;
+  p.innerHTML=h;
+  const out={n:()=>csvN(ns),e:()=>csvE(es),j:()=>json};
+  const fn={n:'atores.csv',e:'lacos.csv',j:'rede.json'};
+  p.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{try{const k=b.dataset.b,u=URL.createObjectURL(new Blob([out[k]()],{type:k==='j'?'application/json':'text/csv'}));const a=document.createElement('a');a.href=u;a.download=fn[k];document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(_){$('#cpok').textContent='Download bloqueado aqui: use Copiar.'}});
+  p.querySelectorAll('[name=esc]').forEach(r=>r.onchange=e=>{escopo=e.target.value;painel()});
+  p.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=out[b.dataset.c]();$('#prev').value=t;try{await navigator.clipboard.writeText(t);$('#cpok').textContent='Copiado.'}catch(_){$('#prev').select();$('#cpok').textContent='Selecionado na caixa abaixo: use Ctrl+C.'}});
+  $('#gen').onclick=()=>{const s=parseInt($('#seed').value,10)||1;carregar(gerar(s))};
+  $('#rnd').onclick=()=>carregar(gerar(1+Math.floor(Math.random()*99999)));
+  $('#impb').onclick=()=>{try{const d=JSON.parse($('#imp').value);if(!Array.isArray(d.nodes)||!Array.isArray(d.edges))throw Error('faltam nodes ou edges');
+    const ids=new Set();const nodes=d.nodes.map(n=>{if(!TIPOS.includes(n.tipo))throw Error(`tipo inválido em ${n.id}`);const id=String(n.id);ids.add(id);return{id,nome:String(n.nome??id),tipo:n.tipo,setor:String(n.setor??'—'),regiao:String(n.regiao??'—')}});
+    const seen=new Set(),edges=d.edges.map(e=>({source:String(e.source),target:String(e.target),weight:Math.max(1,Math.min(4,Math.round(+e.weight||1)))})).filter(e=>{const k=[e.source,e.target].sort().join('|');if(e.source===e.target||!ids.has(e.source)||!ids.has(e.target)||seen.has(k))return false;seen.add(k);return true});
+    Object.assign(F,{tipos:new Set(TIPOS),setor:'todos',regiao:'todos',peso:1,iso:false});carregar({seed:null,nodes,edges})}catch(err){$('#imperr').textContent='Não foi possível carregar: '+err.message}};
+}
+function limpar(){Object.assign(F,{tipos:new Set(TIPOS),setor:'todos',regiao:'todos',peso:1,iso:false});$('#fPeso').value=1;$('#wv').textContent=1;$('#fIso').checked=false;montarFiltros();atualizar()}
+$('#fTipos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;F.tipos.has(t)?F.tipos.delete(t):F.tipos.add(t);b.setAttribute('aria-pressed',F.tipos.has(t));atualizar()});
+$('#fSetor').onchange=e=>{F.setor=e.target.value;atualizar()};
+$('#fRegiao').onchange=e=>{F.regiao=e.target.value;atualizar()};
+$('#fPeso').oninput=e=>{F.peso=+e.target.value;$('#wv').textContent=F.peso;atualizar()};
+$('#fIso').onchange=e=>{F.iso=e.target.checked;atualizar()};
+$('#fReset').onclick=limpar;
+$('#colorBy').onchange=()=>{desenhar();legenda()};
+$('#sizeBy').onchange=desenhar;
+function rota(){const h=location.hash.slice(1);tab=['rede','atores','comunidades','buracos','dados'].includes(h)?h:'rede';if(tab==='comunidades'){$('#colorBy').value='com';desenhar();legenda()}painel()}
+addEventListener('hashchange',rota);
+carregar(gerar(SEED));rota();
+}
+</script>
+</body>
+</html>
