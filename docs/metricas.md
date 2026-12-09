@@ -1,12 +1,16 @@
-# Laboratório de SNA: descrição das análises e métricas
+# Laboratório de SNA: guia das análises e métricas
 
 Este documento descreve cada análise e cada métrica disponível na plataforma de análise de redes sociais (SNA), aba por aba. As fórmulas estão escritas em texto simples. Na notação, n é o número de atores (nós), m é o número de laços (arestas), k_i é o grau do ator i e d(i,j) é a distância geodésica (menor número de passos) entre i e j.
 
-## 1. Dados de exemplo
+## 1. Dados
 
-A rede de exemplo é sintética e serve apenas para testar as métricas. Ela tem 50 atores divididos em quatro tipologias: 6 International, 10 National, 14 Regional e 20 Local. Cada ator também tem um setor (Saúde, Educação, Meio ambiente, Economia ou Governança) e, no caso de atores Regional e Local, uma região (Norte, Nordeste, Centro-Oeste, Sudeste ou Sul).
+A plataforma abre com dados reais de colaboração entre organizações brasileiras (arquivo mutual_colab_BR_15_01_20.xlsx). São 161 organizações divididas em cinco grupos: Governo (33), Academia (18), Empresas (47), Sociedade civil (52) e Mídia (11). Os nomes dos grupos foram inferidos a partir das organizações de cada código da planilha (1 a 5); confira se correspondem à classificação original.
 
-Os laços não têm direção e possuem uma intensidade de 1 a 4. A probabilidade de existir um laço é maior entre atores do mesmo tipo, entre escalas vizinhas (por exemplo, National e Regional), entre atores da mesma região e entre atores do mesmo setor. Com a semente 2026, a amostra tem 97 laços. A aba Dados permite gerar outra amostra a partir de outra semente ou carregar dados próprios em JSON.
+Os laços vêm de um questionário: 61 organizações responderam e indicaram com quem colaboram. Cada par citado vira um laço sem direção, com intensidade 1 quando só um lado citou o outro e 2 quando a citação foi recíproca. Há 723 laços, dos quais 85 recíprocos. Os 10 autolaços da planilha foram descartados. Como só os respondentes nomearam parceiros, 44 organizações citadas em nenhum laço aparecem isoladas (o filtro "Ocultar isolados" vem ligado) e pares de dois não respondentes nunca têm laço. O atributo Respondente (Sim/Não) permite filtrar e controlar esse efeito. Os dados não têm região, então os termos e filtros de região ficam ocultos.
+
+A aba Dados também gera uma rede sintética de teste, com 50 atores em quatro escalas (International, National, Regional e Local), setor e região, e permite carregar dados próprios em JSON. O botão "Voltar aos dados reais" restaura a rede original.
+
+Todos os termos sublinhados na plataforma mostram uma explicação curta quando o mouse passa sobre eles. Este guia pode ser baixado pelo botão "Baixar guia das métricas", no topo da página.
 
 ## 2. Painel e filtros
 
@@ -14,9 +18,9 @@ Os filtros ficam no topo da página e valem ao mesmo tempo para o grafo e para t
 
 - **Tipologia:** liga e desliga cada um dos quatro tipos de ator.
 
-- **Setor e Região:** restringem a rede a um setor ou a uma região. A opção "Sem região" seleciona os atores International e National.
+- **Respondente (dados reais) ou Setor e Região (rede sintética):** restringem a rede a respondentes ou não respondentes, ou a um setor ou região.
 
-- **Intensidade mínima do laço:** descarta laços com intensidade abaixo do valor escolhido (1 a 4).
+- **Laço mínimo:** nos dados reais, 1 mantém qualquer laço citado e 2 mantém só os recíprocos. Na rede sintética, descarta laços com intensidade abaixo do valor escolhido (1 a 4).
 
 - **Ocultar isolados:** remove atores que ficaram sem nenhum laço depois dos outros filtros.
 

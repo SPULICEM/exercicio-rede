@@ -1,51 +1,162 @@
-id,nome,tipo,setor,regiao,grau,forca,intermediacao,proximidade,eigenvector,clustering,comunidade
-INT01,"Aliança Mundial · Meio ambiente",International,"Meio ambiente","—",4,8,0.0483,0.3889,0.4944,0.1667,C3
-INT02,"Iniciativa Global · Economia",International,"Economia","—",4,9,0.0238,0.3289,0.2290,0.0000,C1
-INT03,"Aliança Mundial · Saúde",International,"Saúde","—",3,10,0.0314,0.3182,0.1272,0.0000,C1
-INT04,"Rede Internacional · Economia",International,"Economia","—",3,5,0.0257,0.3289,0.1693,0.0000,C1
-INT05,"Fundo Global · Educação",International,"Educação","—",5,15,0.0449,0.3712,0.3789,0.1000,C1
-INT06,"Iniciativa Global · Saúde",International,"Saúde","—",2,4,0.0041,0.3500,0.3155,0.0000,C3
-NAC01,"Secretaria Nacional · Educação",National,"Educação","—",7,17,0.0666,0.3952,0.5529,0.0952,C6
-NAC02,"Conselho Nacional · Saúde",National,"Saúde","—",3,9,0.0181,0.2800,0.0553,0.0000,C1
-NAC03,"Fundação Nacional · Meio ambiente",National,"Meio ambiente","—",1,2,0.0000,0.2952,0.1600,0.0000,C2
-NAC04,"Secretaria Nacional · Meio ambiente",National,"Meio ambiente","—",4,9,0.0259,0.3798,0.4790,0.3333,C6
-NAC05,"Conselho Nacional · Educação",National,"Educação","—",2,6,0.0056,0.2579,0.0350,0.0000,C1
-NAC06,"Fundação Nacional · Economia",National,"Economia","—",2,3,0.0060,0.3203,0.2443,0.0000,C3
-NAC07,"Confederação Nacional · Governança",National,"Governança","—",5,9,0.0691,0.4016,0.4566,0.2000,C2
-NAC08,"Conselho Nacional · Educação",National,"Educação","—",6,13,0.0787,0.4083,0.4768,0.0000,C1
-NAC09,"Conselho Nacional · Meio ambiente",National,"Meio ambiente","—",3,6,0.0306,0.3182,0.1098,0.0000,C6
-NAC10,"Fundação Nacional · Economia",National,"Economia","—",11,23,0.2005,0.4495,1.0000,0.0727,C3
-REG01,"Federação Norte · Educação",Regional,"Educação","Norte",2,5,0.0041,0.3161,0.2159,0.0000,C2
-REG02,"Consórcio Nordeste · Saúde",Regional,"Saúde","Nordeste",4,8,0.0465,0.3451,0.2969,0.1667,C7
-REG03,"Rede Regional Centro-Oeste · Educação",Regional,"Educação","Centro-Oeste",5,12,0.0854,0.3630,0.1918,0.0000,C4
-REG04,"Fórum Regional Sudeste · Economia",Regional,"Economia","Sudeste",5,11,0.0758,0.3858,0.3884,0.0000,C7
-REG05,"Rede Regional Sul · Governança",Regional,"Governança","Sul",2,4,0.0058,0.3224,0.1520,0.0000,C7
-REG06,"Fórum Regional Norte · Economia",Regional,"Economia","Norte",4,10,0.0493,0.3657,0.3160,0.0000,C6
-REG07,"Federação Nordeste · Saúde",Regional,"Saúde","Nordeste",7,10,0.0893,0.4016,0.5329,0.0952,C4
-REG08,"Federação Centro-Oeste · Saúde",Regional,"Saúde","Centro-Oeste",2,5,0.0012,0.2593,0.0570,0.0000,C4
-REG09,"Fórum Regional Sudeste · Governança",Regional,"Governança","Sudeste",8,22,0.1225,0.4153,0.7875,0.1071,C2
-REG10,"Consórcio Sul · Meio ambiente",Regional,"Meio ambiente","Sul",4,8,0.0500,0.3769,0.3858,0.0000,C3
-REG11,"Rede Regional Norte · Governança",Regional,"Governança","Norte",7,15,0.1416,0.4375,0.7543,0.0952,C2
-REG12,"Rede Regional Nordeste · Governança",Regional,"Governança","Nordeste",5,11,0.0349,0.3769,0.4262,0.1000,C6
-REG13,"Agência Regional Centro-Oeste · Meio ambiente",Regional,"Meio ambiente","Centro-Oeste",4,8,0.0373,0.3356,0.1527,0.0000,C1
-REG14,"Rede Regional Sudeste · Meio ambiente",Regional,"Meio ambiente","Sudeste",3,6,0.0401,0.3203,0.1170,0.0000,C1
-LOC01,"Conselho Municipal Sudeste · Economia",Local,"Economia","Sudeste",4,11,0.0491,0.3920,0.4115,0.0000,C7
-LOC02,"Coletivo Norte · Governança",Local,"Governança","Norte",5,12,0.0609,0.3889,0.3944,0.0000,C2
-LOC03,"Associação Sul · Saúde",Local,"Saúde","Sul",3,6,0.0183,0.3333,0.2024,0.0000,C5
-LOC04,"Cooperativa Norte · Governança",Local,"Governança","Norte",6,15,0.0707,0.3858,0.3599,0.0000,C6
-LOC05,"Conselho Municipal Nordeste · Meio ambiente",Local,"Meio ambiente","Nordeste",1,1,0.0000,0.3063,0.1533,0.0000,C2
-LOC06,"Núcleo Norte · Governança",Local,"Governança","Norte",3,5,0.0073,0.3379,0.4191,0.3333,C2
-LOC07,"Conselho Municipal Sul · Governança",Local,"Governança","Sul",2,7,0.0000,0.2882,0.1624,1.0000,C5
-LOC08,"Conselho Municipal Centro-Oeste · Educação",Local,"Educação","Centro-Oeste",4,9,0.0472,0.3427,0.1868,0.0000,C4
-LOC09,"Núcleo Sul · Saúde",Local,"Saúde","Sul",4,10,0.0797,0.3889,0.3836,0.0000,C5
-LOC10,"ONG Comunitária Norte · Governança",Local,"Governança","Norte",5,16,0.0635,0.3769,0.4210,0.1000,C5
-LOC11,"Núcleo Centro-Oeste · Governança",Local,"Governança","Centro-Oeste",2,4,0.0009,0.3121,0.1884,0.0000,C2
-LOC12,"Associação Nordeste · Meio ambiente",Local,"Meio ambiente","Nordeste",2,3,0.0000,0.3203,0.2801,1.0000,C3
-LOC13,"Núcleo Centro-Oeste · Governança",Local,"Governança","Centro-Oeste",3,7,0.0138,0.3006,0.0940,0.0000,C4
-LOC14,"Associação Centro-Oeste · Saúde",Local,"Saúde","Centro-Oeste",5,10,0.0505,0.3500,0.2139,0.0000,C4
-LOC15,"Núcleo Nordeste · Governança",Local,"Governança","Nordeste",4,9,0.0157,0.3333,0.3786,0.3333,C5
-LOC16,"ONG Comunitária Sul · Educação",Local,"Educação","Sul",2,3,0.0063,0.2988,0.1343,0.0000,C5
-LOC17,"Conselho Municipal Sul · Saúde",Local,"Saúde","Sul",5,11,0.0332,0.3267,0.2754,0.0000,C5
-LOC18,"Conselho Municipal Norte · Saúde",Local,"Saúde","Norte",3,8,0.0201,0.3475,0.2248,0.0000,C4
-LOC19,"Conselho Municipal Nordeste · Economia",Local,"Economia","Nordeste",1,1,0.0000,0.2579,0.0603,0.0000,C7
-LOC20,"Cooperativa Norte · Educação",Local,"Educação","Norte",3,5,0.0117,0.3475,0.2316,0.0000,C3
+id,tipo,respondente
+ANA,Governo,Não
+ANEEL,Governo,Não
+ANP,Governo,Não
+BB,Governo,Não
+BNDES,Governo,Não
+CGMAMC/MF,Governo,Não
+CONSEA,Governo,Sim
+ELETROBRAS,Governo,Não
+ELETRONUCLEAR,Governo,Não
+EMBRAPA,Governo,Não
+EPE,Governo,Não
+FBMC,Governo,Sim
+FPS/CV/SP,Governo,Não
+IBGE,Governo,Não
+INPA,Governo,Não
+IPEA,Governo,Sim
+LBA,Governo,Não
+MAPA,Governo,Não
+MCC,Governo,Não
+MCIDADES,Governo,Sim
+MCTI,Governo,Sim
+MDA,Governo,Sim
+MDIC,Governo,Sim
+MEG,Governo,Não
+MF,Governo,Sim
+MMA,Governo,Sim
+MME,Governo,Não
+MPF,Governo,Não
+MPOG,Governo,Não
+MRE,Governo,Sim
+MS,Governo,Não
+MT,Governo,Sim
+SMA/SP,Governo,Sim
+ABC,Academia,Não
+ANPOCS,Academia,Não
+ANPPAS,Academia,Não
+CAPES,Academia,Não
+CNPq,Academia,Não
+COPPE/UFRJ,Academia,Não
+ESALQ/USP,Academia,Não
+FAPESP,Academia,Não
+FEA/USP,Academia,Não
+GVces/FGV,Academia,Sim
+IAG/USP,Academia,Não
+IEE/USP,Academia,Não
+INPE,Academia,Não
+SBPC,Academia,Não
+UFAC,Academia,Não
+UFAM,Academia,Não
+UFPA,Academia,Não
+UNICAMP,Academia,Não
+ADM,Empresas,Sim
+ALCOA,Empresas,Sim
+AMATA,Empresas,Sim
+AVINA,Empresas,Sim
+BID,Empresas,Sim
+BOTICARIO,Empresas,Sim
+BOTICARIOF,Empresas,Sim
+BOVESPA,Empresas,Não
+BUNGE,Empresas,Não
+CARGILL,Empresas,Não
+CC,Empresas,Não
+CEBDS,Empresas,Não
+CNA,Empresas,Não
+CNI,Empresas,Sim
+COOPERSUCAR,Empresas,Não
+COSAN,Empresas,Não
+DURATEX,Empresas,Sim
+ETHOS,Empresas,Sim
+FEBRABAN,Empresas,Não
+FIBRIA,Empresas,Não
+FIESP,Empresas,Não
+FORDF,Empresas,Sim
+FRIBOI,Empresas,Não
+GERDAU,Empresas,Não
+ICONE,Empresas,Não
+IFHC,Empresas,Não
+INTERCEMENT,Empresas,Não
+IS,Empresas,Não
+JARI,Empresas,Sim
+JBS,Empresas,Sim
+KLABIN,Empresas,Não
+MARFRIG,Empresas,Não
+MOOREF,Empresas,Não
+NATURA,Empresas,Sim
+NESTLE,Empresas,Não
+ODEBRECHT,Empresas,Não
+PAODEACUCAR,Empresas,Não
+PETROBRAS,Empresas,Não
+PF,Empresas,Não
+SC,Empresas,Não
+SUZANO,Empresas,Não
+TETRA PAK,Empresas,Sim
+UNICA,Empresas,Não
+USAID,Empresas,Sim
+VALE,Empresas,Não
+VC,Empresas,Não
+VOTORANTIM,Empresas,Sim
+AKATU,Sociedade civil,Sim
+ARA,Sociedade civil,Sim
+AT,Sociedade civil,Sim
+CEPE/CNBB,Sociedade civil,Não
+CI,Sociedade civil,Sim
+CLUA,Sociedade civil,Sim
+CNBB,Sociedade civil,Não
+CNS,Sociedade civil,Não
+COIAB,Sociedade civil,Não
+CONIC,Sociedade civil,Não
+CONTAG,Sociedade civil,Sim
+CONTRAF,Sociedade civil,Não
+CPT,Sociedade civil,Sim
+CUT,Sociedade civil,Não
+ESQUEL,Sociedade civil,Sim
+FAS,Sociedade civil,Sim
+FASE,Sociedade civil,Sim
+FBOMS,Sociedade civil,Não
+FETRAF,Sociedade civil,Não
+FPMC,Sociedade civil,Sim
+FUNBIO,Sociedade civil,Sim
+FVA,Sociedade civil,Sim
+GIZ,Sociedade civil,Sim
+GREENPEACE,Sociedade civil,Sim
+GTA,Sociedade civil,Não
+ICLEI,Sociedade civil,Sim
+ICV,Sociedade civil,Sim
+IDEC,Sociedade civil,Sim
+IDESAM,Sociedade civil,Sim
+IDS,Sociedade civil,Sim
+IEB,Sociedade civil,Sim
+IMAFLORA,Sociedade civil,Sim
+IMAZON,Sociedade civil,Não
+IOS,Sociedade civil,Sim
+IPAM,Sociedade civil,Não
+IPÊ,Sociedade civil,Sim
+ISA,Sociedade civil,Sim
+ISER,Sociedade civil,Sim
+IUCN,Sociedade civil,Sim
+KKL,Sociedade civil,Não
+METODISTA,Sociedade civil,Não
+MST,Sociedade civil,Sim
+OC,Sociedade civil,Sim
+OREDD,Sociedade civil,Não
+ORSA,Sociedade civil,Não
+OXFAM,Sociedade civil,Sim
+PEABIRU,Sociedade civil,Sim
+SINTRAF,Sociedade civil,Não
+SOS,Sociedade civil,Não
+TNC,Sociedade civil,Não
+WRI,Sociedade civil,Não
+WWF,Sociedade civil,Não
+ANDI,Mídia,Não
+CBN,Mídia,Não
+EPOCA,Mídia,Não
+FOLHA,Mídia,Não
+GLOBO N,Mídia,Não
+O GLOBO,Mídia,Não
+OESP,Mídia,Não
+RE,Mídia,Não
+SBT,Mídia,Não
+TV GLOBO,Mídia,Não
+VE,Mídia,Não

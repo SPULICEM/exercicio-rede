@@ -1,6 +1,8 @@
 # Laboratório de SNA
 
-Plataforma web para explorar métricas de análise de redes sociais (SNA) numa rede de exemplo com 50 atores em quatro escalas: International, National, Regional e Local.
+Plataforma web para explorar métricas de análise de redes sociais (SNA) numa rede real de colaboração entre 161 organizações brasileiras de governo, academia, empresas, sociedade civil e mídia (arquivo `mutual_colab_BR_15_01_20.xlsx`). A plataforma também gera uma rede sintética de teste.
+
+Termos sublinhados mostram uma explicação ao passar o mouse, e o botão "Baixar guia das métricas" baixa o guia em Word.
 
 Tudo roda no navegador, num único arquivo `index.html`. Não há servidor, build nem dependências: a única coisa carregada de fora é a fonte Literata, do Google Fonts.
 
@@ -22,9 +24,9 @@ A descrição de cada métrica, com fórmulas e interpretação, está em [docs/
 
 ```
 index.html                     a plataforma (HTML, CSS e JavaScript num só arquivo)
-dados/atores.csv               atores da amostra (semente 2026) com as métricas calculadas
-dados/lacos.csv                laços: source, target, weight (1 a 4)
-dados/rede.json                amostra completa em JSON (mesmo formato aceito pela importação)
+dados/atores.csv               atores reais: id, tipo, respondente
+dados/lacos.csv                laços: source, target, weight (1 = citação de um lado, 2 = recíproca)
+dados/rede.json                rede real em JSON (mesmo formato aceito pela importação)
 docs/metricas.md               descrição das análises e métricas
 docs/descricao-metricas-sna.docx
 .nojekyll                      faz o GitHub Pages servir os arquivos como estão
@@ -70,14 +72,15 @@ Na aba **Dados**, abra "Usar seus próprios dados" e cole um JSON neste formato:
 }
 ```
 
-O campo `tipo` precisa ser `International`, `National`, `Regional` ou `Local`. O peso é arredondado para um valor de 1 a 4. Laços repetidos, laços de um ator com ele mesmo e laços com IDs desconhecidos são descartados.
+O campo `tipo` pode ter até 8 valores diferentes. O peso é arredondado para um inteiro de 1 ou mais. Laços repetidos, laços de um ator com ele mesmo e laços com IDs desconhecidos são descartados.
 
 ## Notas de método
 
 - Os laços são tratados como recíprocos (sem direção).
 - Caminhos, intermediação, proximidade, eigenvector e clustering ignoram o peso. Força, Louvain e as medidas de Burt podem usar o peso, conforme a opção escolhida.
 - Os valores foram conferidos com a biblioteca NetworkX (Python) na amostra padrão. Os ERGM sem GWESP e a MPLE agrupada do TERGM foram conferidos com a regressão logística do statsmodels.
-- A rede de exemplo é sintética, gerada com semente fixa, e não representa organizações reais.
+- Os nomes dos cinco grupos foram inferidos a partir dos códigos 1 a 5 da planilha. Só 61 organizações responderam ao questionário; as demais aparecem apenas quando citadas.
+- A rede sintética de teste é gerada com semente fixa e não representa organizações reais.
 
 ## Licença
 
