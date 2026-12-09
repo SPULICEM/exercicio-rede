@@ -1,0 +1,162 @@
+id,tipo,respondente
+ANA,Governo,Não
+ANEEL,Governo,Não
+ANP,Governo,Não
+BB,Governo,Não
+BNDES,Governo,Não
+CGMAMC/MF,Governo,Não
+CONSEA,Governo,Sim
+ELETROBRAS,Governo,Não
+ELETRONUCLEAR,Governo,Não
+EMBRAPA,Governo,Sim
+EPE,Governo,Não
+FBMC,Governo,Não
+FPS/CV/SP,Governo,Não
+IBGE,Governo,Sim
+INPA,Governo,Não
+IPEA,Governo,Não
+LBA,Governo,Não
+MAPA,Governo,Não
+MCC,Governo,Não
+MCIDADES,Governo,Não
+MCTI,Governo,Não
+MDA,Governo,Sim
+MDIC,Governo,Sim
+MEG,Governo,Não
+MF,Governo,Não
+MMA,Governo,Sim
+MME,Governo,Não
+MPF,Governo,Não
+MPOG,Governo,Não
+MRE,Governo,Não
+MS,Governo,Não
+MT,Governo,Sim
+SMA/SP,Governo,Sim
+ABC,Academia,Não
+ANPOCS,Academia,Não
+ANPPAS,Academia,Não
+CAPES,Academia,Não
+CNPq,Academia,Não
+COPPE/UFRJ,Academia,Não
+ESALQ/USP,Academia,Não
+FAPESP,Academia,Não
+FEA/USP,Academia,Não
+GVces/FGV,Academia,Sim
+IAG/USP,Academia,Não
+IEE/USP,Academia,Não
+INPE,Academia,Não
+SBPC,Academia,Não
+UFAC,Academia,Não
+UFAM,Academia,Não
+UFPA,Academia,Não
+UNICAMP,Academia,Não
+ADM,Empresas,Não
+ALCOA,Empresas,Sim
+AMATA,Empresas,Não
+AVINA,Empresas,Não
+BID,Empresas,Sim
+BOTICARIO,Empresas,Sim
+BOTICARIOF,Empresas,Sim
+BOVESPA,Empresas,Não
+BUNGE,Empresas,Não
+CARGILL,Empresas,Não
+CC,Empresas,Não
+CEBDS,Empresas,Sim
+CNA,Empresas,Não
+CNI,Empresas,Sim
+COOPERSUCAR,Empresas,Não
+COSAN,Empresas,Não
+DURATEX,Empresas,Sim
+ETHOS,Empresas,Não
+FEBRABAN,Empresas,Não
+FIBRIA,Empresas,Não
+FIESP,Empresas,Sim
+FORDF,Empresas,Não
+FRIBOI,Empresas,Não
+GERDAU,Empresas,Não
+ICONE,Empresas,Não
+IFHC,Empresas,Não
+INTERCEMENT,Empresas,Não
+IS,Empresas,Não
+JARI,Empresas,Não
+JBS,Empresas,Sim
+KLABIN,Empresas,Sim
+MARFRIG,Empresas,Sim
+MOOREF,Empresas,Não
+NATURA,Empresas,Não
+NESTLE,Empresas,Não
+ODEBRECHT,Empresas,Não
+PAODEACUCAR,Empresas,Sim
+PETROBRAS,Empresas,Não
+PF,Empresas,Não
+SC,Empresas,Não
+SUZANO,Empresas,Não
+TETRA PAK,Empresas,Sim
+UNICA,Empresas,Sim
+USAID,Empresas,Sim
+VALE,Empresas,Sim
+VC,Empresas,Não
+VOTORANTIM,Empresas,Sim
+AKATU,Sociedade civil,Sim
+ARA,Sociedade civil,Não
+AT,Sociedade civil,Sim
+CEPE/CNBB,Sociedade civil,Não
+CI,Sociedade civil,Não
+CLUA,Sociedade civil,Não
+CNBB,Sociedade civil,Não
+CNS,Sociedade civil,Não
+COIAB,Sociedade civil,Não
+CONIC,Sociedade civil,Não
+CONTAG,Sociedade civil,Sim
+CONTRAF,Sociedade civil,Não
+CPT,Sociedade civil,Não
+CUT,Sociedade civil,Não
+ESQUEL,Sociedade civil,Sim
+FAS,Sociedade civil,Sim
+FASE,Sociedade civil,Não
+FBOMS,Sociedade civil,Não
+FETRAF,Sociedade civil,Não
+FPMC,Sociedade civil,Sim
+FUNBIO,Sociedade civil,Sim
+FVA,Sociedade civil,Sim
+GIZ,Sociedade civil,Sim
+GREENPEACE,Sociedade civil,Não
+GTA,Sociedade civil,Não
+ICLEI,Sociedade civil,Não
+ICV,Sociedade civil,Sim
+IDEC,Sociedade civil,Sim
+IDESAM,Sociedade civil,Sim
+IDS,Sociedade civil,Não
+IEB,Sociedade civil,Sim
+IMAFLORA,Sociedade civil,Não
+IMAZON,Sociedade civil,Sim
+IOS,Sociedade civil,Sim
+IPAM,Sociedade civil,Sim
+IPÊ,Sociedade civil,Sim
+ISA,Sociedade civil,Sim
+ISER,Sociedade civil,Não
+IUCN,Sociedade civil,Não
+KKL,Sociedade civil,Sim
+METODISTA,Sociedade civil,Não
+MST,Sociedade civil,Não
+OC,Sociedade civil,Não
+OREDD,Sociedade civil,Não
+ORSA,Sociedade civil,Não
+OXFAM,Sociedade civil,Não
+PEABIRU,Sociedade civil,Sim
+SINTRAF,Sociedade civil,Não
+SOS,Sociedade civil,Não
+TNC,Sociedade civil,Sim
+WRI,Sociedade civil,Sim
+WWF,Sociedade civil,Sim
+ANDI,Mídia,Não
+CBN,Mídia,Não
+EPOCA,Mídia,Não
+FOLHA,Mídia,Não
+GLOBO N,Mídia,Não
+O GLOBO,Mídia,Não
+OESP,Mídia,Não
+RE,Mídia,Não
+SBT,Mídia,Não
+TV GLOBO,Mídia,Não
+VE,Mídia,Não

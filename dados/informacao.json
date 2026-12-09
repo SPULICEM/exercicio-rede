@@ -1,0 +1,5796 @@
+{
+ "seed": null,
+ "fonte": "oiginal_data_information_provider.xlsx",
+ "rede": "info",
+ "nodes": [
+  {
+   "id": "ANA",
+   "nome": "ANA",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ANEEL",
+   "nome": "ANEEL",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ANP",
+   "nome": "ANP",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BB",
+   "nome": "BB",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BNDES",
+   "nome": "BNDES",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CGMAMC/MF",
+   "nome": "CGMAMC/MF",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CONSEA",
+   "nome": "CONSEA",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ELETROBRAS",
+   "nome": "ELETROBRAS",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ELETRONUCLEAR",
+   "nome": "ELETRONUCLEAR",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "EMBRAPA",
+   "nome": "EMBRAPA",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "EPE",
+   "nome": "EPE",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FBMC",
+   "nome": "FBMC",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FPS/CV/SP",
+   "nome": "FPS/CV/SP",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IBGE",
+   "nome": "IBGE",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "INPA",
+   "nome": "INPA",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IPEA",
+   "nome": "IPEA",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "LBA",
+   "nome": "LBA",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MAPA",
+   "nome": "MAPA",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MCC",
+   "nome": "MCC",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MCIDADES",
+   "nome": "MCIDADES",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MCTI",
+   "nome": "MCTI",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MDA",
+   "nome": "MDA",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MDIC",
+   "nome": "MDIC",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MEG",
+   "nome": "MEG",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MF",
+   "nome": "MF",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MMA",
+   "nome": "MMA",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MME",
+   "nome": "MME",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MPF",
+   "nome": "MPF",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MPOG",
+   "nome": "MPOG",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MRE",
+   "nome": "MRE",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MS",
+   "nome": "MS",
+   "tipo": "Governo",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MT",
+   "nome": "MT",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SMA/SP",
+   "nome": "SMA/SP",
+   "tipo": "Governo",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ABC",
+   "nome": "ABC",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ANPOCS",
+   "nome": "ANPOCS",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ANPPAS",
+   "nome": "ANPPAS",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CAPES",
+   "nome": "CAPES",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CNPq",
+   "nome": "CNPq",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "COPPE/UFRJ",
+   "nome": "COPPE/UFRJ",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ESALQ/USP",
+   "nome": "ESALQ/USP",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FAPESP",
+   "nome": "FAPESP",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FEA/USP",
+   "nome": "FEA/USP",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "GVces/FGV",
+   "nome": "GVces/FGV",
+   "tipo": "Academia",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IAG/USP",
+   "nome": "IAG/USP",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IEE/USP",
+   "nome": "IEE/USP",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "INPE",
+   "nome": "INPE",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SBPC",
+   "nome": "SBPC",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "UFAC",
+   "nome": "UFAC",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "UFAM",
+   "nome": "UFAM",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "UFPA",
+   "nome": "UFPA",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "UNICAMP",
+   "nome": "UNICAMP",
+   "tipo": "Academia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ADM",
+   "nome": "ADM",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ALCOA",
+   "nome": "ALCOA",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "AMATA",
+   "nome": "AMATA",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "AVINA",
+   "nome": "AVINA",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BID",
+   "nome": "BID",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BOTICARIO",
+   "nome": "BOTICARIO",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BOTICARIOF",
+   "nome": "BOTICARIOF",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BOVESPA",
+   "nome": "BOVESPA",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "BUNGE",
+   "nome": "BUNGE",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CARGILL",
+   "nome": "CARGILL",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CC",
+   "nome": "CC",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CEBDS",
+   "nome": "CEBDS",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CNA",
+   "nome": "CNA",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CNI",
+   "nome": "CNI",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "COOPERSUCAR",
+   "nome": "COOPERSUCAR",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "COSAN",
+   "nome": "COSAN",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "DURATEX",
+   "nome": "DURATEX",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ETHOS",
+   "nome": "ETHOS",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FEBRABAN",
+   "nome": "FEBRABAN",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FIBRIA",
+   "nome": "FIBRIA",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FIESP",
+   "nome": "FIESP",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FORDF",
+   "nome": "FORDF",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FRIBOI",
+   "nome": "FRIBOI",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "GERDAU",
+   "nome": "GERDAU",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ICONE",
+   "nome": "ICONE",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IFHC",
+   "nome": "IFHC",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "INTERCEMENT",
+   "nome": "INTERCEMENT",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IS",
+   "nome": "IS",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "JARI",
+   "nome": "JARI",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "JBS",
+   "nome": "JBS",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "KLABIN",
+   "nome": "KLABIN",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MARFRIG",
+   "nome": "MARFRIG",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MOOREF",
+   "nome": "MOOREF",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "NATURA",
+   "nome": "NATURA",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "NESTLE",
+   "nome": "NESTLE",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ODEBRECHT",
+   "nome": "ODEBRECHT",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "PAODEACUCAR",
+   "nome": "PAODEACUCAR",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "PETROBRAS",
+   "nome": "PETROBRAS",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "PF",
+   "nome": "PF",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SC",
+   "nome": "SC",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SUZANO",
+   "nome": "SUZANO",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "TETRA PAK",
+   "nome": "TETRA PAK",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "UNICA",
+   "nome": "UNICA",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "USAID",
+   "nome": "USAID",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "VALE",
+   "nome": "VALE",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "VC",
+   "nome": "VC",
+   "tipo": "Empresas",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "VOTORANTIM",
+   "nome": "VOTORANTIM",
+   "tipo": "Empresas",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "AKATU",
+   "nome": "AKATU",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ARA",
+   "nome": "ARA",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "AT",
+   "nome": "AT",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CEPE/CNBB",
+   "nome": "CEPE/CNBB",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CI",
+   "nome": "CI",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CLUA",
+   "nome": "CLUA",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CNBB",
+   "nome": "CNBB",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CNS",
+   "nome": "CNS",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "COIAB",
+   "nome": "COIAB",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CONIC",
+   "nome": "CONIC",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CONTAG",
+   "nome": "CONTAG",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CONTRAF",
+   "nome": "CONTRAF",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CPT",
+   "nome": "CPT",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CUT",
+   "nome": "CUT",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ESQUEL",
+   "nome": "ESQUEL",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FAS",
+   "nome": "FAS",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FASE",
+   "nome": "FASE",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FBOMS",
+   "nome": "FBOMS",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FETRAF",
+   "nome": "FETRAF",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FPMC",
+   "nome": "FPMC",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FUNBIO",
+   "nome": "FUNBIO",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FVA",
+   "nome": "FVA",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "GIZ",
+   "nome": "GIZ",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "GREENPEACE",
+   "nome": "GREENPEACE",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "GTA",
+   "nome": "GTA",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ICLEI",
+   "nome": "ICLEI",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ICV",
+   "nome": "ICV",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IDEC",
+   "nome": "IDEC",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IDESAM",
+   "nome": "IDESAM",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IDS",
+   "nome": "IDS",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IEB",
+   "nome": "IEB",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IMAFLORA",
+   "nome": "IMAFLORA",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IMAZON",
+   "nome": "IMAZON",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IOS",
+   "nome": "IOS",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IPAM",
+   "nome": "IPAM",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IPÊ",
+   "nome": "IPÊ",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ISA",
+   "nome": "ISA",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ISER",
+   "nome": "ISER",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "IUCN",
+   "nome": "IUCN",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "KKL",
+   "nome": "KKL",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "METODISTA",
+   "nome": "METODISTA",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "MST",
+   "nome": "MST",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "OC",
+   "nome": "OC",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "OREDD",
+   "nome": "OREDD",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ORSA",
+   "nome": "ORSA",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "OXFAM",
+   "nome": "OXFAM",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "PEABIRU",
+   "nome": "PEABIRU",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SINTRAF",
+   "nome": "SINTRAF",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SOS",
+   "nome": "SOS",
+   "tipo": "Sociedade civil",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "TNC",
+   "nome": "TNC",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "WRI",
+   "nome": "WRI",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "WWF",
+   "nome": "WWF",
+   "tipo": "Sociedade civil",
+   "setor": "Respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "ANDI",
+   "nome": "ANDI",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "CBN",
+   "nome": "CBN",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "EPOCA",
+   "nome": "EPOCA",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "FOLHA",
+   "nome": "FOLHA",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "GLOBO N",
+   "nome": "GLOBO N",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "O GLOBO",
+   "nome": "O GLOBO",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "OESP",
+   "nome": "OESP",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "RE",
+   "nome": "RE",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "SBT",
+   "nome": "SBT",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "TV GLOBO",
+   "nome": "TV GLOBO",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  },
+  {
+   "id": "VE",
+   "nome": "VE",
+   "tipo": "Mídia",
+   "setor": "Não respondente",
+   "regiao": "—"
+  }
+ ],
+ "edges": [
+  {
+   "source": "AKATU",
+   "target": "EPOCA",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "NATURA",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "NESTLE",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "O GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "RE",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "SBT",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "TV GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "AKATU",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "ALCOA",
+   "target": "CEBDS",
+   "weight": 1
+  },
+  {
+   "source": "ALCOA",
+   "target": "CNI",
+   "weight": 1
+  },
+  {
+   "source": "AT",
+   "target": "ESALQ/USP",
+   "weight": 1
+  },
+  {
+   "source": "AT",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "AT",
+   "target": "IMAFLORA",
+   "weight": 1
+  },
+  {
+   "source": "AT",
+   "target": "IMAZON",
+   "weight": 2
+  },
+  {
+   "source": "AT",
+   "target": "JBS",
+   "weight": 1
+  },
+  {
+   "source": "AT",
+   "target": "MARFRIG",
+   "weight": 1
+  },
+  {
+   "source": "AVINA",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "AVINA",
+   "target": "ICV",
+   "weight": 1
+  },
+  {
+   "source": "AVINA",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "AVINA",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "BB",
+   "target": "CEBDS",
+   "weight": 1
+  },
+  {
+   "source": "BB",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "BB",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "FAS",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "MF",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "BID",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "CEBDS",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "DURATEX",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "FAS",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "JBS",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "MARFRIG",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "PEABIRU",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "BNDES",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "CBN",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "EPOCA",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "FAPESP",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "FOLHA",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "O GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "OESP",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "RE",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIO",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "CBN",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "CI",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "EPOCA",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "FOLHA",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "ICV",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "IEB",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "IUCN",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "JBS",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "OESP",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "RE",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "TV GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "BOTICARIOF",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "BOVESPA",
+   "target": "DURATEX",
+   "weight": 1
+  },
+  {
+   "source": "BOVESPA",
+   "target": "PAODEACUCAR",
+   "weight": 1
+  },
+  {
+   "source": "BUNGE",
+   "target": "CNI",
+   "weight": 1
+  },
+  {
+   "source": "CAPES",
+   "target": "CONTAG",
+   "weight": 1
+  },
+  {
+   "source": "CAPES",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CAPES",
+   "target": "FPMC",
+   "weight": 1
+  },
+  {
+   "source": "CAPES",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "CARGILL",
+   "target": "CNI",
+   "weight": 1
+  },
+  {
+   "source": "CARGILL",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "CBN",
+   "target": "CEBDS",
+   "weight": 1
+  },
+  {
+   "source": "CBN",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "CBN",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "CBN",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "CBN",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "CBN",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "CC",
+   "target": "CNI",
+   "weight": 1
+  },
+  {
+   "source": "CC",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "COSAN",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "ELETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "ELETRONUCLEAR",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "EPOCA",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "FAS",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "FIBRIA",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "FOLHA",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "GERDAU",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "GLOBO N",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "NATURA",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "NESTLE",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "O GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "ODEBRECHT",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "OESP",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "PETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "RE",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "SBT",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "SC",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "SUZANO",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "TV GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "VALE",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "CEBDS",
+   "target": "VOTORANTIM",
+   "weight": 2
+  },
+  {
+   "source": "CI",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CI",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "CI",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "CLUA",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "CLUA",
+   "target": "ICV",
+   "weight": 1
+  },
+  {
+   "source": "CLUA",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "CLUA",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "CLUA",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "CNA",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CNA",
+   "target": "FIESP",
+   "weight": 1
+  },
+  {
+   "source": "CNA",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "COSAN",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "FIBRIA",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "FIESP",
+   "weight": 2
+  },
+  {
+   "source": "CNI",
+   "target": "GERDAU",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "JBS",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "KLABIN",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "MARFRIG",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "MF",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "NATURA",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "NESTLE",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "ODEBRECHT",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "PETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "SC",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "SUZANO",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "VALE",
+   "weight": 1
+  },
+  {
+   "source": "CNI",
+   "target": "VOTORANTIM",
+   "weight": 1
+  },
+  {
+   "source": "CNPq",
+   "target": "CONSEA",
+   "weight": 1
+  },
+  {
+   "source": "CNPq",
+   "target": "CONTAG",
+   "weight": 1
+  },
+  {
+   "source": "CNPq",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CNPq",
+   "target": "FPMC",
+   "weight": 1
+  },
+  {
+   "source": "CNPq",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "CNS",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "CNS",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "CNS",
+   "target": "IEB",
+   "weight": 1
+  },
+  {
+   "source": "CNS",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "CNS",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "COIAB",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "COIAB",
+   "target": "IEB",
+   "weight": 1
+  },
+  {
+   "source": "COIAB",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "COIAB",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "COPPE/UFRJ",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "EMBRAPA",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "ESALQ/USP",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "FEA/USP",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "IAG/USP",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "IEE/USP",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "INPE",
+   "weight": 1
+  },
+  {
+   "source": "CONSEA",
+   "target": "UNICAMP",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "CPT",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "EPE",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "FBOMS",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "FORDF",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "GREENPEACE",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "MF",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "NATURA",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "OXFAM",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "SBPC",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "VC",
+   "weight": 1
+  },
+  {
+   "source": "CONTAG",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "COPPE/UFRJ",
+   "target": "VOTORANTIM",
+   "weight": 1
+  },
+  {
+   "source": "CPT",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "CUT",
+   "target": "ESQUEL",
+   "weight": 1
+  },
+  {
+   "source": "DURATEX",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "DURATEX",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "FAPESP",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "FIESP",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "GIZ",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "GREENPEACE",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "ICONE",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "ICV",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "IMAFLORA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "INPA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "INPE",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "IPÊ",
+   "weight": 2
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "IPEA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MAPA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MCC",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MDA",
+   "weight": 2
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MEG",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MF",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MME",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "OXFAM",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "SBPC",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "SOS",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "USAID",
+   "weight": 2
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "VC",
+   "weight": 1
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "WRI",
+   "weight": 2
+  },
+  {
+   "source": "EMBRAPA",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "EPE",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "EPOCA",
+   "target": "ICV",
+   "weight": 1
+  },
+  {
+   "source": "EPOCA",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "EPOCA",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "EPOCA",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "EPOCA",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "ESALQ/USP",
+   "target": "FAS",
+   "weight": 1
+  },
+  {
+   "source": "ESALQ/USP",
+   "target": "FPMC",
+   "weight": 1
+  },
+  {
+   "source": "ESALQ/USP",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "ESALQ/USP",
+   "target": "VOTORANTIM",
+   "weight": 1
+  },
+  {
+   "source": "ESALQ/USP",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "FASE",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "FBOMS",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "FVA",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "GREENPEACE",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "GTA",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "ICLEI",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "ICV",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IEB",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IMAFLORA",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "ISER",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "IUCN",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "MST",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "OREDD",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "OXFAM",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "SOS",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "VC",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "ESQUEL",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "ETHOS",
+   "target": "FAS",
+   "weight": 1
+  },
+  {
+   "source": "ETHOS",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "ETHOS",
+   "target": "JBS",
+   "weight": 1
+  },
+  {
+   "source": "FAPESP",
+   "target": "FPMC",
+   "weight": 1
+  },
+  {
+   "source": "FAPESP",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "FAPESP",
+   "target": "SMA/SP",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "GIZ",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "INPA",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "IUCN",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "MME",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "NATURA",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "FAS",
+   "target": "OREDD",
+   "weight": 1
+  },
+  {
+   "source": "FASE",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "FBOMS",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "FBOMS",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "FBOMS",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "FEA/USP",
+   "target": "FPMC",
+   "weight": 1
+  },
+  {
+   "source": "FETRAF",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "FIBRIA",
+   "target": "FUNBIO",
+   "weight": 1
+  },
+  {
+   "source": "FIBRIA",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "ICONE",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "MCC",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "MF",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "FIESP",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "FOLHA",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "FOLHA",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "FOLHA",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "FOLHA",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "FOLHA",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "FORDF",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "FORDF",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "FORDF",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "GVces/FGV",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "IAG/USP",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "ICLEI",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "IEE/USP",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "INPE",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "FPMC",
+   "target": "UNICAMP",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "GIZ",
+   "weight": 2
+  },
+  {
+   "source": "FUNBIO",
+   "target": "GTA",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "IEB",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "IMAFLORA",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "IPAM",
+   "weight": 2
+  },
+  {
+   "source": "FUNBIO",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "KLABIN",
+   "weight": 2
+  },
+  {
+   "source": "FUNBIO",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "NATURA",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "ODEBRECHT",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "OREDD",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "USAID",
+   "weight": 2
+  },
+  {
+   "source": "FUNBIO",
+   "target": "VALE",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "VOTORANTIM",
+   "weight": 1
+  },
+  {
+   "source": "FUNBIO",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "GTA",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "INPA",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "IUCN",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "LBA",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "MAPA",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "MEG",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "FVA",
+   "target": "UFAM",
+   "weight": 1
+  },
+  {
+   "source": "GIZ",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "GIZ",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "GIZ",
+   "target": "PAODEACUCAR",
+   "weight": 1
+  },
+  {
+   "source": "GLOBO N",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "GLOBO N",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "GLOBO N",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "GREENPEACE",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "GREENPEACE",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "GREENPEACE",
+   "target": "IOS",
+   "weight": 1
+  },
+  {
+   "source": "GREENPEACE",
+   "target": "PAODEACUCAR",
+   "weight": 1
+  },
+  {
+   "source": "GTA",
+   "target": "IEB",
+   "weight": 1
+  },
+  {
+   "source": "GTA",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "GTA",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "GTA",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "GTA",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "GVces/FGV",
+   "target": "IDEC",
+   "weight": 1
+  },
+  {
+   "source": "GVces/FGV",
+   "target": "KLABIN",
+   "weight": 1
+  },
+  {
+   "source": "GVces/FGV",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "GVces/FGV",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "GVces/FGV",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "GVces/FGV",
+   "target": "PAODEACUCAR",
+   "weight": 1
+  },
+  {
+   "source": "IBGE",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "ICLEI",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "ICLEI",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "IDESAM",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "IMAFLORA",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "IMAZON",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "IPAM",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "PF",
+   "weight": 1
+  },
+  {
+   "source": "ICV",
+   "target": "USAID",
+   "weight": 2
+  },
+  {
+   "source": "ICV",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "O GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "OXFAM",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "RE",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "SBT",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "TV GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "VC",
+   "weight": 1
+  },
+  {
+   "source": "IDEC",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "IDESAM",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "IDESAM",
+   "target": "O GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "IDESAM",
+   "target": "OESP",
+   "weight": 1
+  },
+  {
+   "source": "IDESAM",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "IEB",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "IEB",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "IEE/USP",
+   "target": "SMA/SP",
+   "weight": 1
+  },
+  {
+   "source": "IEE/USP",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "IMAFLORA",
+   "target": "IOS",
+   "weight": 1
+  },
+  {
+   "source": "IMAFLORA",
+   "target": "IPÊ",
+   "weight": 1
+  },
+  {
+   "source": "IMAFLORA",
+   "target": "TETRA PAK",
+   "weight": 1
+  },
+  {
+   "source": "IMAFLORA",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "IMAFLORA",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "IOS",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "MAPA",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "O GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "OESP",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "PF",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "SBT",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "TV GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "IMAZON",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "INPE",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "INPE",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "IOS",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "IOS",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "IOS",
+   "target": "SOS",
+   "weight": 1
+  },
+  {
+   "source": "IOS",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "ISA",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "MCTI",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "MDA",
+   "weight": 2
+  },
+  {
+   "source": "IPAM",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "PF",
+   "weight": 1
+  },
+  {
+   "source": "IPAM",
+   "target": "USAID",
+   "weight": 2
+  },
+  {
+   "source": "IPAM",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "IUCN",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "KLABIN",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "MAPA",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "MOOREF",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "MPF",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "ODEBRECHT",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "PAODEACUCAR",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "PETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "IPÊ",
+   "target": "USAID",
+   "weight": 2
+  },
+  {
+   "source": "IPÊ",
+   "target": "VALE",
+   "weight": 1
+  },
+  {
+   "source": "ISA",
+   "target": "MDA",
+   "weight": 1
+  },
+  {
+   "source": "ISA",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "ISA",
+   "target": "OREDD",
+   "weight": 1
+  },
+  {
+   "source": "ISA",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "IUCN",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "JBS",
+   "target": "TV GLOBO",
+   "weight": 1
+  },
+  {
+   "source": "JBS",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "KKL",
+   "target": "PETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "KLABIN",
+   "target": "TETRA PAK",
+   "weight": 1
+  },
+  {
+   "source": "KLABIN",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "KLABIN",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "MAPA",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "MAPA",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MCC",
+   "target": "MDIC",
+   "weight": 1
+  },
+  {
+   "source": "MCC",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MCTI",
+   "target": "SMA/SP",
+   "weight": 1
+  },
+  {
+   "source": "MCTI",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MDA",
+   "target": "MF",
+   "weight": 1
+  },
+  {
+   "source": "MDA",
+   "target": "MMA",
+   "weight": 1
+  },
+  {
+   "source": "MDA",
+   "target": "MST",
+   "weight": 1
+  },
+  {
+   "source": "MDA",
+   "target": "PETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "MDIC",
+   "target": "MMA",
+   "weight": 2
+  },
+  {
+   "source": "MDIC",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MF",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MF",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "MME",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "MRE",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "MT",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "SMA/SP",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "MMA",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "MME",
+   "target": "MT",
+   "weight": 1
+  },
+  {
+   "source": "MME",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MRE",
+   "target": "UNICA",
+   "weight": 1
+  },
+  {
+   "source": "MRE",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "MRE",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "MT",
+   "target": "OC",
+   "weight": 1
+  },
+  {
+   "source": "O GLOBO",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "OC",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "OC",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "OC",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "OESP",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "OREDD",
+   "target": "TNC",
+   "weight": 1
+  },
+  {
+   "source": "PEABIRU",
+   "target": "PETROBRAS",
+   "weight": 1
+  },
+  {
+   "source": "RE",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "SBT",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "TNC",
+   "target": "USAID",
+   "weight": 1
+  },
+  {
+   "source": "TNC",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "TV GLOBO",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "USAID",
+   "target": "WRI",
+   "weight": 1
+  },
+  {
+   "source": "USAID",
+   "target": "WWF",
+   "weight": 1
+  },
+  {
+   "source": "VALE",
+   "target": "VE",
+   "weight": 1
+  },
+  {
+   "source": "VE",
+   "target": "WWF",
+   "weight": 1
+  }
+ ],
+ "arcs": [
+  [
+   "AKATU",
+   "EPOCA"
+  ],
+  [
+   "AKATU",
+   "NATURA"
+  ],
+  [
+   "AKATU",
+   "NESTLE"
+  ],
+  [
+   "AKATU",
+   "O GLOBO"
+  ],
+  [
+   "AKATU",
+   "RE"
+  ],
+  [
+   "AKATU",
+   "SBT"
+  ],
+  [
+   "AKATU",
+   "TV GLOBO"
+  ],
+  [
+   "AKATU",
+   "VE"
+  ],
+  [
+   "ALCOA",
+   "CEBDS"
+  ],
+  [
+   "ALCOA",
+   "CNI"
+  ],
+  [
+   "AT",
+   "ESALQ/USP"
+  ],
+  [
+   "AT",
+   "GVces/FGV"
+  ],
+  [
+   "AT",
+   "IMAFLORA"
+  ],
+  [
+   "AT",
+   "IMAZON"
+  ],
+  [
+   "AT",
+   "JBS"
+  ],
+  [
+   "AT",
+   "MARFRIG"
+  ],
+  [
+   "BID",
+   "MCTI"
+  ],
+  [
+   "BID",
+   "MF"
+  ],
+  [
+   "BID",
+   "MMA"
+  ],
+  [
+   "BOTICARIO",
+   "CBN"
+  ],
+  [
+   "BOTICARIO",
+   "EPOCA"
+  ],
+  [
+   "BOTICARIO",
+   "FAPESP"
+  ],
+  [
+   "BOTICARIO",
+   "FOLHA"
+  ],
+  [
+   "BOTICARIO",
+   "MMA"
+  ],
+  [
+   "BOTICARIO",
+   "O GLOBO"
+  ],
+  [
+   "BOTICARIO",
+   "OC"
+  ],
+  [
+   "BOTICARIO",
+   "OESP"
+  ],
+  [
+   "BOTICARIO",
+   "RE"
+  ],
+  [
+   "BOTICARIO",
+   "VE"
+  ],
+  [
+   "BOTICARIOF",
+   "CBN"
+  ],
+  [
+   "BOTICARIOF",
+   "CI"
+  ],
+  [
+   "BOTICARIOF",
+   "EPOCA"
+  ],
+  [
+   "BOTICARIOF",
+   "FOLHA"
+  ],
+  [
+   "BOTICARIOF",
+   "GVces/FGV"
+  ],
+  [
+   "BOTICARIOF",
+   "ICV"
+  ],
+  [
+   "BOTICARIOF",
+   "IDESAM"
+  ],
+  [
+   "BOTICARIOF",
+   "IEB"
+  ],
+  [
+   "BOTICARIOF",
+   "IMAZON"
+  ],
+  [
+   "BOTICARIOF",
+   "IPAM"
+  ],
+  [
+   "BOTICARIOF",
+   "IUCN"
+  ],
+  [
+   "BOTICARIOF",
+   "OC"
+  ],
+  [
+   "BOTICARIOF",
+   "OESP"
+  ],
+  [
+   "BOTICARIOF",
+   "RE"
+  ],
+  [
+   "BOTICARIOF",
+   "TNC"
+  ],
+  [
+   "BOTICARIOF",
+   "TV GLOBO"
+  ],
+  [
+   "BOTICARIOF",
+   "VE"
+  ],
+  [
+   "BOTICARIOF",
+   "WRI"
+  ],
+  [
+   "BOTICARIOF",
+   "WWF"
+  ],
+  [
+   "CEBDS",
+   "BB"
+  ],
+  [
+   "CEBDS",
+   "BNDES"
+  ],
+  [
+   "CEBDS",
+   "CBN"
+  ],
+  [
+   "CEBDS",
+   "COSAN"
+  ],
+  [
+   "CEBDS",
+   "ELETROBRAS"
+  ],
+  [
+   "CEBDS",
+   "ELETRONUCLEAR"
+  ],
+  [
+   "CEBDS",
+   "EPOCA"
+  ],
+  [
+   "CEBDS",
+   "FIBRIA"
+  ],
+  [
+   "CEBDS",
+   "FOLHA"
+  ],
+  [
+   "CEBDS",
+   "GERDAU"
+  ],
+  [
+   "CEBDS",
+   "GLOBO N"
+  ],
+  [
+   "CEBDS",
+   "NATURA"
+  ],
+  [
+   "CEBDS",
+   "NESTLE"
+  ],
+  [
+   "CEBDS",
+   "O GLOBO"
+  ],
+  [
+   "CEBDS",
+   "ODEBRECHT"
+  ],
+  [
+   "CEBDS",
+   "OESP"
+  ],
+  [
+   "CEBDS",
+   "PETROBRAS"
+  ],
+  [
+   "CEBDS",
+   "RE"
+  ],
+  [
+   "CEBDS",
+   "SBT"
+  ],
+  [
+   "CEBDS",
+   "SC"
+  ],
+  [
+   "CEBDS",
+   "SUZANO"
+  ],
+  [
+   "CEBDS",
+   "TV GLOBO"
+  ],
+  [
+   "CEBDS",
+   "VALE"
+  ],
+  [
+   "CEBDS",
+   "VE"
+  ],
+  [
+   "CEBDS",
+   "VOTORANTIM"
+  ],
+  [
+   "CNI",
+   "BUNGE"
+  ],
+  [
+   "CNI",
+   "CARGILL"
+  ],
+  [
+   "CNI",
+   "CC"
+  ],
+  [
+   "CNI",
+   "COSAN"
+  ],
+  [
+   "CNI",
+   "FIBRIA"
+  ],
+  [
+   "CNI",
+   "FIESP"
+  ],
+  [
+   "CNI",
+   "GERDAU"
+  ],
+  [
+   "CNI",
+   "JBS"
+  ],
+  [
+   "CNI",
+   "KLABIN"
+  ],
+  [
+   "CNI",
+   "MARFRIG"
+  ],
+  [
+   "CNI",
+   "MCTI"
+  ],
+  [
+   "CNI",
+   "MDIC"
+  ],
+  [
+   "CNI",
+   "MF"
+  ],
+  [
+   "CNI",
+   "MMA"
+  ],
+  [
+   "CNI",
+   "MRE"
+  ],
+  [
+   "CNI",
+   "NATURA"
+  ],
+  [
+   "CNI",
+   "NESTLE"
+  ],
+  [
+   "CNI",
+   "ODEBRECHT"
+  ],
+  [
+   "CNI",
+   "PETROBRAS"
+  ],
+  [
+   "CNI",
+   "SC"
+  ],
+  [
+   "CNI",
+   "SUZANO"
+  ],
+  [
+   "CNI",
+   "VALE"
+  ],
+  [
+   "CNI",
+   "VOTORANTIM"
+  ],
+  [
+   "CONSEA",
+   "CNPq"
+  ],
+  [
+   "CONSEA",
+   "COPPE/UFRJ"
+  ],
+  [
+   "CONSEA",
+   "EMBRAPA"
+  ],
+  [
+   "CONSEA",
+   "ESALQ/USP"
+  ],
+  [
+   "CONSEA",
+   "FEA/USP"
+  ],
+  [
+   "CONSEA",
+   "IAG/USP"
+  ],
+  [
+   "CONSEA",
+   "IEE/USP"
+  ],
+  [
+   "CONSEA",
+   "INPE"
+  ],
+  [
+   "CONSEA",
+   "UNICAMP"
+  ],
+  [
+   "CONTAG",
+   "CAPES"
+  ],
+  [
+   "CONTAG",
+   "CNPq"
+  ],
+  [
+   "CONTAG",
+   "CPT"
+  ],
+  [
+   "CONTAG",
+   "EPE"
+  ],
+  [
+   "CONTAG",
+   "FBOMS"
+  ],
+  [
+   "CONTAG",
+   "FORDF"
+  ],
+  [
+   "CONTAG",
+   "GREENPEACE"
+  ],
+  [
+   "CONTAG",
+   "GVces/FGV"
+  ],
+  [
+   "CONTAG",
+   "IDEC"
+  ],
+  [
+   "CONTAG",
+   "IMAZON"
+  ],
+  [
+   "CONTAG",
+   "ISA"
+  ],
+  [
+   "CONTAG",
+   "MCTI"
+  ],
+  [
+   "CONTAG",
+   "MF"
+  ],
+  [
+   "CONTAG",
+   "MMA"
+  ],
+  [
+   "CONTAG",
+   "MPF"
+  ],
+  [
+   "CONTAG",
+   "MRE"
+  ],
+  [
+   "CONTAG",
+   "NATURA"
+  ],
+  [
+   "CONTAG",
+   "OC"
+  ],
+  [
+   "CONTAG",
+   "OXFAM"
+  ],
+  [
+   "CONTAG",
+   "SBPC"
+  ],
+  [
+   "CONTAG",
+   "VC"
+  ],
+  [
+   "CONTAG",
+   "WWF"
+  ],
+  [
+   "DURATEX",
+   "BNDES"
+  ],
+  [
+   "DURATEX",
+   "BOVESPA"
+  ],
+  [
+   "DURATEX",
+   "GVces/FGV"
+  ],
+  [
+   "DURATEX",
+   "MMA"
+  ],
+  [
+   "EMBRAPA",
+   "BB"
+  ],
+  [
+   "EMBRAPA",
+   "BID"
+  ],
+  [
+   "EMBRAPA",
+   "BNDES"
+  ],
+  [
+   "EMBRAPA",
+   "CAPES"
+  ],
+  [
+   "EMBRAPA",
+   "CEBDS"
+  ],
+  [
+   "EMBRAPA",
+   "CI"
+  ],
+  [
+   "EMBRAPA",
+   "CNA"
+  ],
+  [
+   "EMBRAPA",
+   "CNI"
+  ],
+  [
+   "EMBRAPA",
+   "CNPq"
+  ],
+  [
+   "EMBRAPA",
+   "FAPESP"
+  ],
+  [
+   "EMBRAPA",
+   "FIESP"
+  ],
+  [
+   "EMBRAPA",
+   "GIZ"
+  ],
+  [
+   "EMBRAPA",
+   "GREENPEACE"
+  ],
+  [
+   "EMBRAPA",
+   "GVces/FGV"
+  ],
+  [
+   "EMBRAPA",
+   "ICONE"
+  ],
+  [
+   "EMBRAPA",
+   "IMAFLORA"
+  ],
+  [
+   "EMBRAPA",
+   "IMAZON"
+  ],
+  [
+   "EMBRAPA",
+   "INPA"
+  ],
+  [
+   "EMBRAPA",
+   "INPE"
+  ],
+  [
+   "EMBRAPA",
+   "IPAM"
+  ],
+  [
+   "EMBRAPA",
+   "IPÊ"
+  ],
+  [
+   "EMBRAPA",
+   "IPEA"
+  ],
+  [
+   "EMBRAPA",
+   "ISA"
+  ],
+  [
+   "EMBRAPA",
+   "MAPA"
+  ],
+  [
+   "EMBRAPA",
+   "MCC"
+  ],
+  [
+   "EMBRAPA",
+   "MCTI"
+  ],
+  [
+   "EMBRAPA",
+   "MDA"
+  ],
+  [
+   "EMBRAPA",
+   "MDIC"
+  ],
+  [
+   "EMBRAPA",
+   "MEG"
+  ],
+  [
+   "EMBRAPA",
+   "MF"
+  ],
+  [
+   "EMBRAPA",
+   "MMA"
+  ],
+  [
+   "EMBRAPA",
+   "MME"
+  ],
+  [
+   "EMBRAPA",
+   "MPF"
+  ],
+  [
+   "EMBRAPA",
+   "MRE"
+  ],
+  [
+   "EMBRAPA",
+   "OC"
+  ],
+  [
+   "EMBRAPA",
+   "OXFAM"
+  ],
+  [
+   "EMBRAPA",
+   "SBPC"
+  ],
+  [
+   "EMBRAPA",
+   "SOS"
+  ],
+  [
+   "EMBRAPA",
+   "TNC"
+  ],
+  [
+   "EMBRAPA",
+   "UNICA"
+  ],
+  [
+   "EMBRAPA",
+   "USAID"
+  ],
+  [
+   "EMBRAPA",
+   "VC"
+  ],
+  [
+   "EMBRAPA",
+   "WRI"
+  ],
+  [
+   "EMBRAPA",
+   "WWF"
+  ],
+  [
+   "ESQUEL",
+   "AVINA"
+  ],
+  [
+   "ESQUEL",
+   "BNDES"
+  ],
+  [
+   "ESQUEL",
+   "BOTICARIOF"
+  ],
+  [
+   "ESQUEL",
+   "CI"
+  ],
+  [
+   "ESQUEL",
+   "CNS"
+  ],
+  [
+   "ESQUEL",
+   "COIAB"
+  ],
+  [
+   "ESQUEL",
+   "CPT"
+  ],
+  [
+   "ESQUEL",
+   "CUT"
+  ],
+  [
+   "ESQUEL",
+   "FASE"
+  ],
+  [
+   "ESQUEL",
+   "FBOMS"
+  ],
+  [
+   "ESQUEL",
+   "FUNBIO"
+  ],
+  [
+   "ESQUEL",
+   "FVA"
+  ],
+  [
+   "ESQUEL",
+   "GREENPEACE"
+  ],
+  [
+   "ESQUEL",
+   "GTA"
+  ],
+  [
+   "ESQUEL",
+   "ICLEI"
+  ],
+  [
+   "ESQUEL",
+   "ICV"
+  ],
+  [
+   "ESQUEL",
+   "IDEC"
+  ],
+  [
+   "ESQUEL",
+   "IDESAM"
+  ],
+  [
+   "ESQUEL",
+   "IEB"
+  ],
+  [
+   "ESQUEL",
+   "IMAFLORA"
+  ],
+  [
+   "ESQUEL",
+   "IMAZON"
+  ],
+  [
+   "ESQUEL",
+   "IPAM"
+  ],
+  [
+   "ESQUEL",
+   "IPÊ"
+  ],
+  [
+   "ESQUEL",
+   "ISA"
+  ],
+  [
+   "ESQUEL",
+   "ISER"
+  ],
+  [
+   "ESQUEL",
+   "IUCN"
+  ],
+  [
+   "ESQUEL",
+   "MCTI"
+  ],
+  [
+   "ESQUEL",
+   "MST"
+  ],
+  [
+   "ESQUEL",
+   "OC"
+  ],
+  [
+   "ESQUEL",
+   "OREDD"
+  ],
+  [
+   "ESQUEL",
+   "OXFAM"
+  ],
+  [
+   "ESQUEL",
+   "SOS"
+  ],
+  [
+   "ESQUEL",
+   "TNC"
+  ],
+  [
+   "ESQUEL",
+   "VC"
+  ],
+  [
+   "ESQUEL",
+   "WRI"
+  ],
+  [
+   "ESQUEL",
+   "WWF"
+  ],
+  [
+   "FAS",
+   "BID"
+  ],
+  [
+   "FAS",
+   "BNDES"
+  ],
+  [
+   "FAS",
+   "CEBDS"
+  ],
+  [
+   "FAS",
+   "ESALQ/USP"
+  ],
+  [
+   "FAS",
+   "ETHOS"
+  ],
+  [
+   "FAS",
+   "GIZ"
+  ],
+  [
+   "FAS",
+   "GVces/FGV"
+  ],
+  [
+   "FAS",
+   "IDESAM"
+  ],
+  [
+   "FAS",
+   "IMAZON"
+  ],
+  [
+   "FAS",
+   "INPA"
+  ],
+  [
+   "FAS",
+   "IUCN"
+  ],
+  [
+   "FAS",
+   "MMA"
+  ],
+  [
+   "FAS",
+   "MME"
+  ],
+  [
+   "FAS",
+   "MOOREF"
+  ],
+  [
+   "FAS",
+   "MRE"
+  ],
+  [
+   "FAS",
+   "NATURA"
+  ],
+  [
+   "FAS",
+   "OC"
+  ],
+  [
+   "FAS",
+   "OREDD"
+  ],
+  [
+   "FIESP",
+   "CNA"
+  ],
+  [
+   "FIESP",
+   "CNI"
+  ],
+  [
+   "FIESP",
+   "ICONE"
+  ],
+  [
+   "FIESP",
+   "MCC"
+  ],
+  [
+   "FIESP",
+   "MCTI"
+  ],
+  [
+   "FIESP",
+   "MDIC"
+  ],
+  [
+   "FIESP",
+   "MF"
+  ],
+  [
+   "FIESP",
+   "MMA"
+  ],
+  [
+   "FIESP",
+   "MRE"
+  ],
+  [
+   "FIESP",
+   "VE"
+  ],
+  [
+   "FPMC",
+   "CAPES"
+  ],
+  [
+   "FPMC",
+   "CNPq"
+  ],
+  [
+   "FPMC",
+   "ESALQ/USP"
+  ],
+  [
+   "FPMC",
+   "FAPESP"
+  ],
+  [
+   "FPMC",
+   "FEA/USP"
+  ],
+  [
+   "FPMC",
+   "GVces/FGV"
+  ],
+  [
+   "FPMC",
+   "IAG/USP"
+  ],
+  [
+   "FPMC",
+   "ICLEI"
+  ],
+  [
+   "FPMC",
+   "IEE/USP"
+  ],
+  [
+   "FPMC",
+   "INPE"
+  ],
+  [
+   "FPMC",
+   "MDIC"
+  ],
+  [
+   "FPMC",
+   "MMA"
+  ],
+  [
+   "FPMC",
+   "MPF"
+  ],
+  [
+   "FPMC",
+   "MRE"
+  ],
+  [
+   "FPMC",
+   "UNICAMP"
+  ],
+  [
+   "FUNBIO",
+   "BID"
+  ],
+  [
+   "FUNBIO",
+   "BNDES"
+  ],
+  [
+   "FUNBIO",
+   "CARGILL"
+  ],
+  [
+   "FUNBIO",
+   "CBN"
+  ],
+  [
+   "FUNBIO",
+   "CC"
+  ],
+  [
+   "FUNBIO",
+   "CLUA"
+  ],
+  [
+   "FUNBIO",
+   "CNS"
+  ],
+  [
+   "FUNBIO",
+   "FIBRIA"
+  ],
+  [
+   "FUNBIO",
+   "GIZ"
+  ],
+  [
+   "FUNBIO",
+   "GTA"
+  ],
+  [
+   "FUNBIO",
+   "IEB"
+  ],
+  [
+   "FUNBIO",
+   "IMAFLORA"
+  ],
+  [
+   "FUNBIO",
+   "IMAZON"
+  ],
+  [
+   "FUNBIO",
+   "IPAM"
+  ],
+  [
+   "FUNBIO",
+   "ISA"
+  ],
+  [
+   "FUNBIO",
+   "KLABIN"
+  ],
+  [
+   "FUNBIO",
+   "MMA"
+  ],
+  [
+   "FUNBIO",
+   "MOOREF"
+  ],
+  [
+   "FUNBIO",
+   "NATURA"
+  ],
+  [
+   "FUNBIO",
+   "OC"
+  ],
+  [
+   "FUNBIO",
+   "ODEBRECHT"
+  ],
+  [
+   "FUNBIO",
+   "OREDD"
+  ],
+  [
+   "FUNBIO",
+   "USAID"
+  ],
+  [
+   "FUNBIO",
+   "VALE"
+  ],
+  [
+   "FUNBIO",
+   "VE"
+  ],
+  [
+   "FUNBIO",
+   "VOTORANTIM"
+  ],
+  [
+   "FUNBIO",
+   "WRI"
+  ],
+  [
+   "FVA",
+   "GTA"
+  ],
+  [
+   "FVA",
+   "INPA"
+  ],
+  [
+   "FVA",
+   "IUCN"
+  ],
+  [
+   "FVA",
+   "LBA"
+  ],
+  [
+   "FVA",
+   "MAPA"
+  ],
+  [
+   "FVA",
+   "MDA"
+  ],
+  [
+   "FVA",
+   "MEG"
+  ],
+  [
+   "FVA",
+   "MMA"
+  ],
+  [
+   "FVA",
+   "MPF"
+  ],
+  [
+   "FVA",
+   "UFAM"
+  ],
+  [
+   "GIZ",
+   "FUNBIO"
+  ],
+  [
+   "GIZ",
+   "MMA"
+  ],
+  [
+   "GVces/FGV",
+   "MDIC"
+  ],
+  [
+   "GVces/FGV",
+   "MMA"
+  ],
+  [
+   "GVces/FGV",
+   "OC"
+  ],
+  [
+   "IBGE",
+   "MMA"
+  ],
+  [
+   "ICV",
+   "AVINA"
+  ],
+  [
+   "ICV",
+   "CLUA"
+  ],
+  [
+   "ICV",
+   "EMBRAPA"
+  ],
+  [
+   "ICV",
+   "EPOCA"
+  ],
+  [
+   "ICV",
+   "IDESAM"
+  ],
+  [
+   "ICV",
+   "IMAFLORA"
+  ],
+  [
+   "ICV",
+   "IMAZON"
+  ],
+  [
+   "ICV",
+   "IPAM"
+  ],
+  [
+   "ICV",
+   "ISA"
+  ],
+  [
+   "ICV",
+   "MOOREF"
+  ],
+  [
+   "ICV",
+   "PF"
+  ],
+  [
+   "ICV",
+   "USAID"
+  ],
+  [
+   "ICV",
+   "WRI"
+  ],
+  [
+   "IDEC",
+   "CBN"
+  ],
+  [
+   "IDEC",
+   "EPOCA"
+  ],
+  [
+   "IDEC",
+   "ETHOS"
+  ],
+  [
+   "IDEC",
+   "FASE"
+  ],
+  [
+   "IDEC",
+   "FBOMS"
+  ],
+  [
+   "IDEC",
+   "FOLHA"
+  ],
+  [
+   "IDEC",
+   "FORDF"
+  ],
+  [
+   "IDEC",
+   "FPMC"
+  ],
+  [
+   "IDEC",
+   "GLOBO N"
+  ],
+  [
+   "IDEC",
+   "GREENPEACE"
+  ],
+  [
+   "IDEC",
+   "GVces/FGV"
+  ],
+  [
+   "IDEC",
+   "O GLOBO"
+  ],
+  [
+   "IDEC",
+   "OXFAM"
+  ],
+  [
+   "IDEC",
+   "RE"
+  ],
+  [
+   "IDEC",
+   "SBT"
+  ],
+  [
+   "IDEC",
+   "TV GLOBO"
+  ],
+  [
+   "IDEC",
+   "VC"
+  ],
+  [
+   "IDEC",
+   "VE"
+  ],
+  [
+   "IDESAM",
+   "AVINA"
+  ],
+  [
+   "IDESAM",
+   "EPOCA"
+  ],
+  [
+   "IDESAM",
+   "FOLHA"
+  ],
+  [
+   "IDESAM",
+   "MOOREF"
+  ],
+  [
+   "IDESAM",
+   "O GLOBO"
+  ],
+  [
+   "IDESAM",
+   "OESP"
+  ],
+  [
+   "IEB",
+   "CNS"
+  ],
+  [
+   "IEB",
+   "COIAB"
+  ],
+  [
+   "IEB",
+   "GTA"
+  ],
+  [
+   "IEB",
+   "MMA"
+  ],
+  [
+   "IEB",
+   "OC"
+  ],
+  [
+   "IMAZON",
+   "AT"
+  ],
+  [
+   "IMAZON",
+   "CBN"
+  ],
+  [
+   "IMAZON",
+   "CLUA"
+  ],
+  [
+   "IMAZON",
+   "EPOCA"
+  ],
+  [
+   "IMAZON",
+   "FOLHA"
+  ],
+  [
+   "IMAZON",
+   "FORDF"
+  ],
+  [
+   "IMAZON",
+   "GLOBO N"
+  ],
+  [
+   "IMAZON",
+   "GREENPEACE"
+  ],
+  [
+   "IMAZON",
+   "MAPA"
+  ],
+  [
+   "IMAZON",
+   "MMA"
+  ],
+  [
+   "IMAZON",
+   "MOOREF"
+  ],
+  [
+   "IMAZON",
+   "MPF"
+  ],
+  [
+   "IMAZON",
+   "O GLOBO"
+  ],
+  [
+   "IMAZON",
+   "OC"
+  ],
+  [
+   "IMAZON",
+   "OESP"
+  ],
+  [
+   "IMAZON",
+   "PF"
+  ],
+  [
+   "IMAZON",
+   "SBT"
+  ],
+  [
+   "IMAZON",
+   "TV GLOBO"
+  ],
+  [
+   "IMAZON",
+   "WRI"
+  ],
+  [
+   "IOS",
+   "GREENPEACE"
+  ],
+  [
+   "IOS",
+   "IMAFLORA"
+  ],
+  [
+   "IOS",
+   "IMAZON"
+  ],
+  [
+   "IOS",
+   "MDA"
+  ],
+  [
+   "IOS",
+   "MMA"
+  ],
+  [
+   "IOS",
+   "SOS"
+  ],
+  [
+   "IOS",
+   "WWF"
+  ],
+  [
+   "IPAM",
+   "AVINA"
+  ],
+  [
+   "IPAM",
+   "BNDES"
+  ],
+  [
+   "IPAM",
+   "CBN"
+  ],
+  [
+   "IPAM",
+   "CLUA"
+  ],
+  [
+   "IPAM",
+   "CNS"
+  ],
+  [
+   "IPAM",
+   "COIAB"
+  ],
+  [
+   "IPAM",
+   "FBOMS"
+  ],
+  [
+   "IPAM",
+   "FOLHA"
+  ],
+  [
+   "IPAM",
+   "FORDF"
+  ],
+  [
+   "IPAM",
+   "FUNBIO"
+  ],
+  [
+   "IPAM",
+   "GTA"
+  ],
+  [
+   "IPAM",
+   "ISA"
+  ],
+  [
+   "IPAM",
+   "MCTI"
+  ],
+  [
+   "IPAM",
+   "MDA"
+  ],
+  [
+   "IPAM",
+   "MMA"
+  ],
+  [
+   "IPAM",
+   "MOOREF"
+  ],
+  [
+   "IPAM",
+   "MPF"
+  ],
+  [
+   "IPAM",
+   "OC"
+  ],
+  [
+   "IPAM",
+   "PF"
+  ],
+  [
+   "IPAM",
+   "USAID"
+  ],
+  [
+   "IPAM",
+   "VE"
+  ],
+  [
+   "IPÊ",
+   "BNDES"
+  ],
+  [
+   "IPÊ",
+   "CAPES"
+  ],
+  [
+   "IPÊ",
+   "CNPq"
+  ],
+  [
+   "IPÊ",
+   "EMBRAPA"
+  ],
+  [
+   "IPÊ",
+   "ESALQ/USP"
+  ],
+  [
+   "IPÊ",
+   "FAPESP"
+  ],
+  [
+   "IPÊ",
+   "FIBRIA"
+  ],
+  [
+   "IPÊ",
+   "FUNBIO"
+  ],
+  [
+   "IPÊ",
+   "GIZ"
+  ],
+  [
+   "IPÊ",
+   "IMAFLORA"
+  ],
+  [
+   "IPÊ",
+   "IUCN"
+  ],
+  [
+   "IPÊ",
+   "KLABIN"
+  ],
+  [
+   "IPÊ",
+   "MAPA"
+  ],
+  [
+   "IPÊ",
+   "MDA"
+  ],
+  [
+   "IPÊ",
+   "MMA"
+  ],
+  [
+   "IPÊ",
+   "MOOREF"
+  ],
+  [
+   "IPÊ",
+   "MPF"
+  ],
+  [
+   "IPÊ",
+   "OC"
+  ],
+  [
+   "IPÊ",
+   "ODEBRECHT"
+  ],
+  [
+   "IPÊ",
+   "PETROBRAS"
+  ],
+  [
+   "IPÊ",
+   "USAID"
+  ],
+  [
+   "IPÊ",
+   "VALE"
+  ],
+  [
+   "ISA",
+   "GTA"
+  ],
+  [
+   "ISA",
+   "OC"
+  ],
+  [
+   "ISA",
+   "OREDD"
+  ],
+  [
+   "JBS",
+   "BNDES"
+  ],
+  [
+   "JBS",
+   "BOTICARIOF"
+  ],
+  [
+   "JBS",
+   "ETHOS"
+  ],
+  [
+   "JBS",
+   "TV GLOBO"
+  ],
+  [
+   "JBS",
+   "VE"
+  ],
+  [
+   "KKL",
+   "PETROBRAS"
+  ],
+  [
+   "KLABIN",
+   "FUNBIO"
+  ],
+  [
+   "KLABIN",
+   "GVces/FGV"
+  ],
+  [
+   "KLABIN",
+   "TNC"
+  ],
+  [
+   "KLABIN",
+   "WWF"
+  ],
+  [
+   "MARFRIG",
+   "BNDES"
+  ],
+  [
+   "MDA",
+   "BNDES"
+  ],
+  [
+   "MDA",
+   "CNS"
+  ],
+  [
+   "MDA",
+   "COIAB"
+  ],
+  [
+   "MDA",
+   "CONTAG"
+  ],
+  [
+   "MDA",
+   "EMBRAPA"
+  ],
+  [
+   "MDA",
+   "FETRAF"
+  ],
+  [
+   "MDA",
+   "GTA"
+  ],
+  [
+   "MDA",
+   "IMAZON"
+  ],
+  [
+   "MDA",
+   "INPE"
+  ],
+  [
+   "MDA",
+   "IPAM"
+  ],
+  [
+   "MDA",
+   "ISA"
+  ],
+  [
+   "MDA",
+   "MF"
+  ],
+  [
+   "MDA",
+   "MST"
+  ],
+  [
+   "MDA",
+   "PETROBRAS"
+  ],
+  [
+   "MDIC",
+   "BNDES"
+  ],
+  [
+   "MDIC",
+   "MCC"
+  ],
+  [
+   "MDIC",
+   "MMA"
+  ],
+  [
+   "MMA",
+   "MAPA"
+  ],
+  [
+   "MMA",
+   "MDA"
+  ],
+  [
+   "MMA",
+   "MDIC"
+  ],
+  [
+   "MMA",
+   "MME"
+  ],
+  [
+   "MMA",
+   "MRE"
+  ],
+  [
+   "MT",
+   "MMA"
+  ],
+  [
+   "MT",
+   "MME"
+  ],
+  [
+   "MT",
+   "OC"
+  ],
+  [
+   "PAODEACUCAR",
+   "BOVESPA"
+  ],
+  [
+   "PAODEACUCAR",
+   "GIZ"
+  ],
+  [
+   "PAODEACUCAR",
+   "GREENPEACE"
+  ],
+  [
+   "PAODEACUCAR",
+   "GVces/FGV"
+  ],
+  [
+   "PAODEACUCAR",
+   "IPÊ"
+  ],
+  [
+   "PEABIRU",
+   "BNDES"
+  ],
+  [
+   "PEABIRU",
+   "PETROBRAS"
+  ],
+  [
+   "SMA/SP",
+   "FAPESP"
+  ],
+  [
+   "SMA/SP",
+   "IEE/USP"
+  ],
+  [
+   "SMA/SP",
+   "MCTI"
+  ],
+  [
+   "SMA/SP",
+   "MMA"
+  ],
+  [
+   "TETRA PAK",
+   "IMAFLORA"
+  ],
+  [
+   "TETRA PAK",
+   "KLABIN"
+  ],
+  [
+   "TNC",
+   "BNDES"
+  ],
+  [
+   "TNC",
+   "MMA"
+  ],
+  [
+   "TNC",
+   "OREDD"
+  ],
+  [
+   "UNICA",
+   "CNA"
+  ],
+  [
+   "UNICA",
+   "CNI"
+  ],
+  [
+   "UNICA",
+   "EPE"
+  ],
+  [
+   "UNICA",
+   "MAPA"
+  ],
+  [
+   "UNICA",
+   "MCC"
+  ],
+  [
+   "UNICA",
+   "MCTI"
+  ],
+  [
+   "UNICA",
+   "MDIC"
+  ],
+  [
+   "UNICA",
+   "MF"
+  ],
+  [
+   "UNICA",
+   "MMA"
+  ],
+  [
+   "UNICA",
+   "MME"
+  ],
+  [
+   "UNICA",
+   "MRE"
+  ],
+  [
+   "USAID",
+   "BID"
+  ],
+  [
+   "USAID",
+   "EMBRAPA"
+  ],
+  [
+   "USAID",
+   "FUNBIO"
+  ],
+  [
+   "USAID",
+   "ICV"
+  ],
+  [
+   "USAID",
+   "IDESAM"
+  ],
+  [
+   "USAID",
+   "IMAFLORA"
+  ],
+  [
+   "USAID",
+   "IMAZON"
+  ],
+  [
+   "USAID",
+   "IPAM"
+  ],
+  [
+   "USAID",
+   "IPÊ"
+  ],
+  [
+   "USAID",
+   "ISA"
+  ],
+  [
+   "USAID",
+   "MMA"
+  ],
+  [
+   "USAID",
+   "MRE"
+  ],
+  [
+   "USAID",
+   "OC"
+  ],
+  [
+   "USAID",
+   "TNC"
+  ],
+  [
+   "USAID",
+   "WRI"
+  ],
+  [
+   "USAID",
+   "WWF"
+  ],
+  [
+   "VALE",
+   "VE"
+  ],
+  [
+   "VOTORANTIM",
+   "CEBDS"
+  ],
+  [
+   "VOTORANTIM",
+   "COPPE/UFRJ"
+  ],
+  [
+   "VOTORANTIM",
+   "ESALQ/USP"
+  ],
+  [
+   "WRI",
+   "BNDES"
+  ],
+  [
+   "WRI",
+   "CI"
+  ],
+  [
+   "WRI",
+   "CLUA"
+  ],
+  [
+   "WRI",
+   "EMBRAPA"
+  ],
+  [
+   "WRI",
+   "ESALQ/USP"
+  ],
+  [
+   "WRI",
+   "ICLEI"
+  ],
+  [
+   "WRI",
+   "IEE/USP"
+  ],
+  [
+   "WRI",
+   "IMAFLORA"
+  ],
+  [
+   "WRI",
+   "INPE"
+  ],
+  [
+   "WRI",
+   "IUCN"
+  ],
+  [
+   "WRI",
+   "MF"
+  ],
+  [
+   "WRI",
+   "MMA"
+  ],
+  [
+   "WRI",
+   "OC"
+  ],
+  [
+   "WRI",
+   "TNC"
+  ],
+  [
+   "WWF",
+   "BB"
+  ],
+  [
+   "WWF",
+   "BNDES"
+  ],
+  [
+   "WWF",
+   "CBN"
+  ],
+  [
+   "WWF",
+   "EPOCA"
+  ],
+  [
+   "WWF",
+   "FBOMS"
+  ],
+  [
+   "WWF",
+   "FOLHA"
+  ],
+  [
+   "WWF",
+   "GLOBO N"
+  ],
+  [
+   "WWF",
+   "GTA"
+  ],
+  [
+   "WWF",
+   "ICLEI"
+  ],
+  [
+   "WWF",
+   "MMA"
+  ],
+  [
+   "WWF",
+   "MRE"
+  ],
+  [
+   "WWF",
+   "O GLOBO"
+  ],
+  [
+   "WWF",
+   "OC"
+  ],
+  [
+   "WWF",
+   "OESP"
+  ],
+  [
+   "WWF",
+   "RE"
+  ],
+  [
+   "WWF",
+   "SBT"
+  ],
+  [
+   "WWF",
+   "TV GLOBO"
+  ],
+  [
+   "WWF",
+   "VE"
+  ]
+ ],
+ "rotulos": {
+  "setor": "Respondente",
+  "peso": "Laço mínimo (1 = qualquer fluxo, 2 = troca nos dois sentidos)"
+ }
+}

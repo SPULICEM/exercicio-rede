@@ -1,12 +1,16 @@
-# Laboratório de SNA: guia das análises e métricas
+# Analisando as redes da política climática de 2015: guia das análises e métricas
 
 Este documento descreve cada análise e cada métrica disponível na plataforma de análise de redes sociais (SNA), aba por aba. As fórmulas estão escritas em texto simples. Na notação, n é o número de atores (nós), m é o número de laços (arestas), k_i é o grau do ator i e d(i,j) é a distância geodésica (menor número de passos) entre i e j.
 
 ## 1. Dados
 
-A plataforma abre com dados reais de colaboração entre organizações brasileiras (arquivo mutual_colab_BR_15_01_20.xlsx). São 161 organizações divididas em cinco grupos: Governo (33), Academia (18), Empresas (47), Sociedade civil (52) e Mídia (11). Os nomes dos grupos foram inferidos a partir das organizações de cada código da planilha (1 a 5); confira se correspondem à classificação original.
+A plataforma analisa duas redes reais da política climática brasileira de 2015, escolhidas no seletor "Rede analisada". As duas têm as mesmas 161 organizações, divididas em cinco grupos: Governo (33), Academia (18), Empresas (47), Sociedade civil (52) e Mídia (11). Os nomes dos grupos foram inferidos a partir das organizações de cada código da planilha (1 a 5); confira se correspondem à classificação original.
 
-Os laços vêm de um questionário: 61 organizações responderam e indicaram com quem colaboram. Cada par citado vira um laço sem direção, com intensidade 1 quando só um lado citou o outro e 2 quando a citação foi recíproca. Há 723 laços, dos quais 85 recíprocos. Os 10 autolaços da planilha foram descartados. Como só os respondentes nomearam parceiros, 44 organizações citadas em nenhum laço aparecem isoladas (o filtro "Ocultar isolados" vem ligado) e pares de dois não respondentes nunca têm laço. O atributo Respondente (Sim/Não) permite filtrar e controlar esse efeito. Os dados não têm região, então os termos e filtros de região ficam ocultos.
+Rede de colaboração (arquivo mutual_colab_BR_15_01_20.xlsx): quem colabora com quem.
+
+Rede de troca de informação científica (arquivo oiginal_data_information_provider.xlsx): a partir da pergunta "Para quais organizações a sua organização fornece informação científica especializada?". São 526 fluxos de informação entre 510 pares de organizações, dos quais 16 nos dois sentidos. 49 organizações informaram fornecer informação a alguém.
+
+Nas duas redes os laços vêm de um questionário. Cada par citado vira um laço sem direção, com intensidade 1 quando só um lado citou o outro e 2 quando a citação foi nos dois sentidos. Na colaboração, 61 organizações responderam e há 723 laços, dos quais 85 recíprocos. Os autolaços das planilhas foram descartados. Como só os respondentes nomearam parceiros, organizações que ninguém citou aparecem isoladas (o filtro "Ocultar isolados" vem ligado) e pares de dois não respondentes nunca têm laço. O atributo Respondente permite filtrar esse efeito; ele indica quem citou ao menos uma organização naquela rede. A direção original das citações é usada nas métricas de grau de saída e de entrada (ver Métricas de atores). Os dados não têm região, então os termos e filtros de região ficam ocultos.
 
 A aba Dados também gera uma rede sintética de teste, com 50 atores em quatro escalas (International, National, Regional e Local), setor e região, e permite carregar dados próprios em JSON. O botão "Voltar aos dados reais" restaura a rede original.
 
@@ -24,7 +28,7 @@ Os filtros ficam no topo da página e valem ao mesmo tempo para o grafo e para t
 
 - **Ocultar isolados:** remove atores que ficaram sem nenhum laço depois dos outros filtros.
 
-O grafo usa um layout de forças (Fruchterman-Reingold), calculado uma vez sobre a rede completa, para que as posições não mudem ao filtrar. Atores fora do filtro aparecem como pontos cinza. É possível colorir os nós por tipologia ou por comunidade e definir o tamanho deles por grau, intermediação, proximidade, eigenvector, força ou tamanho efetivo. Clicar num ator destaca seus vizinhos diretos.
+O grafo oferece dois layouts, calculados uma vez sobre a rede completa para que as posições não mudem ao filtrar. Force-directed (Fruchterman-Reingold): laços funcionam como molas, todos os nós se repelem e uma leve gravidade mantém a rede no centro. Yifan Hu (Hu, 2005, o mesmo nome usado no Gephi): modelo mola-elétrico com passo adaptativo que aumenta enquanto a energia cai e diminui quando ela sobe, o que tende a separar melhor grupos e periferia; aqui roda em nível único, sem a aproximação de Barnes-Hut, desnecessária para cerca de 160 nós, e os atores isolados ficam num anel em volta. Atores fora do filtro aparecem como pontos cinza. É possível colorir os nós por tipologia ou por comunidade e definir o tamanho deles por grau, intermediação, proximidade, eigenvector, força ou tamanho efetivo. Clicar num ator destaca seus vizinhos diretos.
 
 ## 3. Aba Análise de rede (métricas globais)
 
@@ -153,6 +157,18 @@ Esta aba mede a posição de cada ator. Há um ranking dos 10 primeiros pela mé
 - **Como se calcula:** k_i = número de vizinhos de i.
 
 - **Como interpretar:** É a medida mais simples de popularidade ou atividade. Indica acesso direto a recursos e informação.
+
+### Cita / Fornece (grau de saída)
+
+- **O que é:** Número de organizações que o ator citou. Na rede de colaboração, parceiros citados; na rede de informação, organizações para as quais diz fornecer informação científica.
+
+- **Como interpretar:** Só respondentes têm grau de saída. Mede atividade declarada.
+
+### É citado / Recebe (grau de entrada)
+
+- **O que é:** Número de organizações que citaram o ator. Na rede de informação, quantas organizações dizem fornecer informação científica a ele.
+
+- **Como interpretar:** Mede reconhecimento ou procura. Não depende de o ator ter respondido, por isso é a medida de centralidade menos afetada por quem não respondeu.
 
 ### Força (grau ponderado)
 
@@ -288,85 +304,7 @@ Um buraco estrutural é a ausência de laço entre dois contatos de um ator. Que
 
 - **Na plataforma:** A tabela mostra os totais por tipologia e por ator. A coluna "Pares" é o total de pares intermediados.
 
-## 7. Aba Inferencial (ERGM)
-
-Esta aba testa se a tipologia ou a região dos atores ajudam a prever a formação de laços, usando modelos exponenciais de grafos aleatórios (ERGM). Diferente das abas descritivas, ela estima efeitos com erro padrão e teste de significância, e verifica por simulação se o modelo reproduz a rede observada. Usa a rede binária do filtro atual: existe laço ou não, sem considerar a intensidade.
-
-### ERGM
-
-- **O que é:** Modelo estatístico para a probabilidade de observar uma rede inteira, escrito em função de estatísticas da rede (número de laços, laços entre atores parecidos, triângulos etc.).
-
-- **Como se calcula:** P(Y = y) = exp(soma de theta_k x g_k(y)) / c(theta), onde g_k são as estatísticas da rede, theta_k os coeficientes e c(theta) uma constante de normalização.
-
-- **Como interpretar:** Cada coeficiente diz como a estatística correspondente altera o log das chances de um laço existir, mantidos os outros termos. Um coeficiente positivo indica que a configuração aparece mais do que o esperado ao acaso.
-
-### Termo arestas (edges)
-
-- **O que é:** Número de laços. Funciona como o intercepto do modelo.
-
-- **Como interpretar:** Controla a densidade básica. Quase sempre é negativo, porque as redes reais são esparsas.
-
-### Mesmo tipo (nodematch tipo)
-
-- **O que é:** Número de laços entre atores da mesma tipologia.
-
-- **Como interpretar:** Um coeficiente positivo e significativo indica homofilia de escala: atores do mesmo tipo têm mais chances de se ligar. Na versão diferencial, há um coeficiente para cada tipologia, o que mostra quais escalas são mais fechadas em si mesmas.
-
-### Mesma região (nodematch região)
-
-- **O que é:** Número de laços entre atores da mesma região.
-
-- **Como interpretar:** Um coeficiente positivo e significativo indica homofilia territorial.
-
-- **Na plataforma:** Só atores Regional e Local têm região. Pares com atores International ou National nunca contam como mesma região.
-
-### Atividade por tipo (nodefactor tipo)
-
-- **O que é:** Para cada tipologia, exceto a de referência, conta quantas pontas de laço pertencem a atores daquele tipo.
-
-- **Como interpretar:** Controla o fato de alguns tipos terem mais laços em geral. Sem esse controle, um tipo muito ativo pode parecer homofílico sem ser. A tipologia de referência é Local.
-
-### GWESP (fechamento triádico)
-
-- **O que é:** Geometrically weighted edgewise shared partners: mede a tendência de laços se formarem entre atores que já têm contatos em comum, com retornos decrescentes.
-
-- **Como se calcula:** GWESP = e^alfa x soma, para k de 1 em diante, de \[1 - (1 - e^-alfa)^k\] x EP_k, onde EP_k é o número de laços cujos dois atores têm exatamente k parceiros em comum. Aqui alfa = 0,5, fixo.
-
-- **Como interpretar:** Positivo indica fechamento triádico (amigo de amigo vira amigo). É um termo de dependência entre díades: a chance de um laço depende dos outros laços.
-
-### Estimação
-
-- **O que é:** Como os coeficientes são calculados.
-
-- **Como se calcula:** Sem GWESP, todos os termos são independentes entre díades e o ERGM equivale a uma regressão logística sobre todos os pares de atores. A estimação é exata (máxima verossimilhança), com erros padrão pela matriz de informação. Com GWESP, a estimação usa MCMC por aproximação estocástica (algoritmo de Robbins-Monro, como em Snijders 2002), partindo da pseudo-verossimilhança (MPLE).
-
-- **Como interpretar:** Com MCMC, a coluna "t conv." mostra a diferença entre as estatísticas simuladas e as observadas, em desvios padrão. Valores abaixo de 0,1 em módulo indicam convergência.
-
-### Resultados do modelo
-
-- **O que é:** Para cada termo: coeficiente, erro padrão (EP), estatística z, valor-p, razão de chances e intervalo de confiança de 95%.
-
-- **Como se calcula:** z = coeficiente / EP. Razão de chances = e^coeficiente. IC 95% = e^(coeficiente +/- 1,96 x EP).
-
-- **Como interpretar:** Uma razão de chances de 2 indica que as chances de laço dobram quando a configuração está presente. Valores-p abaixo de 0,05 são considerados significativos. "Separação" indica um termo que prevê perfeitamente a ausência ou presença de laço, sem estimativa confiável.
-
-### Comparação de modelos
-
-- **O que é:** A plataforma estima automaticamente cinco modelos: M0 (só arestas), M1 (+ mesmo tipo), M2 (+ mesma região), M3 (tipo e região) e M4 (M3 + atividade por tipo).
-
-- **Como se calcula:** AIC = -2 x log-verossimilhança + 2k. BIC = -2 x log-verossimilhança + k x ln(número de díades). Teste da razão de verossimilhança (LR) = 2 x (log-veross. do modelo maior - log-veross. do menor), comparado com uma qui-quadrado com graus de liberdade iguais à diferença no número de termos.
-
-- **Como interpretar:** O menor AIC ou BIC indica o melhor equilíbrio entre ajuste e simplicidade. Os testes M3 contra M2 e M3 contra M1 respondem se o tipo acrescenta algo além da região e vice-versa.
-
-### Simulação e qualidade de ajuste (GOF)
-
-- **O que é:** Simula 100 redes a partir do modelo estimado e compara com a rede observada em quatro características que não foram usadas diretamente no ajuste: distribuição de grau, parceiros compartilhados por laço (ESP), distâncias geodésicas e número de laços entre cada par de tipologias.
-
-- **Como se calcula:** Sem GWESP, as redes são sorteadas díade a díade com a probabilidade prevista pelo modelo. Com GWESP, são amostradas por MCMC (Metropolis-Hastings com troca de díades).
-
-- **Como interpretar:** Se a linha observada fica dentro da faixa cinza (5% a 95% das simulações), o modelo reproduz aquela característica. Pontos fora da faixa ficam em vermelho e indicam o que o modelo não captura.
-
-## 8. Aba Limiar de resiliência
+## 7. Aba Limiar de resiliência
 
 Esta aba simula até que ponto é possível retirar atores sem que a rede perca sua estrutura. Os atores são removidos um a um, e a cada remoção as métricas são recalculadas. O gráfico mostra a métrica escolhida em função da porcentagem de atores retirados, com uma curva para cada estratégia de remoção.
 
@@ -416,68 +354,16 @@ Esta aba simula até que ponto é possível retirar atores sem que a rede perca 
 
 - **Como interpretar:** Vai de perto de 0 (a rede se desfaz logo nas primeiras remoções) a 0,5 (máximo teórico). Permite comparar estratégias, ou redes diferentes, com um único número.
 
-## 9. Aba Inferencial temporal (TERGM)
-
-Esta aba testa se a rede tem dependência temporal, isto é, se a estrutura de uma onda ajuda a prever os laços da onda seguinte. A amostra atual é a onda t1; as ondas seguintes (t2, t3 e, se desejado, até t6) são simuladas para os mesmos 50 atores. O modelo é um TERGM estimado como no pacote btergm: pseudo-verossimilhança agrupada com bootstrap.
-
-### Simulação das ondas
-
-- **O que é:** Como as ondas t2 em diante são geradas a partir da onda anterior.
-
-- **Como se calcula:** para cada par de atores, logit P(laço em t) = b0 + memória x laço em t-1 + transitividade defasada x (parceiro em comum em t-1) + 0,5 x mesmo tipo + 1,2 x mesma região. O intercepto b0 é ajustado para manter o número de laços parecido com o da onda anterior. Laços mantidos conservam a intensidade, com variação de um ponto; laços novos recebem intensidade de 1 a 3.
-
-- **Como interpretar:** A dependência temporal é embutida de propósito (memória 2,5 e transitividade defasada 0,7 por padrão), para que o modelo tenha o que encontrar. O botão "Sem dependência temporal" zera os dois parâmetros e permite ver como o teste se comporta quando não há efeito.
-
-### Dinâmica dos laços
-
-- **O que é:** Para cada transição: laços antes e depois, mantidos, novos e desfeitos.
-
-- **Como se calcula:** índice de Jaccard = mantidos / (mantidos + novos + desfeitos).
-
-- **Como interpretar:** Perto de 1, a rede quase não muda entre ondas. Perto de 0, ela se refaz a cada onda. É possível exibir qualquer onda no grafo principal.
-
-### TERGM
-
-- **O que é:** Extensão temporal do ERGM: modela a rede em t condicionada às redes anteriores (Hanneke, Fu e Xing, 2010).
-
-- **Como se calcula:** P(Y_t \| Y_t-1) = exp(soma de theta_k x g_k(Y_t, Y_t-1)) / c(theta). Termos que usam Y_t-1 capturam a dependência temporal.
-
-- **Como interpretar:** Coeficientes de termos temporais positivos e significativos indicam que a rede passada molda a presente.
-
-### Termos temporais
-
-- **O que é:** Termos que ligam uma onda à anterior.
-
-- **Como se calcula:** Memória (autorregressão): 1 se o par tinha laço em t-1. Transitividade defasada: 1 se o par tinha ao menos um parceiro em comum em t-1. Tendência temporal: arestas multiplicadas pelo índice da onda. Reciprocidade defasada não se aplica porque os laços não têm direção.
-
-- **Como interpretar:** Memória positiva indica estabilidade (laços tendem a persistir). Transitividade defasada positiva indica que parceiros em comum hoje viram laço amanhã. Tendência positiva indica que a rede fica mais densa com o tempo.
-
-### Estimação btergm
-
-- **O que é:** Como o pacote btergm (Leifeld, Cranmer e Desmarais, 2018) estima o modelo.
-
-- **Como se calcula:** os pares de atores de todas as transições são empilhados numa única regressão logística (MPLE agrupada). Depois, as transições são reamostradas com reposição (500 réplicas) e o modelo é reestimado em cada réplica. O intervalo de confiança de 95% é formado pelos percentis 2,5 e 97,5 das estimativas.
-
-- **Como interpretar:** Um termo é considerado significativo quando o intervalo bootstrap não inclui zero. Com poucas transições (por exemplo, 2, com 3 ondas), o bootstrap tem poucas combinações distintas e o intervalo fica grosseiro. Aumentar o número de ondas torna os intervalos mais confiáveis. Os erros padrão e valores-p da MPLE são mostrados como referência, mas ignoram a dependência entre laços e tendem a ser otimistas.
-
-### Comparação com e sem termos temporais
-
-- **O que é:** Compara o modelo completo com o mesmo modelo sem os termos temporais.
-
-- **Como se calcula:** pseudo-AIC = -2 x log-pseudoverossimilhança + 2k. Teste da razão de verossimilhança = 2 x diferença de log-verossimilhança, comparado com uma qui-quadrado (só exibido quando não há GWESP).
-
-- **Como interpretar:** Uma queda grande no pseudo-AIC e um teste significativo indicam que a dimensão temporal melhora a explicação da rede.
-
-## 10. Aba Dados
+## 8. Aba Dados
 
 Permite copiar os dados como CSV de atores (com todas as métricas), CSV de laços (origem, destino, peso) ou JSON, tanto da amostra completa quanto do filtro atual. Também permite gerar uma nova rede a partir de uma semente e carregar dados próprios em JSON no mesmo formato da exportação. O campo de tipologia precisa ser International, National, Regional ou Local.
 
-## 11. Notas de método
+## 9. Notas de método
 
 - **Laços sem direção:** todas as métricas tratam os laços como recíprocos.
 
-- **Peso:** os ERGM usam a rede binária. Caminhos, diâmetro, intermediação, proximidade, eigenvector e clustering ignoram a intensidade dos laços. Força, Louvain (opcional) e as medidas de Burt (opcional) podem usar o peso.
+- **Peso:** caminhos, diâmetro, intermediação, proximidade, eigenvector e clustering ignoram a intensidade dos laços. Força, Louvain (opcional) e as medidas de Burt (opcional) podem usar o peso.
 
-- **Validação:** os resultados foram conferidos com a biblioteca NetworkX (Python) na amostra padrão: densidade, diâmetro, caminho médio, clustering, transitividade, assortatividades, intermediação, proximidade, eigenvector, constraint e tamanho efetivo coincidem. Os coeficientes e erros padrão dos ERGM sem GWESP e da MPLE agrupada do TERGM foram conferidos com a regressão logística do statsmodels (Python) e também coincidem.
+- **Validação:** os resultados foram conferidos com a biblioteca NetworkX (Python) na amostra padrão: densidade, diâmetro, caminho médio, clustering, transitividade, assortatividades, intermediação, proximidade, eigenvector, constraint e tamanho efetivo coincidem.
 
-- **Referências:** Blondel et al. (2008), Fast unfolding of communities in large networks. Brandes (2001), A faster algorithm for betweenness centrality. Burt (1992), Structural Holes. Gould e Fernandez (1989), Structures of mediation. Krackhardt e Stern (1988), Informal networks and organizational crises. Newman (2002, 2003), estudos sobre assortative mixing. Wasserman e Faust (1994), Social Network Analysis. Hunter (2007), Curved exponential family models for social networks. Robins et al. (2007), An introduction to exponential random graph (p\*) models. Snijders (2002), Markov chain Monte Carlo estimation of exponential random graph models. Albert, Jeong e Barabási (2000), Error and attack tolerance of complex networks. Latora e Marchiori (2001), Efficient behavior of small-world networks. Schneider et al. (2011), Mitigation of malicious attacks on networks. Hanneke, Fu e Xing (2010), Discrete temporal models of social networks. Leifeld, Cranmer e Desmarais (2018), Temporal exponential random graph models with btergm.
+- **Referências:** Blondel et al. (2008), Fast unfolding of communities in large networks. Brandes (2001), A faster algorithm for betweenness centrality. Burt (1992), Structural Holes. Gould e Fernandez (1989), Structures of mediation. Krackhardt e Stern (1988), Informal networks and organizational crises. Newman (2002, 2003), estudos sobre assortative mixing. Wasserman e Faust (1994), Social Network Analysis. Albert, Jeong e Barabási (2000), Error and attack tolerance of complex networks. Latora e Marchiori (2001), Efficient behavior of small-world networks. Schneider et al. (2011), Mitigation of malicious attacks on networks.
