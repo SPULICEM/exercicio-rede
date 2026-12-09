@@ -11,6 +11,9 @@ Tudo roda no navegador, num único arquivo `index.html`. Não há servidor, buil
 - **Métricas de atores:** grau, força, intermediação, proximidade, eigenvector e clustering local, com ranking, tabela ordenável e ficha de cada ator.
 - **Comunidades:** algoritmo de Louvain com resolução ajustável e comparação da modularidade com as partições por tipologia, setor e região.
 - **Buracos estruturais:** constraint, tamanho efetivo, eficiência e hierarquia de Burt, identificação de brokers e papéis de intermediação de Gould e Fernandez.
+- **Inferencial (ERGM):** testa se tipologia ou região preveem a formação de laços, com comparação de modelos (AIC, BIC, razão de verossimilhança), termo opcional GWESP estimado por MCMC e simulação para qualidade de ajuste (GOF).
+- **Limiar de resiliência:** retira atores por falha aleatória ou ataque dirigido (grau, intermediação, brokers ou uma tipologia) e mostra em que ponto a rede se fragmenta, com limiar crítico ajustável e índice de robustez.
+- **Inferencial temporal (TERGM):** simula novas ondas da rede para os mesmos atores e estima um TERGM por MPLE agrupada com bootstrap (estilo btergm), com termos de memória, transitividade defasada e tendência temporal.
 - **Dados:** baixar ou copiar CSV e JSON, gerar uma nova rede a partir de uma semente e carregar dados próprios.
 
 A descrição de cada métrica, com fórmulas e interpretação, está em [docs/metricas.md](docs/metricas.md). Há também uma versão em Word: [docs/descricao-metricas-sna.docx](docs/descricao-metricas-sna.docx).
@@ -73,7 +76,7 @@ O campo `tipo` precisa ser `International`, `National`, `Regional` ou `Local`. O
 
 - Os laços são tratados como recíprocos (sem direção).
 - Caminhos, intermediação, proximidade, eigenvector e clustering ignoram o peso. Força, Louvain e as medidas de Burt podem usar o peso, conforme a opção escolhida.
-- Os valores foram conferidos com a biblioteca NetworkX (Python) na amostra padrão.
+- Os valores foram conferidos com a biblioteca NetworkX (Python) na amostra padrão. Os ERGM sem GWESP e a MPLE agrupada do TERGM foram conferidos com a regressão logística do statsmodels.
 - A rede de exemplo é sintética, gerada com semente fixa, e não representa organizações reais.
 
 ## Licença

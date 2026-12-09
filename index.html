@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratório de SNA</title>
-<meta name="claude:search" content="Plataforma de análise de redes sociais (SNA) com uma rede de exemplo de 50 atores em quatro escalas: International, National, Regional e Local. Filtre por tipologia, setor e região, explore métricas globais da rede, métricas de centralidade dos atores e detecção de comunidades pelo método de Louvain e buracos estruturais de Burt (constraint, tamanho efetivo, brokers). Grafo de força em estilo de prancha científica, com tabelas ordenáveis e exportação em CSV e JSON.">
+<meta name="claude:search" content="Plataforma de análise de redes sociais (SNA) com uma rede de exemplo de 50 atores em quatro escalas: International, National, Regional e Local. Filtre por tipologia, setor e região, explore métricas globais da rede, métricas de centralidade dos atores e detecção de comunidades pelo método de Louvain buracos estruturais de Burt e modelos inferenciais ERGM que testam se tipo ou região explicam a formação de laços, com simulação e qualidade de ajuste, e uma simulação de resiliência que retira atores por falha aleatória ou ataque dirigido e mostra o limiar em que a rede se fragmenta, além de um TERGM com bootstrap (estilo btergm) sobre ondas simuladas para testar dependência temporal. Grafo de força em estilo de prancha científica, com tabelas ordenáveis e exportação em CSV e JSON.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
@@ -103,6 +103,7 @@ textarea{width:100%;min-height:180px;font-family:ui-monospace,Menlo,monospace;fo
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 .bfig{position:relative;height:340px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.bfig>svg{position:absolute;inset:0;width:100%;height:100%}.bfig text{font:13px Literata,Georgia,serif;fill:var(--mut)}.bfig .lb{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.bfig .ax{stroke:var(--line)}.bfig circle{stroke:var(--bg);stroke-width:1;cursor:pointer}.bfig circle.sel{stroke:var(--ink);stroke-width:2.5}
+.gofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 16px}.gf{height:230px}
 .qrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.figbox{position:static}.fig{height:58vh;min-height:320px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}.bars .r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em}input[type=range]{width:120px}}
@@ -139,6 +140,9 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
       <a href="#atores" role="tab" data-t="atores">Métricas de atores</a>
       <a href="#comunidades" role="tab" data-t="comunidades">Comunidades</a>
       <a href="#buracos" role="tab" data-t="buracos">Buracos estruturais</a>
+      <a href="#inferencial" role="tab" data-t="inferencial">Inferencial</a>
+      <a href="#resiliencia" role="tab" data-t="resiliencia">Limiar de resiliência</a>
+      <a href="#temporal" role="tab" data-t="temporal">Inferencial temporal</a>
       <a href="#dados" role="tab" data-t="dados">Dados</a>
     </nav>
     <section id="pane"></section>
@@ -264,6 +268,120 @@ function burt(ns,es,pond){
       if(rj===ri&&rq===ri)r.coord++;else if(rj===rq)r.itin++;else if(rj===ri||rq===ri)r.gate++;else r.liai++}}
   return{con,esz,eff,hie,role};
 }
+const GWD=.5,GR=1-Math.exp(-GWD),EA=Math.exp(GWD);
+function ergmPrep(ns,es){const n=ns.length,ix=new Map(ns.map((d,i)=>[d.id,i])),A=ns.map(()=>new Uint8Array(n));for(const e of es){const i=ix.get(e.source),j=ix.get(e.target);A[i][j]=A[j][i]=1}return{n,A,ns}}
+function spN(A,i,j,n){let s=0;const a=A[i],b=A[j];for(let k=0;k<n;k++)s+=a[k]&b[k];return s}
+function gwChange(i,j,A,n){const a=A[i],b=A[j],s=A[i][j];a[j]=b[i]=0;let d=EA*(1-GR**spN(A,i,j,n));for(let k=0;k<n;k++)if(a[k]&&b[k])d+=GR**spN(A,i,k,n)+GR**spN(A,j,k,n);a[j]=b[i]=s;return d}
+function ergmTermos(cfg,ns){
+  const T=[{k:'edges',nome:'Arestas (intercepto)',f:()=>1}],tp=TIPOS.filter(t=>ns.some(d=>d.tipo===t));
+  if(cfg.fac&&tp.length>1){const base=tp[tp.length-1];for(const t of tp.slice(0,-1))T.push({k:'nodefactor.tipo.'+t,nome:`Atividade: ${t} (base ${base})`,f:(i,j)=>(ns[i].tipo===t)+(ns[j].tipo===t)})}
+  if(cfg.tipo==='uni')T.push({k:'nodematch.tipo',nome:'Mesmo tipo (homofilia)',f:(i,j)=>+(ns[i].tipo===ns[j].tipo)});
+  if(cfg.tipo==='dif')for(const t of tp)T.push({k:'nodematch.tipo.'+t,nome:`Mesmo tipo: ${t}`,f:(i,j)=>+(ns[i].tipo===t&&ns[j].tipo===t)});
+  if(cfg.reg)T.push({k:'nodematch.regiao',nome:'Mesma região (homofilia)',f:(i,j)=>+(ns[i].regiao!=='—'&&ns[i].regiao===ns[j].regiao)});
+  if(cfg.gw)T.push({k:'gwesp',nome:'GWESP α=0,5 (fechamento triádico)',dep:true,f:(i,j,A,n)=>gwChange(i,j,A,n)});
+  return T}
+function ergmDelta(T,i,j,A,n){return T.map(t=>t.f(i,j,A,n))}
+function ergmStats(T,A,n){const z=T.map(()=>0);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(A[i][j])T.forEach((t,q)=>{z[q]+=t.dep?EA*(1-GR**spN(A,i,j,n)):t.f(i,j)});return z}
+function inv(M){const p=M.length,a=M.map((r,i)=>[...r,...M.map((_,j)=>+(i===j))]);for(let c=0;c<p;c++){let b=c;for(let r=c+1;r<p;r++)if(Math.abs(a[r][c])>Math.abs(a[b][c]))b=r;[a[c],a[b]]=[a[b],a[c]];const v=a[c][c];if(Math.abs(v)<1e-12)return null;for(let k=0;k<2*p;k++)a[c][k]/=v;for(let r=0;r<p;r++)if(r!==c){const f=a[r][c];if(f)for(let k=0;k<2*p;k++)a[r][k]-=f*a[c][k]}}return a.map(r=>r.slice(p))}
+function logit(X,y){const p=X[0].length,N=X.length;let b=new Array(p).fill(0),H,ll=0;
+  for(let it=0;it<100;it++){H=b.map(()=>new Array(p).fill(0));const g=new Array(p).fill(0);ll=0;
+    for(let r=0;r<N;r++){const x=X[r];let e=0;for(let q=0;q<p;q++)e+=b[q]*x[q];const mu=1/(1+Math.exp(-e)),w=mu*(1-mu);ll+=y[r]?Math.log(mu):Math.log(1-mu);
+      for(let q=0;q<p;q++){g[q]+=(y[r]-mu)*x[q];for(let s=0;s<p;s++)H[q][s]+=w*x[q]*x[s]}}
+    for(let q=0;q<p;q++)H[q][q]+=1e-9;const Hi=inv(H);if(!Hi)return null;const d=Hi.map(r=>r.reduce((s,v,k)=>s+v*g[k],0));b=b.map((v,q)=>v+d[q]);if(Math.max(...d.map(Math.abs))<1e-10)break}
+  const cov=inv(H);return{b,se:cov.map((r,q)=>Math.sqrt(r[q])),ll,cov}}
+function ergmDyads(T,P){const{n,A}=P,X=[],y=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){X.push(ergmDelta(T,i,j,A,n));y.push(A[i][j])}return{X,y}}
+function ergmMLE(T,P){const{X,y}=ergmDyads(T,P),N=X.length,p=T.length;
+  const dead=T.map((_,q)=>{const v=X.map(x=>x[q]);return q>0&&(Math.max(...v)===Math.min(...v))});
+  const keep=T.map((_,q)=>q).filter(q=>!dead[q]),f=logit(X.map(x=>keep.map(q=>x[q])),y);if(!f)return null;
+  const b=T.map(()=>NaN),se=T.map(()=>NaN);keep.forEach((q,k)=>{b[q]=f.b[k];se[q]=f.se[k]});
+  return{b,se,ll:f.ll,k:keep.length,N,aic:-2*f.ll+2*keep.length,bic:-2*f.ll+keep.length*Math.log(N),dead}}
+function mcmcRun(T,th,A,n,z,steps,r){for(let s=0;s<steps;s++){let i=Math.floor(r()*n),j=Math.floor(r()*(n-1));if(j>=i)j++;const d=ergmDelta(T,i,j,A,n),sg=A[i][j]?-1:1;let lr=0;for(let q=0;q<d.length;q++)lr+=th[q]*d[q];lr*=sg;if(lr>=0||Math.log(r())<lr){A[i][j]=A[j][i]=A[i][j]?0:1;for(let q=0;q<d.length;q++)z[q]+=sg*d[q]}}}
+function covM(S){const p=S[0].length,m=S[0].map((_,q)=>S.reduce((s,x)=>s+x[q],0)/S.length);return{m,C:m.map((_,a)=>m.map((_,b)=>S.reduce((s,x)=>s+(x[a]-m[a])*(x[b]-m[b]),0)/(S.length-1)))}}
+function* ergmSA(T,P,th0,seed){
+  const r=rng(seed),n=P.n,A=P.A.map(x=>Uint8Array.from(x)),zo=ergmStats(T,P.A,n),z=zo.slice(),p=T.length,intv=Math.max(200,n*20);let th=th0.slice();
+  mcmcRun(T,th,A,n,z,intv*20,r);
+  const S=[];for(let k=0;k<200;k++){mcmcRun(T,th,A,n,z,intv,r);S.push(z.slice());if(k%20===0)yield{fase:1,f:k/200}}
+  let D=covM(S).C;for(let q=0;q<p;q++)D[q][q]+=1e-6;let Di=inv(D);if(!Di)throw Error('matriz singular na fase 1');
+  let a=.1;const nk=[60,100,160,250];
+  for(let sp=0;sp<4;sp++){const acc=th.map(()=>0);for(let k=0;k<nk[sp];k++){mcmcRun(T,th,A,n,z,intv,r);const dz=z.map((v,q)=>v-zo[q]);th=th.map((v,q)=>v-a*Di[q].reduce((s,w,l)=>s+w*dz[l],0)*Math.sqrt(D[q][q])/Math.sqrt(D[q][q]));th.forEach((v,q)=>acc[q]+=v);if(k%20===0)yield{fase:2,f:(sp+k/nk[sp])/4}}th=acc.map(v=>v/nk[sp]);a/=2}
+  const S3=[];for(let k=0;k<500;k++){mcmcRun(T,th,A,n,z,intv,r);S3.push(z.slice());if(k%25===0)yield{fase:3,f:k/500}}
+  const{m,C}=covM(S3),Ci=inv(C.map((row,q)=>row.map((v,l)=>v+(q===l?1e-9:0))));
+  const tr=m.map((v,q)=>(v-zo[q])/Math.sqrt(C[q][q]||1));
+  return{b:th,se:Ci?Ci.map((row,q)=>Math.sqrt(Math.max(row[q],0))):th.map(()=>NaN),tconv:tr,zo,ll:NaN,k:p,aic:NaN,bic:NaN,dead:T.map(()=>false)}}
+function gofMed(A,n,ns){const deg=A.map(r=>r.reduce((s,v)=>s+v,0)),esp=[],geo=[];let inf=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(A[i][j]){const s=spN(A,i,j,n);esp[s]=(esp[s]||0)+1}
+  for(let s=0;s<n;s++){const d=new Int32Array(n).fill(-1);d[s]=0;const Q=[s];let h=0;while(h<Q.length){const v=Q[h++];for(let w=0;w<n;w++)if(A[v][w]&&d[w]<0){d[w]=d[v]+1;Q.push(w)}}for(let t=s+1;t<n;t++)if(d[t]<0)inf++;else geo[d[t]]=(geo[d[t]]||0)+1}
+  const dg=[];deg.forEach(v=>dg[v]=(dg[v]||0)+1);const ti=Object.fromEntries(TIPOS.map((t,i)=>[t,i])),mix=new Array(10).fill(0);
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(A[i][j]){let a=ti[ns[i].tipo],b=ti[ns[j].tipo];if(a>b)[a,b]=[b,a];mix[a*4+b-a*(a+1)/2]++}
+  return{deg:dg,esp,geo:geo.slice(1),inf,mix}}
+function* ergmGOF(T,P,th,nsim,seed){const r=rng(seed),n=P.n,out=[];
+  if(!T.some(t=>t.dep)){const pr=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=ergmDelta(T,i,j,P.A,n);pr.push(1/(1+Math.exp(-d.reduce((s,v,q)=>s+v*th[q],0))))}
+    for(let k=0;k<nsim;k++){const A=P.A.map(()=>new Uint8Array(n));let c=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(r()<pr[c])A[i][j]=A[j][i]=1;c++}out.push(gofMed(A,n,P.ns));if(k%10===0)yield k/nsim}}
+  else{const A=P.A.map(x=>Uint8Array.from(x)),z=ergmStats(T,A,n),intv=Math.max(400,n*40);mcmcRun(T,th,A,n,z,intv*20,r);for(let k=0;k<nsim;k++){mcmcRun(T,th,A,n,z,intv,r);out.push(gofMed(A,n,P.ns));if(k%5===0)yield k/nsim}}
+  return out}
+function pNorm(z){const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return 2*p}
+function gammaP(a,x){if(x<=0)return 0;const lg=lgam(a);if(x<a+1){let s=1/a,t=s;for(let k=1;k<300;k++){t*=x/(a+k);s+=t;if(t<s*1e-14)break}return s*Math.exp(-x+a*Math.log(x)-lg)}let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<300;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-14)break}return 1-Math.exp(-x+a*Math.log(x)-lg)*h}
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const v of c)s+=v/++y;return-t+Math.log(2.5066282746310005*s/x)}
+function pChi(x,k){return 1-gammaP(k/2,x/2)}
+function resilCurva(ns,es,estr,opt={}){
+  const n=ns.length,ix=new Map(ns.map((d,i)=>[d.id,i])),adj=ns.map(()=>[]);
+  for(const e of es){const i=ix.get(e.source),j=ix.get(e.target);adj[i].push(j);adj[j].push(i)}
+  const mets=al=>{let na=0,m=0,inv=0,sd=0,pr=0,lcc=0,comp=0;const seen=new Uint8Array(n);
+    for(let s=0;s<n;s++)if(al[s]){na++;for(const w of adj[s])if(al[w]&&w>s)m++;
+      const d=new Int32Array(n).fill(-1);d[s]=0;const Q=[s];let h=0;while(h<Q.length){const v=Q[h++];for(const w of adj[v])if(al[w]&&d[w]<0){d[w]=d[v]+1;Q.push(w)}}
+      for(const t of Q)if(t!==s){inv+=1/d[t];sd+=d[t];pr++}
+      if(!seen[s]){comp++;for(const t of Q)seen[t]=1;if(Q.length>lcc)lcc=Q.length}}
+    return{lcc:lcc/n,eff:n>1?inv/(n*(n-1)):0,dens:na>1?2*m/(na*(na-1)):0,comp,apl:pr?sd/pr:NaN}};
+  const btw=al=>{const b=new Float64Array(n);for(let s=0;s<n;s++){if(!al[s])continue;const S=[],P=ns.map(()=>[]),sg=new Float64Array(n),d=new Int32Array(n).fill(-1);sg[s]=1;d[s]=0;const Q=[s];let h=0;
+      while(h<Q.length){const v=Q[h++];S.push(v);for(const w of adj[v]){if(!al[w])continue;if(d[w]<0){d[w]=d[v]+1;Q.push(w)}if(d[w]===d[v]+1){sg[w]+=sg[v];P[w].push(v)}}}
+      const dl=new Float64Array(n);while(S.length){const w=S.pop();for(const v of P[w])dl[v]+=sg[v]/sg[w]*(1+dl[w]);if(w!==s)b[w]+=dl[w]}}return b};
+  const dg=(al,i)=>adj[i].reduce((s,w)=>s+al[w],0);
+  const argmax=(al,f)=>{let bi=-1,bv=-Infinity;for(let i=0;i<n;i++)if(al[i]){const v=f(i);if(v>bv){bv=v;bi=i}}return bi};
+  const pick={
+    grau:al=>argmax(al,i=>dg(al,i)),
+    bet:al=>{const b=btw(al);return argmax(al,i=>b[i]+dg(al,i)*1e-9)},
+    con:al=>{const sub=ns.filter((_,i)=>al[i]),ok=new Set(sub.map(d=>d.id)),B=burt(sub,es.filter(e=>ok.has(e.source)&&ok.has(e.target)),false),c=new Map(sub.map((d,k)=>[ix.get(d.id),B.con[k]]));
+      return argmax(al,i=>{const v=c.get(i);return Number.isFinite(v)&&dg(al,i)>1?-v:-9+dg(al,i)*1e-3})},
+    tipo:al=>argmax(al,i=>ns[i].tipo===opt.tipo?100+dg(al,i):-1)};
+  const run=(next)=>{const al=new Uint8Array(n).fill(1),out=[mets(al)],ord=[];for(let k=0;k<n;k++){const i=next(al,k);if(i<0)break;al[i]=0;ord.push(i);out.push(mets(al))}return{out,ord}};
+  if(estr!=='rand'){const lim=estr==='tipo'?ns.filter(d=>d.tipo===opt.tipo).length:n;const r=run((al,k)=>k<lim?pick[estr](al):-1);return{n,pts:r.out,ord:r.ord.map(i=>ns[i].id)}}
+  const R=rng(opt.seed||7),runs=opt.runs||100,all=[];
+  for(let q=0;q<runs;q++){const p=ns.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]]}all.push(run((al,k)=>p[k]).out)}
+  const keys=['lcc','eff','dens','comp','apl'],pts=[],lo=[],hi=[];
+  for(let k=0;k<=n;k++){const o={},l={},h={};for(const key of keys){const v=all.map(a=>a[k][key]).filter(Number.isFinite).sort((a,b)=>a-b);o[key]=v.length?v.reduce((s,x)=>s+x,0)/v.length:NaN;l[key]=v[Math.floor(.05*(v.length-1))];h[key]=v[Math.ceil(.95*(v.length-1))]}pts.push(o);lo.push(l);hi.push(h)}
+  return{n,pts,lo,hi,ord:[]};
+}
+function gerarOndas(d,nw,par,seed){
+  const r=rng(seed),ns=d.nodes,n=ns.length,ix=new Map(ns.map((x,i)=>[x.id,i]));
+  let W=ns.map(()=>new Uint8Array(n));for(const e of d.edges){const i=ix.get(e.source),j=ix.get(e.target);W[i][j]=W[j][i]=e.weight}
+  const waves=[d.edges.map(e=>({...e}))];
+  for(let t=1;t<nw;t++){
+    const lin=[],pr=[];let m=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(W[i][j])m++;let sp=0;for(let k=0;k<n;k++)if(W[i][k]&&W[j][k]){sp=1;break}
+      lin.push([i,j,par.stab*(W[i][j]?1:0)+par.tri*sp+par.tipo*(ns[i].tipo===ns[j].tipo)+par.reg*(ns[i].regiao!=='—'&&ns[i].regiao===ns[j].regiao)])}
+    let lo=-15,hi=5;for(let it=0;it<60;it++){const b=(lo+hi)/2;let s=0;for(const x of lin)s+=1/(1+Math.exp(-(b+x[2])));if(s>m)hi=b;else lo=b}
+    const b0=(lo+hi)/2,N=ns.map(()=>new Uint8Array(n)),es=[];
+    for(const[i,j,l]of lin)if(r()<1/(1+Math.exp(-(b0+l)))){const w=W[i][j]?Math.max(1,Math.min(4,W[i][j]+Math.floor(r()*3)-1)):1+Math.floor(r()*3);N[i][j]=N[j][i]=w;es.push({source:ns[i].id,target:ns[j].id,weight:w})}
+    W=N;waves.push(es)}
+  return waves}
+function tergmTermos(cfg){const T=[{k:'edges',nome:'Arestas (intercepto)'}];
+  if(cfg.tipo)T.push({k:'tipo',nome:'Mesmo tipo'});if(cfg.reg)T.push({k:'reg',nome:'Mesma região'});
+  if(cfg.mem)T.push({k:'mem',nome:'Memória (laço em t−1)',temp:true});if(cfg.tri)T.push({k:'tri',nome:'Transitividade defasada (t−1)',temp:true});
+  if(cfg.gw)T.push({k:'gw',nome:'GWESP contemporâneo (α=0,5)'});if(cfg.trend)T.push({k:'trend',nome:'Tendência temporal (arestas × t)',temp:true});return T}
+function tergmDados(ns,wavesEs,T){
+  const n=ns.length,ix=new Map(ns.map((d,i)=>[d.id,i])),As=wavesEs.map(es=>{const A=ns.map(()=>new Uint8Array(n));for(const e of es){const i=ix.get(e.source),j=ix.get(e.target);if(i!==undefined&&j!==undefined)A[i][j]=A[j][i]=1}return A});
+  const per=[];for(let t=1;t<As.length;t++){const A=As[t],P=As[t-1],X=[],y=[];
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let sp=0;for(let k=0;k<n;k++)if(P[i][k]&&P[j][k]){sp=1;break}
+      X.push(T.map(tm=>tm.k==='edges'?1:tm.k==='tipo'?+(ns[i].tipo===ns[j].tipo):tm.k==='reg'?+(ns[i].regiao!=='—'&&ns[i].regiao===ns[j].regiao):tm.k==='mem'?P[i][j]:tm.k==='tri'?sp:tm.k==='gw'?gwChange(i,j,A,n):t));y.push(A[i][j])}
+    per.push({X,y})}
+  return{As,per}}
+function tergmFit(per,idx,p){const X=[],y=[];for(const t of idx){X.push(...per[t].X);y.push(...per[t].y)}
+  const dead=[...Array(p).keys()].map(q=>{if(!q)return false;let a=Infinity,b=-Infinity;for(const x of X){if(x[q]<a)a=x[q];if(x[q]>b)b=x[q]}return a===b});
+  const keep=[...Array(p).keys()].filter(q=>!dead[q]),f=logit(X.map(x=>keep.map(q=>x[q])),y);if(!f)return null;
+  const b=new Array(p).fill(NaN),se=new Array(p).fill(NaN);keep.forEach((q,k)=>{b[q]=f.b[k];se[q]=f.se[k]});return{b,se,ll:f.ll,k:keep.length,N:y.length}}
+function tergmBoot(per,p,R,seed){const r=rng(seed),Tn=per.length,cache=new Map(),out=[];
+  for(let k=0;k<R;k++){const idx=[...Array(Tn)].map(()=>Math.floor(r()*Tn)).sort((a,b)=>a-b),key=idx.join(',');if(!cache.has(key))cache.set(key,tergmFit(per,idx,p));const f=cache.get(key);if(f)out.push(f.b)}
+  return{draws:out,distinct:cache.size}}
 // CORE-END
 
 const $=s=>document.querySelector(s);
@@ -272,10 +390,10 @@ const fmt=(v,d=3)=>Number.isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionD
 const COMC=['#7b3fa0','#e0457b','#1b9e77','#d95f02','#4e79a7','#8c6d31','#17becf','#9c9ede','#6b8e23','#bc80bd','#b15928','#636363'];
 const TCSS={International:'var(--int)',National:'var(--nat)',Regional:'var(--reg)',Local:'var(--loc)'};
 const MLAB={deg:'Grau',str:'Força',bet:'Intermediação',clo:'Proximidade',eig:'Eigenvector',cl:'Clustering local'};
-let DATA,SEED=2026,G,MT,LV,BT,burtPond=false,bSort="con",bDir=1,sel=null,tab='rede',sortK='deg',sortD=-1,busca='',rankBy='bet',comPond=true,comRes=1,comSeed=1,escopo='filtro';
+let TMP={nw:3,par:{stab:2.5,tri:.7,tipo:.5,reg:1.2},seed:11,waves:null,cfg:{tipo:1,reg:1,mem:1,tri:1,gw:0,trend:0},fit:null,vis:0,wf:null},RES={met:"lcc",thr:50,tipo:"National",on:new Set(["rand","grau","bet","con"]),c:null},INF={cfg:{tipo:"uni",reg:true,fac:true,gw:false},seed:1},DATA,SEED=2026,G,MT,LV,BT,burtPond=false,bSort="con",bDir=1,sel=null,tab='rede',sortK='deg',sortD=-1,busca='',rankBy='bet',comPond=true,comRes=1,comSeed=1,escopo='filtro';
 const F={tipos:new Set(TIPOS),setor:'todos',regiao:'todos',peso:1,iso:false};
 
-function carregar(d){DATA=d;layout(DATA.nodes,DATA.edges,DATA.seed||1);sel=null;montarFiltros();atualizar()}
+function carregar(d){DATA=d;TMP.waves=null;TMP.fit=null;TMP.vis=0;layout(DATA.nodes,DATA.edges,DATA.seed||1);sel=null;montarFiltros();atualizar()}
 function montarFiltros(){
   const cnt=t=>DATA.nodes.filter(d=>d.tipo===t).length;
   $('#fTipos').innerHTML=TIPOS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${F.tipos.has(t)}"><span class="sw c-${t}"></span>${t} <span class="mut">${cnt(t)}</span></button>`).join('');
@@ -291,7 +409,7 @@ function filtrar(){
   return{ns,es};
 }
 function atualizar(){
-  G=filtrar();MT=metricas(G.ns,G.es);BT=burt(G.ns,G.es,burtPond);MT.esz=BT.esz.map(v=>Number.isFinite(v)?v:0);
+  G=filtrar();RES.c=null;TMP.fit=null;Object.assign(INF,{P:null,mods:null,fit:null,gof:null,err:null,run:null});MT=metricas(G.ns,G.es);BT=burt(G.ns,G.es,burtPond);MT.esz=BT.esz.map(v=>Number.isFinite(v)?v:0);
   const A=grafoW(G.ns,G.es,comPond);LV=louvain(A,comRes,comSeed);
   LV.qTipo=modularidade(A,G.ns.map(d=>d.tipo),comRes);LV.qSetor=modularidade(A,G.ns.map(d=>d.setor),comRes);LV.qReg=modularidade(A,G.ns.map(d=>d.regiao),comRes);
   LV.k=new Set(LV.comm).size;
@@ -309,7 +427,8 @@ function desenhar(){
   const nb=sel?new Set([sel,...MT.adj[ix.get(sel)].map(j=>G.ns[j].id)]):null;
   const cb=$('#colorBy').value;
   let h=DATA.nodes.filter(d=>!ix.has(d.id)).map(d=>`<circle class="gh" cx="${X(d).toFixed(1)}" cy="${Y(d).toFixed(1)}" r="3"/>`).join('');
-  h+=G.es.map(e=>{const a=by.get(e.source),b=by.get(e.target),hi=sel&&(e.source===sel||e.target===sel);
+  const ESV=tab==='temporal'&&TMP.vis>0&&TMP.wf?TMP.wf[TMP.vis]:G.es;
+  h+=ESV.map(e=>{const a=by.get(e.source),b=by.get(e.target),hi=sel&&(e.source===sel||e.target===sel);
     return`<line class="e${sel?(hi?' hi':' dim'):''}" x1="${X(a).toFixed(1)}" y1="${Y(a).toFixed(1)}" x2="${X(b).toFixed(1)}" y2="${Y(b).toFixed(1)}" stroke-width="${(.5+e.weight*.45).toFixed(2)}"/>`}).join('');
   const ord=G.ns.map((_,i)=>i).sort((a,b)=>vals[a]-vals[b]);
   h+=ord.map(i=>{const d=G.ns[i],cls=cb==='tipo'?` n-${d.tipo}`:'',st=cb==='com'?` style="fill:${COMC[LV.comm[i]%COMC.length]}"`:'';
@@ -337,7 +456,7 @@ function painel(){
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-selected',a.dataset.t===tab));
   const p=$('#pane');
   if(!G.ns.length){p.innerHTML='<p class="finding">Nenhum ator passa pelos filtros atuais.</p><button class="btn" id="clr">Limpar filtros</button>';$('#clr').onclick=limpar;return}
-  ({rede:abaRede,atores:abaAtores,comunidades:abaCom,buracos:abaBuracos,dados:abaDados})[tab](p);
+  ({rede:abaRede,atores:abaAtores,comunidades:abaCom,buracos:abaBuracos,inferencial:abaInf,resiliencia:abaRes,temporal:abaTemp,dados:abaDados})[tab](p);
 }
 function abaRede(p){
   const m=MT,big=m.sizes[0]||0,ns=G.ns;
@@ -453,6 +572,163 @@ function abaBuracos(p){
   if(window.roB)roB.disconnect();window.roB=new ResizeObserver(draw);roB.observe(s);
   s.onclick=e=>{const c=e.target.closest('circle[data-id]');if(c)selecionar(c.dataset.id)};
 }
+function rodar(gen,prog,fim){const passo=()=>{const t=performance.now();let x;try{while(performance.now()-t<40){x=gen.next();if(x.done){fim(x.value);return}}}catch(e){fim(null,e);return}prog(x.value);setTimeout(passo,0)};setTimeout(passo,0)}
+const stars=p=>p<.001?'***':p<.01?'**':p<.05?'*':p<.1?'·':'';
+const fp=p=>!Number.isFinite(p)?'—':p<.001?'< 0,001':fmt(p,3);
+function infModelos(P,ns){const M=[['M0 · só arestas',{}],['M1 · + mesmo tipo',{tipo:'uni'}],['M2 · + mesma região',{reg:true}],['M3 · tipo + região',{tipo:'uni',reg:true}],['M4 · M3 + atividade por tipo',{tipo:'uni',reg:true,fac:true}]];
+  return M.map(([nome,cfg])=>{const T=ergmTermos(cfg,ns);return{nome,cfg,T,f:ergmMLE(T,P)}})}
+function abaInf(p){
+  const ns=G.ns;if(ns.length<4||!G.es.length){p.innerHTML='<p class="finding">A rede filtrada é pequena demais para estimar um ERGM.</p>';return}
+  if(!INF.P){INF.P=ergmPrep(ns,G.es);INF.mods=infModelos(INF.P,ns)}
+  const P=INF.P,Ms=INF.mods,m0=Ms[0].f,m4=Ms[4];
+  const gt=(md,k)=>{const q=md.T.findIndex(t=>t.k===k);if(q<0||!md.f||!Number.isFinite(md.f.b[q]))return null;const b=md.f.b[q],se=md.f.se[q];return{b,se,or:Math.exp(b),p:pNorm(b/se)}};
+  const tT=gt(m4,'nodematch.tipo'),tR=gt(m4,'nodematch.regiao');
+  const frase=(x,lab)=>!x?`${lab}: não estimável neste filtro`:x.p<.05?`${lab} ${x.or>=1?'aumenta':'reduz'} as chances de laço (razão de chances ${fmt(x.or,2)}, p ${fp(x.p).startsWith('<')?fp(x.p):'= '+fp(x.p)})`:`${lab} não tem efeito significativo (razão de chances ${fmt(x.or,2)}, p = ${fp(x.p)})`;
+  let h=`<p class="finding">Controlando a atividade de cada tipo (modelo M4): ${frase(tR,'estar na mesma região')}; ${frase(tT,'ser do mesmo tipo')}.</p>`;
+  h+='<p class="small mut">ERGM (modelo exponencial de grafos aleatórios): explica a probabilidade de existir um laço entre dois atores a partir de atributos e da estrutura da rede. Usa a rede binária do filtro atual (laços com intensidade ≥ ao mínimo escolhido). A região só existe para atores Regional e Local.</p>';
+  const lr=(a,b)=>{const x=2*(b.f.ll-a.f.ll),df=b.f.k-a.f.k;return{x,df,p:pChi(x,df)}};
+  const best=Ms.reduce((a,b)=>b.f&&b.f.aic<a.f.aic?b:a);
+  h+='<h3>Comparação de modelos (estimação exata, termos independentes de díade)</h3><div class="scroll"><table><thead><tr><th>Modelo</th><th>Log-veross.</th><th>AIC</th><th>BIC</th><th>LR vs M0</th><th>p</th></tr></thead><tbody>'+
+    Ms.map(md=>{if(!md.f)return`<tr><td class="tl">${md.nome}</td><td colspan="5">não estimável</td></tr>`;const t=md===Ms[0]?null:lr(Ms[0],md);
+      return`<tr${md===best?' class="on"':''}><td class="tl">${md.nome}${md===best?' <b>(menor AIC)</b>':''}</td><td>${fmt(md.f.ll,1)}</td><td>${fmt(md.f.aic,1)}</td><td>${fmt(md.f.bic,1)}</td><td>${t?`χ²=${fmt(t.x,1)}, gl ${t.df}`:'—'}</td><td>${t?fp(t.p)+' '+stars(t.p):'—'}</td></tr>`}).join('')+'</tbody></table></div>';
+  if(Ms[1].f&&Ms[2].f&&Ms[3].f){const a=lr(Ms[2],Ms[3]),b=lr(Ms[1],Ms[3]);
+    h+=`<p class="small">Tipo acrescenta algo além da região? M3 vs M2: χ² = ${fmt(a.x,2)}, p = ${fp(a.p)}. Região acrescenta algo além do tipo? M3 vs M1: χ² = ${fmt(b.x,2)}, p = ${fp(b.p)}.</p>`}
+  const c=INF.cfg;
+  h+=`<h3>Monte seu modelo</h3><div class="ctrls">
+    <label class="fgroup"><span>Homofilia de tipo</span><select id="iTipo"><option value="none"${c.tipo==='none'?' selected':''}>Não incluir</option><option value="uni"${c.tipo==='uni'?' selected':''}>Uniforme (mesmo tipo)</option><option value="dif"${c.tipo==='dif'?' selected':''}>Diferencial (um termo por tipo)</option></select></label>
+    <label class="chk"><input type="checkbox" id="iReg"${c.reg?' checked':''}> Mesma região</label>
+    <label class="chk"><input type="checkbox" id="iFac"${c.fac?' checked':''}> Atividade por tipo</label>
+    <label class="chk"><input type="checkbox" id="iGw"${c.gw?' checked':''}> GWESP (fechamento triádico, MCMC)</label></div>`;
+  const T=ergmTermos({...c,tipo:c.tipo==='none'?null:c.tipo},ns);INF.T=T;
+  if(!c.gw&&!INF.fit)INF.fit=ergmMLE(T,P);
+  if(c.gw&&!INF.fit&&!INF.run)h+='<div class="btns"><button class="btn" id="iFit">Estimar por MCMC</button><span class="small mut">Leva alguns segundos.</span></div>';
+  if(INF.run)h+=`<p class="small" id="iProg">${esc(INF.run)}</p>`;
+  if(INF.err)h+=`<p class="small">Não foi possível estimar: ${esc(INF.err)}</p>`;
+  const F_=INF.fit;
+  if(F_){h+='<div class="scroll"><table><thead><tr><th>Termo</th><th>Coef.</th><th>EP</th><th>z</th><th>p</th><th>Razão de chances</th><th>IC 95%</th>'+(F_.tconv?'<th>t conv.</th>':'')+'</tr></thead><tbody>'+
+    T.map((t,q)=>{const b=F_.b[q],se=F_.se[q],z=b/se,pv=pNorm(z);if(!Number.isFinite(b))return`<tr><td class="tl nm">${esc(t.nome)}</td><td colspan="${F_.tconv?7:6}">sem variação neste filtro</td></tr>`;
+      const sep=Math.abs(b)>12;return`<tr><td class="tl nm">${esc(t.nome)}</td><td>${fmt(b,3)}</td><td>${fmt(se,3)}</td><td>${fmt(z,2)}</td><td>${sep?'separação':fp(pv)+' '+stars(pv)}</td><td>${t.k==='edges'?'—':fmt(Math.exp(b),2)}</td><td>${t.k==='edges'?'—':fmt(Math.exp(b-1.96*se),2)+' a '+fmt(Math.exp(b+1.96*se),2)}</td>${F_.tconv?`<td>${fmt(F_.tconv[q],2)}</td>`:''}</tr>`}).join('')+'</tbody></table></div>';
+    h+=`<p class="note">*** p < 0,001 · ** p < 0,01 · * p < 0,05 · · p < 0,1. A razão de chances diz quantas vezes as chances de laço se multiplicam quando o termo aumenta em 1, mantidos os demais. ${c.gw?`Estimado por aproximação estocástica (Robbins-Monro, MCMC). Valores de "t conv." abaixo de 0,1 em módulo indicam convergência. AIC e verossimilhança não são calculados com GWESP.`:`Sem termos de dependência entre díades, o ERGM equivale a uma regressão logística sobre as ${F_.N} díades e a estimação é exata (MLE). AIC ${fmt(F_.aic,1)}.`}</p>`;
+    h+=`<h3>Simulação e qualidade de ajuste (GOF)</h3><p class="small mut">Simula 100 redes a partir do modelo estimado e compara com a rede observada. Se a linha observada fica dentro da faixa cinza (5% a 95% das simulações), o modelo reproduz aquela característica.</p>`;
+    if(!INF.gof&&!INF.run)h+='<div class="btns"><button class="btn" id="iGof">Simular 100 redes</button></div>';
+    if(INF.gof){const o=gofMed(P.A,P.n,ns),pairs=[];for(let a=0;a<4;a++)for(let b=a;b<4;b++)pairs.push(TIPOS[a].slice(0,3)+'–'+TIPOS[b].slice(0,3));
+      h+='<div class="gofs">'+[['Distribuição de grau','deg','grau'],['Parceiros compartilhados por laço (ESP)','esp','parceiros em comum'],['Distâncias geodésicas','geo','distância'],['Laços entre tipologias','mix','par de tipos']].map(([tl,k,ax],q)=>`<div><h3>${tl}</h3><div class="bfig gf"><svg id="gf${q}" data-k="${k}" data-ax="${ax}"></svg></div></div>`).join('')+'</div>';
+      INF.gofObs=o;INF.pairs=pairs}}
+  p.innerHTML=h;
+  const upd=()=>{INF.cfg={tipo:$('#iTipo').value,reg:$('#iReg').checked,fac:$('#iFac').checked,gw:$('#iGw').checked};INF.fit=INF.gof=INF.err=null;painel()};
+  ['#iTipo','#iReg','#iFac','#iGw'].forEach(s=>$(s).onchange=upd);
+  const fb=$('#iFit');if(fb)fb.onclick=()=>{const m=ergmMLE(T,P);if(!m){INF.err='a pseudo-verossimilhança inicial não convergiu';painel();return}INF.run='Estimando...';painel();
+    rodar(ergmSA(T,P,m.b.map(v=>Number.isFinite(v)?v:0),INF.seed++),x=>{const e=$('#iProg');if(e)e.textContent=`Estimando por MCMC: fase ${x.fase} de 3 (${Math.round(100*x.f)}%)`},(r,e)=>{INF.run=null;if(e)INF.err=e.message;else INF.fit=r;painel()})};
+  const gb=$('#iGof');if(gb)gb.onclick=()=>{INF.run='Simulando...';painel();rodar(ergmGOF(T,P,INF.fit.b,100,INF.seed++),x=>{const e=$('#iProg');if(e)e.textContent=`Simulando redes: ${Math.round(100*x)}%`},(r,e)=>{INF.run=null;if(e)INF.err=e.message;else INF.gof=r;painel()})};
+  if(INF.gof)desenhaGof();
+}
+function desenhaGof(){document.querySelectorAll('svg[id^=gf]').forEach(s=>{const k=s.dataset.k,o=INF.gofObs,S=INF.gof;
+  const len=k==='mix'?10:Math.max((o[k]||[]).length,...S.map(x=>(x[k]||[]).length)),get=(a,i)=>(a[k]||[])[i]||0;
+  const obs=[...Array(len)].map((_,i)=>get(o,i)),qs=[...Array(len)].map((_,i)=>{const v=S.map(x=>get(x,i)).sort((a,b)=>a-b);return[v[Math.floor(.05*(v.length-1))],v[Math.floor(.5*(v.length-1))],v[Math.ceil(.95*(v.length-1))]]});
+  const lab=i=>k==='mix'?INF.pairs[i]:k==='geo'?String(i+1):String(i);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=40,R=10,T=10,B=k==='mix'?64:34,ym=Math.max(...obs,...qs.map(q=>q[2]),1)*1.08;
+    const X=i=>L+(len>1?i/(len-1):.5)*(W-L-R),Y=v=>T+(1-v/ym)*(H-T-B),out=obs.filter((v,i)=>v<qs[i][0]||v>qs[i][2]).length;
+    let g=[0,.5,1].map(f=>`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(f*ym)}" y2="${Y(f*ym)}"/><text x="${L-6}" y="${Y(f*ym)+4}" text-anchor="end">${Math.round(f*ym)}</text>`).join('');
+    g+=`<path d="M${qs.map((q,i)=>`${X(i)},${Y(q[2])}`).join('L')}L${qs.map((q,i)=>`${X(i)},${Y(q[0])}`).reverse().join('L')}Z" fill="var(--ghost)" opacity=".8"/>`;
+    g+=`<polyline points="${qs.map((q,i)=>`${X(i)},${Y(q[1])}`).join(' ')}" fill="none" stroke="var(--mut)" stroke-dasharray="4 3"/>`;
+    g+=`<polyline points="${obs.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+obs.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" style="fill:${v<qs[i][0]||v>qs[i][2]?'var(--int)':'var(--ink)'}"><title>${lab(i)}: observado ${v}, simulado ${qs[i][0]} a ${qs[i][2]}</title></circle>`).join('');
+    const step=Math.ceil(len/Math.max(1,Math.floor((W-L)/(k==='mix'?44:26))));
+    g+=obs.map((_,i)=>i%step?'':k==='mix'?`<text transform="translate(${X(i)},${H-B+12}) rotate(40)" font-size="12">${lab(i)}</text>`:`<text x="${X(i)}" y="${H-B+16}" text-anchor="middle">${lab(i)}</text>`).join('');
+    g+=`<text x="${W-R}" y="${T+12}" text-anchor="end">${out?out+' fora da faixa':'tudo dentro da faixa'}</text>`;
+    s.innerHTML=g};
+  if(s._ro)s._ro.disconnect();s._ro=new ResizeObserver(draw);s._ro.observe(s)})}
+const RES_E=[['rand','Falha aleatória','#8a8f99'],['grau','Ataque por grau','#4e79a7'],['bet','Ataque por intermediação','#e15759'],['con','Ataque a brokers (constraint)','#b07aa1'],['tipo','Remover uma tipologia','#59a14f']];
+const RES_M={lcc:['Maior componente (% dos atores originais)',1],eff:['Eficiência global (% da original)',1],dens:['Densidade',0],comp:['Número de componentes',0],apl:['Caminho médio',0]};
+function abaRes(p){
+  const ns=G.ns;if(ns.length<4||!G.es.length){p.innerHTML='<p class="finding">A rede filtrada é pequena demais para simular remoções.</p>';return}
+  if(!RES.c){RES.c={}}for(const[k]of RES_E){const key=k==='tipo'?'tipo:'+RES.tipo:k;if(!RES.c[key])RES.c[key]=resilCurva(ns,G.es,k,{tipo:RES.tipo,runs:100,seed:7})}
+  const cur=k=>RES.c[k==='tipo'?'tipo:'+RES.tipo:k],met=RES.met,norm=RES_M[met][1],e0=cur('rand').pts[0].eff||1;
+  const val=(pt,k=met)=>pt&&Number.isFinite(pt[k])?(k==='eff'?pt[k]/e0:pt[k]):NaN,n=ns.length,thr=RES.thr/100;
+  const fc=k=>{const c=cur(k);if(!norm)return-1;return c.pts.findIndex(pt=>val(pt)<thr)};
+  const R=k=>{const c=cur(k);return c.pts.slice(1).reduce((s,pt)=>s+val(pt,'lcc'),0)/n};
+  const on=RES.on;
+  const fr=k=>{const f=fc(k);return f<0?null:f};
+  const fb=fr('bet'),fg=fr('grau'),frn=fr('rand');
+  let h=`<p class="finding">${RES_M.lcc&&met==='lcc'||met==='eff'?(fb!==null?`Retirando os atores de maior intermediação, a ${met==='lcc'?'maior componente':'eficiência'} cai abaixo de ${RES.thr}% depois de ${fb} remoções (${fmt(100*fb/n,0)}% dos atores). `:'')+(frn!==null?`Em falhas aleatórias, isso só acontece em média após ${frn} remoções (${fmt(100*frn/n,0)}%).`:`Em falhas aleatórias, a rede não cruza esse limiar.`):`Escolha "Maior componente" ou "Eficiência global" para calcular o limiar crítico. A curva mostra como ${RES_M[met][0].toLowerCase()} muda conforme os atores saem.`}</p>`;
+  h+=`<div class="ctrls"><label class="fgroup"><span>Métrica</span><select id="rMet">${Object.entries(RES_M).map(([k,[l]])=>`<option value="${k}"${k===met?' selected':''}>${l}</option>`).join('')}</select></label>
+    ${norm?`<label class="fgroup"><span>Limiar de colapso: <b>${RES.thr}%</b></span><input type="range" id="rThr" min="10" max="90" step="5" value="${RES.thr}"></label>`:''}
+    <label class="fgroup"><span>Tipologia a remover</span><select id="rTipo">${TIPOS.filter(t=>ns.some(d=>d.tipo===t)).map(t=>`<option${t===RES.tipo?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
+  h+='<div class="legend" style="margin-bottom:8px">'+RES_E.map(([k,l,c])=>`<label class="chk" style="min-height:32px"><input type="checkbox" data-r="${k}"${on.has(k)?' checked':''}><i class="sw" style="background:${c}"></i>${k==='tipo'?`Remover ${RES.tipo}`:l}</label>`).join('')+'</div>';
+  h+='<div class="bfig" style="height:380px"><svg id="rsv" role="img" aria-label="Curvas de resiliência"></svg></div><p class="small mut">Eixo horizontal: porcentagem de atores retirados. Faixa cinza: 90% das 100 simulações de falha aleatória. Linha tracejada: limiar de colapso.</p>';
+  h+='<h3>Limiar crítico por estratégia</h3><div class="scroll"><table><thead><tr><th>Estratégia</th><th>Remoções</th><th>%</th><th>R</th><th class="tl">Primeiros retirados</th></tr></thead><tbody>'+
+    RES_E.map(([k,l,c])=>{const f=fc(k),o=cur(k).ord;return`<tr><td><i class="sw" style="background:${c}"></i> ${k==='tipo'?`Remover ${RES.tipo}`:l}</td><td>${!norm?'—':f<0?'não cruza':f}</td><td>${!norm||f<0?'—':fmt(100*f/n,0)+'%'}</td><td>${fmt(R(k),3)}</td><td class="tl nm">${k==='rand'?'ordem aleatória':o.slice(0,6).map(esc).join(', ')}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+=`<p class="note">Os ataques são adaptativos: depois de cada remoção, as métricas são recalculadas e sai o próximo ator mais central. Brokers são removidos do menor para o maior constraint. "Remover uma tipologia" retira só os atores daquele tipo, do maior para o menor grau, e a curva termina quando eles acabam. A robustez R (Schneider et al., 2011) é a média do tamanho relativo da maior componente ao longo de todas as remoções: vai de perto de 0 (frágil) a 0,5 (máximo teórico). A eficiência global é a média de 1/distância entre todos os pares de atores originais e cai a zero quando os pares se desconectam. A densidade é calculada só entre os atores que restam, por isso pode subir quando saem atores pouco conectados.</p>`;
+  p.innerHTML=h;
+  $('#rMet').onchange=e=>{RES.met=e.target.value;painel()};
+  const t=$('#rThr');if(t)t.oninput=e=>{RES.thr=+e.target.value;painel()};
+  $('#rTipo').onchange=e=>{RES.tipo=e.target.value;painel()};
+  p.querySelectorAll('[data-r]').forEach(c=>c.onchange=()=>{c.checked?on.add(c.dataset.r):on.delete(c.dataset.r);painel()});
+  const s=$('#rsv');
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=48,Rm=14,T=14,B=34;
+    const ys=RES_E.filter(([k])=>on.has(k)).flatMap(([k])=>{const c=cur(k);return[...c.pts,...(c.hi||[])].map(pt=>val(pt))}).filter(Number.isFinite);
+    const ymax=norm?1:Math.max(...ys,1e-9)*1.08,X=f=>L+f*(W-L-Rm),Y=v=>T+(1-v/ymax)*(H-T-B);
+    const lab=v=>norm?Math.round(100*v)+'%':met==='comp'?Math.round(v):fmt(v,met==='dens'?2:1);
+    let g=[0,.25,.5,.75,1].map(f=>`<line class="ax" x1="${L}" x2="${W-Rm}" y1="${Y(f*ymax)}" y2="${Y(f*ymax)}"/><text x="${L-6}" y="${Y(f*ymax)+4}" text-anchor="end">${lab(f*ymax)}</text>`).join('')+
+      [0,.25,.5,.75,1].map(f=>`<text x="${X(f)}" y="${H-B+18}" text-anchor="middle">${Math.round(f*100)}%</text>`).join('');
+    const rc=cur('rand');
+    if(on.has('rand')&&rc.lo){const up=rc.hi.map((pt,k)=>`${X(k/n)},${Y(val(pt)||0)}`),dn=rc.lo.map((pt,k)=>`${X(k/n)},${Y(val(pt)||0)}`).reverse();g+=`<path d="M${up.join('L')}L${dn.join('L')}Z" fill="var(--ghost)" opacity=".7"/>`}
+    if(norm)g+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(thr)}" y2="${Y(thr)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text class="lb" x="${W-Rm}" y="${Y(thr)-6}" text-anchor="end">limiar ${RES.thr}%</text>`;
+    for(const[k,,c]of RES_E){if(!on.has(k))continue;const cv=cur(k),pts=cv.pts.map((pt,i)=>[X(i/n),val(pt)]).filter(q=>Number.isFinite(q[1]));
+      g+=`<polyline points="${pts.map(q=>`${q[0].toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${k==='rand'?2:2.5}"/>`;
+      const f=fc(k);if(norm&&f>0)g+=`<line x1="${X(f/n)}" x2="${X(f/n)}" y1="${Y(thr)}" y2="${H-B}" stroke="${c}" stroke-dasharray="2 3"/><circle cx="${X(f/n)}" cy="${Y(val(cv.pts[f]))}" r="5" style="fill:${c};stroke:var(--bg);stroke-width:1.5"><title>${f} remoções</title></circle>`}
+    s.innerHTML=g};
+  if(window.roR)roR.disconnect();window.roR=new ResizeObserver(draw);roR.observe(s);
+}
+function abaTemp(p){
+  const ns=G.ns;if(ns.length<4){p.innerHTML='<p class="finding">A rede filtrada é pequena demais para o modelo temporal.</p>';return}
+  if(!TMP.waves)TMP.waves=gerarOndas(DATA,TMP.nw,TMP.par,TMP.seed);
+  const ok=new Set(ns.map(d=>d.id));TMP.wf=TMP.waves.map(w=>w.filter(e=>ok.has(e.source)&&ok.has(e.target)&&e.weight>=F.peso));
+  const T=tergmTermos(TMP.cfg),D=tergmDados(ns,TMP.wf,T),Tn=D.per.length,P_=T.length;
+  if(!TMP.fit){const all=[...Array(Tn).keys()],f=tergmFit(D.per,all,P_),B=f?tergmBoot(D.per,P_,500,TMP.seed+1):null;
+    const Tb=T.filter(t=>!t.temp),fb=tergmFit(tergmDados(ns,TMP.wf,Tb).per,all,Tb.length);TMP.fit={f,B,fb}}
+  const{f,B,fb}=TMP.fit,ci=q=>{const v=B.draws.map(b=>b[q]).filter(Number.isFinite).sort((a,b)=>a-b);return v.length?[v[Math.floor(.025*(v.length-1))],v[Math.ceil(.975*(v.length-1))]]:[NaN,NaN]};
+  const qm=T.findIndex(t=>t.k==='mem'),qt=T.findIndex(t=>t.k==='tri');
+  const desc=(q,lab)=>{if(q<0||!f||!Number.isFinite(f.b[q]))return'';const[a,b]=ci(q),sig=a>0||b<0;return`${lab} ${sig?(f.b[q]>0?'aumenta':'reduz'):'não altera de forma clara'} as chances de laço (razão de chances ${fmt(Math.exp(f.b[q]),2)}, IC bootstrap ${fmt(Math.exp(a),2)} a ${fmt(Math.exp(b),2)})`};
+  const frases=[desc(qm,'Ter um laço em t−1'),desc(qt,'Ter um parceiro em comum em t−1')].filter(Boolean);
+  const memSig=qm>=0&&f&&(ci(qm)[0]>0||ci(qm)[1]<0);
+  let h=`<p class="finding">${f?(qm>=0?(memSig?'Há dependência temporal. ':'Não há evidência clara de dependência temporal. '):'')+(frases.join('; ')||'Inclua um termo temporal (memória ou transitividade defasada) no modelo.')+'.':'O modelo não convergiu neste filtro.'}</p>`;
+  h+=`<p class="small mut">TERGM por MPLE agrupada com bootstrap, no estilo do pacote btergm (Leifeld, Cranmer e Desmarais, 2018). A onda t1 é a amostra atual; as ondas seguintes são simuladas para os mesmos atores. A simulação embute de propósito memória (força ${fmt(TMP.par.stab,1)}) e transitividade defasada (força ${fmt(TMP.par.tri,1)}), para que o teste tenha o que encontrar. Coloque as duas em zero para ver o modelo sem dependência temporal.</p>`;
+  h+=`<h3>Simulação das ondas</h3><div class="ctrls"><label class="fgroup"><span>Número de ondas</span><select id="tNw">${[3,4,5,6].map(v=>`<option${v===TMP.nw?' selected':''}>${v}</option>`).join('')}</select></label>
+   <label class="fgroup"><span>Memória: <b>${fmt(TMP.par.stab,1)}</b></span><input type="range" id="tStab" min="0" max="4" step="0.5" value="${TMP.par.stab}"></label>
+   <label class="fgroup"><span>Transitividade defasada: <b>${fmt(TMP.par.tri,1)}</b></span><input type="range" id="tTri" min="0" max="2" step="0.1" value="${TMP.par.tri}"></label>
+   <button class="btn ghost" id="tNull">Sem dependência temporal</button><button class="btn ghost" id="tSeed">Sortear de novo</button></div>`;
+  h+='<div class="scroll"><table><thead><tr><th>Transição</th><th>Laços antes</th><th>Laços depois</th><th>Mantidos</th><th>Novos</th><th>Desfeitos</th><th>Jaccard</th></tr></thead><tbody>'+
+    D.per.map((_,t)=>{const A=D.As[t+1],Pv=D.As[t],n=ns.length;let a=0,b=0,k=0,nw=0,ds=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){a+=Pv[i][j];b+=A[i][j];if(Pv[i][j]&&A[i][j])k++;else if(A[i][j])nw++;else if(Pv[i][j])ds++}
+      return`<tr><td>t${t+1} → t${t+2}</td><td>${a}</td><td>${b}</td><td>${k}</td><td>${nw}</td><td>${ds}</td><td>${fmt(k/((k+nw+ds)||1),2)}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+=`<p class="note">Jaccard = laços mantidos ÷ (mantidos + novos + desfeitos). Perto de 1, a rede quase não muda; perto de 0, ela se refaz a cada onda. Mostrar no grafo: <select id="tVis" aria-label="Onda exibida no grafo">${TMP.wf.map((_,i)=>`<option value="${i}"${i===TMP.vis?' selected':''}>onda t${i+1}</option>`).join('')}</select></p>`;
+  const c=TMP.cfg,ck=(k,l)=>`<label class="chk"><input type="checkbox" data-tc="${k}"${c[k]?' checked':''}> ${l}</label>`;
+  h+=`<h3>Modelo</h3><div class="ctrls">${ck('tipo','Mesmo tipo')}${ck('reg','Mesma região')}${ck('mem','Memória (t−1)')}${ck('tri','Transitividade defasada')}${ck('gw','GWESP contemporâneo')}${ck('trend','Tendência temporal')}</div>`;
+  if(f){h+='<div class="scroll"><table><thead><tr><th>Termo</th><th>Coef.</th><th>Razão de chances</th><th>IC 95% bootstrap (coef.)</th><th>EP (MPLE)</th><th>p (MPLE)</th></tr></thead><tbody>'+
+    T.map((t,q)=>{const b=f.b[q];if(!Number.isFinite(b))return`<tr><td class="tl nm">${t.nome}</td><td colspan="5">sem variação neste filtro</td></tr>`;const[a,z]=ci(q),sig=a>0||z<0,pv=pNorm(b/f.se[q]);
+      return`<tr${sig&&q?' class="on"':''}><td class="tl nm">${t.nome}</td><td>${fmt(b,3)}</td><td>${q?fmt(Math.exp(b),2):'—'}</td><td>${fmt(a,2)} a ${fmt(z,2)}${sig?' *':''}</td><td>${fmt(f.se[q],3)}</td><td>${fp(pv)}</td></tr>`}).join('')+'</tbody></table></div>';
+    h+='<div class="bfig" style="height:'+(60+38*(T.length-1))+'px"><svg id="tfor" role="img" aria-label="Coeficientes com intervalos bootstrap"></svg></div>';
+    const lr=fb&&!c.gw?2*(f.ll-fb.ll):NaN,df=f.k-(fb?fb.k:0);
+    h+=`<p class="small">${fb?`Sem os termos temporais: pseudo-AIC ${fmt(-2*fb.ll+2*fb.k,1)}; com eles: ${fmt(-2*f.ll+2*f.k,1)}.`:''} ${Number.isFinite(lr)&&df>0?`Teste da razão de verossimilhança: χ² = ${fmt(lr,1)}, gl ${df}, p ${(x=>x.startsWith('<')?x:'= '+x)(fp(pChi(lr,df)))}.`:''}</p>`;
+    h+=`<p class="note">* o intervalo bootstrap não inclui zero. O bootstrap reamostra as transições com reposição (500 réplicas, ${B.distinct} combinações distintas), como o btergm. Com só ${Tn} transições ele é grosseiro: aumente o número de ondas para intervalos mais confiáveis. Os erros padrão e valores-p de MPLE ignoram a dependência entre laços e tendem a ser otimistas. Memória = 1 se o par tinha laço na onda anterior. Transitividade defasada = 1 se o par tinha ao menos um parceiro em comum na onda anterior.</p>`}
+  p.innerHTML=h;
+  const regen=()=>{TMP.waves=null;TMP.fit=null;TMP.vis=Math.min(TMP.vis,TMP.nw-1);painel();desenhar()};
+  $('#tNw').onchange=e=>{TMP.nw=+e.target.value;regen()};
+  $('#tStab').onchange=e=>{TMP.par.stab=+e.target.value;regen()};
+  $('#tTri').onchange=e=>{TMP.par.tri=+e.target.value;regen()};
+  $('#tNull').onclick=()=>{TMP.par.stab=0;TMP.par.tri=0;regen()};
+  $('#tSeed').onclick=()=>{TMP.seed+=10;regen()};
+  $('#tVis').onchange=e=>{TMP.vis=+e.target.value;desenhar()};
+  p.querySelectorAll('[data-tc]').forEach(x=>x.onchange=()=>{TMP.cfg[x.dataset.tc]=x.checked?1:0;TMP.fit=null;painel()});
+  const s=$('#tfor');if(s&&f){const rows=T.map((t,q)=>[t,q]).filter(([t,q])=>q&&Number.isFinite(f.b[q]));
+    const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=Math.min(210,W*.42),R=14,Tp=10,Bm=30,cis=rows.map(([,q])=>ci(q)),lo=Math.min(0,...cis.map(x=>x[0]),...rows.map(([,q])=>f.b[q])),hi=Math.max(0,...cis.map(x=>x[1]),...rows.map(([,q])=>f.b[q]));
+      const X=v=>L+(v-lo)/((hi-lo)||1)*(W-L-R),rh=(H-Tp-Bm)/rows.length;
+      let g=`<line x1="${X(0)}" x2="${X(0)}" y1="${Tp}" y2="${H-Bm}" stroke="var(--ink)"/>`;
+      const tk=[lo,(lo+hi)/2,hi];g+=tk.map(v=>`<text x="${X(v)}" y="${H-Bm+18}" text-anchor="middle">${fmt(v,1)}</text>`).join('');
+      g+=rows.map(([t,q],k)=>{const y=Tp+rh*(k+.5),[a,b]=cis[k],sig=a>0||b<0,col=t.temp?'var(--int)':'var(--nat)';
+        return`<text class="lb" x="${L-8}" y="${y+4}" text-anchor="end">${esc(t.nome.length>30&&W<560?t.nome.slice(0,28)+'…':t.nome.split(' (')[0])}</text><line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3"/><circle cx="${X(f.b[q])}" cy="${y}" r="6" style="fill:${sig?col:'var(--bg)'};stroke:${col};stroke-width:2"/>`}).join('');
+      s.innerHTML=g};
+    if(window.roT)roT.disconnect();window.roT=new ResizeObserver(draw);roT.observe(s)}
+}
 function csvN(ns){const idx=new Map(G.ns.map((d,i)=>[d.id,i]));return'id,nome,tipo,setor,regiao,grau,forca,intermediacao,proximidade,eigenvector,clustering,comunidade\n'+ns.map(d=>{const i=idx.get(d.id),c=v=>`"${String(v).replace(/"/g,'""')}"`;
   return[d.id,c(d.nome),d.tipo,c(d.setor),c(d.regiao),...(i===undefined?['','','','','','','']:[MT.deg[i],MT.str[i],MT.bet[i].toFixed(4),MT.clo[i].toFixed(4),MT.eig[i].toFixed(4),MT.cl[i].toFixed(4),'C'+(LV.comm[i]+1)])].join(',')}).join('\n')}
 function csvE(es){return'source,target,weight\n'+es.map(e=>`${e.source},${e.target},${e.weight}`).join('\n')}
@@ -490,7 +766,7 @@ $('#fIso').onchange=e=>{F.iso=e.target.checked;atualizar()};
 $('#fReset').onclick=limpar;
 $('#colorBy').onchange=()=>{desenhar();legenda()};
 $('#sizeBy').onchange=desenhar;
-function rota(){const h=location.hash.slice(1);tab=['rede','atores','comunidades','buracos','dados'].includes(h)?h:'rede';if(tab==='comunidades'){$('#colorBy').value='com';desenhar();legenda()}painel()}
+function rota(){const h=location.hash.slice(1);const was=tab;tab=['rede','atores','comunidades','buracos','inferencial','resiliencia','temporal','dados'].includes(h)?h:'rede';if(tab==='comunidades'){$('#colorBy').value='com';desenhar();legenda()}else if(was==='temporal'||tab==='temporal')desenhar();painel()}
 addEventListener('hashchange',rota);
 carregar(gerar(SEED));rota();
 }
